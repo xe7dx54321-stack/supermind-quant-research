@@ -1,0 +1,18 @@
+[run.py] ========== supermind-mci 输出开始 ==========
+{
+  "success": true,
+  "total": 1,
+  "downloaded": 1,
+  "skipped": 0,
+  "failed": 0,
+  "files": [
+    {
+      "path": "phase01_sync_probe_20261202_7f5a.txt",
+      "size": 24,
+      "local_path": "/Users/apple/Documents/基于SuperMind的自主量化投资研究与审计平台/artifacts/validation/download/phase01_sync_probe_20261202_7f5a.txt",
+      "error": null
+    }
+  ],
+  "errors": []
+}
+[run.py] ========== supermind-mci 输出结束（退出码：0） ==========

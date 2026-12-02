@@ -1,0 +1,6 @@
+project: {name: supermind_quant_research, version: 0.1.0, phase: "01", mode: research_only}
+platform: {provider: supermind, use_native_backtest: true, use_official_skill: true}
+permissions: {live_trading: false, paid_service_purchase: false, external_upload: false}
+research: {independent_audit_required: true, experiment_registration_required: true}
+governance: {stage_acceptance_required: true, policy_changes_require_approval: true}
+# external_upload 禁止未授权分享；允许已授权的官方研究环境同步。

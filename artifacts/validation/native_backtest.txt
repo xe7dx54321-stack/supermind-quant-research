@@ -1,0 +1,94 @@
+[run.py] 任务已启动：PID=68984，日志=/Users/apple/Documents/基于SuperMind的自主量化投资研究与审计平台/artifacts/backtests/phase01_native_backtest_运行进度.d0sbrls3.log，下载目录=/Users/apple/Documents/基于SuperMind的自主量化投资研究与审计平台/artifacts/backtests
+[run.py] ========== supermind-mci 输出开始 ==========
+execute_temp on kernel: 03317d4e-0574-48b4-b188-ce8ae7ba9533
+正在回测中，请耐心等待……
+2026-12-02 16:36:35 - 回测进度: 11.11%，预计剩余时间: 00:00:00
+2026-12-02 16:36:35 - 回测进度: 22.22%，预计剩余时间: 00:00:00
+2026-12-02 16:36:35 - 回测进度: 33.33%，预计剩余时间: 00:00:00
+2026-12-02 16:36:35 - 回测进度: 44.44%，预计剩余时间: 00:00:00
+2026-12-02 16:36:35 - 回测进度: 55.56%，预计剩余时间: 00:00:00
+2026-12-02 16:36:35 - 回测进度: 66.67%，预计剩余时间: 00:00:00
+2026-12-02 16:36:35 - 回测进度: 77.78%，预计剩余时间: 00:00:00
+2026-12-02 16:36:35 - 回测进度: 88.89%，预计剩余时间: 00:00:00
+2026-12-02 16:36:35 - 回测进度: 100.00%，预计剩余时间: 00:00:00
+产物下载URL: https://supermind.10jqka.com.cn/research/users/upload/research_factor/d89520ace8286abb9f775fa41fa2fb7f/phase01_smoke_strategy_回测结果_20261202_163635.33ffb7d8c4f2.zip
+回测成功，回测详情保存到文件夹: /home/jovyan/work/mcp/supermind_autonomous_research_phase01/phase01_smoke_strategy_回测结果_20261202_163635，文件夹中包含以下文件: 回测报告.md、回测报告.html、日志.log、净值曲线.csv、交易记录.csv
+回测 ID：6b0fd89742eacbfd25785865
+## 回测摘要
+
+| 指标 | 数值 |
+| --- | --- |
+| 初始资金 | 1000000.0 |
+| 最终权益 | 1000000.0 |
+| 策略收益率 | 0.0 |
+| 策略年化收益率 | 0.0 |
+| 基准 | None |
+| 基准收益率 | 0.0524 |
+| 基准年化收益率 | 3.1281 |
+| alpha | -0.021 |
+| beta | 0.0 |
+| sharpe | nan |
+| information_ratio | -13.8023 |
+| downside_risk | 0.1369 |
+| tracking_error | 0.1034 |
+| sortino | -0.1536 |
+| volatility | 0.0 |
+| 最大回撤 | 0.0 |
+
+None
+{
+  "stdout": [
+    "正在回测中，请耐心等待……",
+    "2026-12-02 16:36:35 - 回测进度: 11.11%，预计剩余时间: 00:00:00",
+    "2026-12-02 16:36:35 - 回测进度: 22.22%，预计剩余时间: 00:00:00",
+    "2026-12-02 16:36:35 - 回测进度: 33.33%，预计剩余时间: 00:00:00",
+    "2026-12-02 16:36:35 - 回测进度: 44.44%，预计剩余时间: 00:00:00",
+    "2026-12-02 16:36:35 - 回测进度: 55.56%，预计剩余时间: 00:00:00",
+    "2026-12-02 16:36:35 - 回测进度: 66.67%，预计剩余时间: 00:00:00",
+    "2026-12-02 16:36:35 - 回测进度: 77.78%，预计剩余时间: 00:00:00",
+    "2026-12-02 16:36:35 - 回测进度: 88.89%，预计剩余时间: 00:00:00",
+    "2026-12-02 16:36:35 - 回测进度: 100.00%，预计剩余时间: 00:00:00",
+    "产物下载URL: https://supermind.10jqka.com.cn/research/users/upload/research_factor/d89520ace8286abb9f775fa41fa2fb7f/phase01_smoke_strategy_回测结果_20261202_163635.33ffb7d8c4f2.zip",
+    "回测成功，回测详情保存到文件夹: /home/jovyan/work/mcp/supermind_autonomous_research_phase01/phase01_smoke_strategy_回测结果_20261202_163635，文件夹中包含以下文件: 回测报告.md、回测报告.html、日志.log、净值曲线.csv、交易记录.csv",
+    "回测 ID：6b0fd89742eacbfd25785865",
+    "## 回测摘要",
+    "",
+    "| 指标 | 数值 |",
+    "| --- | --- |",
+    "| 初始资金 | 1000000.0 |",
+    "| 最终权益 | 1000000.0 |",
+    "| 策略收益率 | 0.0 |",
+    "| 策略年化收益率 | 0.0 |",
+    "| 基准 | None |",
+    "| 基准收益率 | 0.0524 |",
+    "| 基准年化收益率 | 3.1281 |",
+    "| alpha | -0.021 |",
+    "| beta | 0.0 |",
+    "| sharpe | nan |",
+    "| information_ratio | -13.8023 |",
+    "| downside_risk | 0.1369 |",
+    "| tracking_error | 0.1034 |",
+    "| sortino | -0.1536 |",
+    "| volatility | 0.0 |",
+    "| 最大回撤 | 0.0 |",
+    "",
+    "None"
+  ],
+  "stderr": [],
+  "result": null,
+  "error": null,
+  "images": [
+    {
+      "id": 0,
+      "mime": "image/png",
+      "path": "/var/folders/sj/6q2bth854sq6fng32bbvtvcm0000gn/T/jupyter_img_mjli1i3t.png"
+    }
+  ]
+}
+[run.py] ========== supermind-mci 输出结束（退出码：0） ==========
+[run.py] supermind-mci execute-temp 已完成。
+[run.py] ========== URL 下载开始 ==========
+正在下载：https://supermind.10jqka.com.cn/research/users/upload/research_factor/d89520ace8286abb9f775fa41fa2fb7f/phase01_smoke_strategy_回测结果_20261202_163635.33ffb7d8c4f2.zip
+下载完成，产物见 /Users/apple/Documents/基于SuperMind的自主量化投资研究与审计平台/artifacts/backtests
+[run.py] ========== URL 下载结束（退出码：0） ==========
+[run.py] 自动下载已完成，产物见 /Users/apple/Documents/基于SuperMind的自主量化投资研究与审计平台/artifacts/backtests

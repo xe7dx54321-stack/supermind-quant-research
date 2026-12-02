@@ -1,0 +1,10 @@
+skill_path: skills/official/supermind
+entrypoint: skills/official/supermind/scripts/run.py
+remote_workdir: mcp/supermind_autonomous_research_phase01
+remote_mapping: JUPYTER_WORKDIR
+required_environment: [MGLLM_API_KEY, JUPYTER_WORKDIR]
+optional_environment: [SSL_CERT_FILE]
+ssl_verification: required
+retry: manual_after_diagnosis
+account_tier: 免费版（历史报告；本次未重新确认）
+resource_limits: unknown

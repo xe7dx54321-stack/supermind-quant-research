@@ -1,0 +1,15 @@
+/.venv/
+/.env
+/.env.*
+!/.env.example
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.DS_Store
+/skills/official/supermind/
+/logs/*
+!/logs/.gitkeep
+/artifacts/backtests/*
+!/artifacts/backtests/.gitkeep
+*.log
+/.local/

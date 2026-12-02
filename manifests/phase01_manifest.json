@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-02",
+  "status": "READY_FOR_REVIEW",
+  "git_commit": "通过 git log -1 --format=%H 查看；提交不可包含自身哈希",
+  "evidence": [
+    {
+      "path": "artifacts/backtests/phase01_smoke_strategy_回测结果_20261202_163635/交易记录.csv",
+      "sha256": "6e72cfea56d4fffcceeae4219ecc81607faa2263aa5dbe10357116c505fadcc5",
+      "bytes": 126
+    },
+    {
+      "path": "artifacts/backtests/phase01_smoke_strategy_回测结果_20261202_163635/净值曲线.csv",
+      "sha256": "d2c7bb85009f378585dda1c31aab07936f8d6708e9b1ed75d7996b3322e273c3",
+      "bytes": 483
+    },
+    {
+      "path": "artifacts/backtests/phase01_smoke_strategy_回测结果_20261202_163635/回测报告.html",
+      "sha256": "ea80d7fec505c587e20e7e5f3c5910b7d9ba7290e535b3660be9110716d5331c",
+      "bytes": 26710
+    },
+    {
+      "path": "artifacts/backtests/phase01_smoke_strategy_回测结果_20261202_163635/回测报告.md",
+      "sha256": "a6d5ac5b90de1f9dfa59dfd777d15336202f133db272f7ff8821120f1d6c9dda",
+      "bytes": 1161
+    },
+    {
+      "path": "artifacts/backtests/phase01_smoke_strategy_回测结果_20261202_163635/日志.log",
+      "sha256": "1851bf9ac120755a745c68f59231cb7e0604db18b17581fc69b8dde12de93d78",
+      "bytes": 275
+    },
+    {
+      "path": "artifacts/validation/download/phase01_sync_probe_20261202_7f5a.txt",
+      "sha256": "6823e66226074ea2a58f12738adab5820715feee2e545812c917f9318ec8b4e4",
+      "bytes": 24
+    },
+    {
+      "path": "artifacts/validation/download_probe.txt",
+      "sha256": "4c0083b4fa7d546b8442fd2eac9f0320e6e50172090bf12f0241ba25f372ab34",
+      "bytes": 530
+    },
+    {
+      "path": "artifacts/validation/native_backtest.txt",
+      "sha256": "50d3be4bcfbaff6642602dda3f346e723aac24850b4b773d314bf675558be314",
+      "bytes": 4956
+    },
+    {
+      "path": "artifacts/validation/phase01_sync_probe_20261202_7f5a.txt",
+      "sha256": "6823e66226074ea2a58f12738adab5820715feee2e545812c917f9318ec8b4e4",
+      "bytes": 24
+    },
+    {
+      "path": "artifacts/validation/read_probe.txt",
+      "sha256": "55ff4f55dfd5a578d383fae5f1bbeeac13149e26cd1eb33eeaf7ed82974140dc",
+      "bytes": 260
+    },
+    {
+      "path": "artifacts/validation/remote_data.txt",
+      "sha256": "d1be3ad08a71e620d5e79a2410350a5db376ca69f68d77f508438f615dee285f",
+      "bytes": 1202
+    },
+    {
+      "path": "artifacts/validation/remote_listing.txt",
+      "sha256": "ec19c6d749f440dc56c8d555522353f0b1b4b659cc7f5eeda65fefa7a221beb0",
+      "bytes": 138
+    },
+    {
+      "path": "artifacts/validation/sync_probe.txt",
+      "sha256": "7a3b26e18958f8559bee8ae6662aa54734bf2d66224781090135770397ed9c5b",
+      "bytes": 451
+    },
+    {
+      "path": "artifacts/validation/sync_strategy.txt",
+      "sha256": "3b46c91c0424df36342e03d07e84f826b66fd6c99c40e49479dd697a6ffa4958",
+      "bytes": 440
+    },
+    {
+      "path": "knowledge/platform_usage/analyst_forecast.md",
+      "sha256": "8f029f684cac9dbb6dd3e24739af3c024e34814f72f58a8735e398b6ec0d714d",
+      "bytes": 417
+    },
+    {
+      "path": "knowledge/platform_usage/custom_data.md",
+      "sha256": "caaf40ad27ff74dc807397a029386454fe673060003859af066f0a15356f79c8",
+      "bytes": 286
+    },
+    {
+      "path": "knowledge/platform_usage/factor_research.md",
+      "sha256": "5d85d694f38b4072e4aabad6273280d76544e215bcb17f618ba415a15dfcba7e",
+      "bytes": 567
+    },
+    {
+      "path": "knowledge/platform_usage/financial_api.md",
+      "sha256": "e35d95f48bd007c82b813b9d8762f810f56110736efb9df58aafb0511346171f",
+      "bytes": 618
+    },
+    {
+      "path": "knowledge/platform_usage/native_backtest.md",
+      "sha256": "939ff591999e0f8fcef29a20668f4a4974629be3ea7d4ef7551a760ec4f44649",
+      "bytes": 375
+    },
+    {
+      "path": "knowledge/platform_usage/securities_and_universe.md",
+      "sha256": "ec73a2c4ca09404d6fd6af33811e3d58557d2d04f717086266a3e9d91c5ccefe",
+      "bytes": 376
+    },
+    {
+      "path": "knowledge/platform_usage/supermind_connection.md",
+      "sha256": "963f906ad6740aba77977dbd8ce787ed9ee1973ea6c5e0e27d7c1b828938a0db",
+      "bytes": 453
+    },
+    {
+      "path": "knowledge/known_issues/open_issues.md",
+      "sha256": "90c5175b2ce1f7a365c9fc087fed127b79f9138afdbfe73ff06a1d7ee04b0c9b",
+      "bytes": 387
+    },
+    {
+      "path": "knowledge/known_issues/resolved_issues.md",
+      "sha256": "33bade850a7088d881a9f7231d4b517564719c6845e7539dc221a15ede213aae",
+      "bytes": 426
+    },
+    {
+      "path": "artifacts/validation/official_doctor.txt",
+      "sha256": "0f34c9d4518e5f06fcf04c5620e0383803df599670f8d2a67692fa6fcab2215a",
+      "bytes": 409
+    }
+  ]
+}

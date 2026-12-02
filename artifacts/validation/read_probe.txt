@@ -1,0 +1,4 @@
+execute_temp on kernel: b231c166-6baa-4418-97ab-2f99270c0e06
+
+[run.py] ── phase01_sync_probe_20261202_7f5a.txt ────────────────────────────────────────
+phase01 sync check 7f5a

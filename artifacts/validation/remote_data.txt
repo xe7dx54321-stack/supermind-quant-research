@@ -1,0 +1,31 @@
+[run.py] 任务已启动：PID=68842，日志=/Users/apple/Documents/基于SuperMind的自主量化投资研究与审计平台/artifacts/validation/phase01_data_运行进度.o9wt_u68.log，下载目录=/Users/apple/Documents/基于SuperMind的自主量化投资研究与审计平台/artifacts/validation
+[run.py] ========== supermind-mci 输出开始 ==========
+execute_temp on kernel: 624b5748-d3e3-4334-8756-7c4bd89bfe44
+REMOTE_PYTHON 3.11.5
+COMPUTE 437
+PRICE               close
+2023-01-03  1730.01
+2023-01-04  1725.01
+2023-01-05  1801.00
+2023-01-06  1803.77
+FINANCIAL   income_stat_symbol  income_stat_operating_income
+0          002689.SZ                  8.097486e+08
+{
+  "stdout": [
+    "REMOTE_PYTHON 3.11.5",
+    "COMPUTE 437",
+    "PRICE               close",
+    "2023-01-03  1730.01",
+    "2023-01-04  1725.01",
+    "2023-01-05  1801.00",
+    "2023-01-06  1803.77",
+    "FINANCIAL   income_stat_symbol  income_stat_operating_income",
+    "0          002689.SZ                  8.097486e+08"
+  ],
+  "stderr": [],
+  "result": null,
+  "error": null,
+  "images": []
+}
+[run.py] ========== supermind-mci 输出结束（退出码：0） ==========
+[run.py] supermind-mci execute-temp 已完成。

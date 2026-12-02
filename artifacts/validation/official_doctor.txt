@@ -1,0 +1,6 @@
+2026-12-02 官方 run.py doctor（脱敏摘要）
+本地目录：项目根目录
+远端目录：mcp/supermind_autonomous_research_phase01
+客户端：~/.supermind-mcp/bin/macos/arm64/supermind-mci
+MGLLM_API_KEY 已配置；supermind-mci 已安装；系统架构 arm64；Python 3.12.15；远端环境可用。
+诊断结果：全部通过；退出码 0。SSL_CERT_FILE=/etc/ssl/cert.pem；密钥值未保存。
