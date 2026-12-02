@@ -1,0 +1,260 @@
+{
+  "phase": "02",
+  "date": "2026-12-02",
+  "status": "READY_FOR_REVIEW",
+  "protocol_version": "1.0",
+  "base_commit": "223398f30ae776ee9106fb3e45264007795ccecb",
+  "verification": {
+    "synthetic_bundle_records": 15,
+    "pytest_total_passed": 16,
+    "phase02_pytest_passed": 14,
+    "acceptance_scenarios": {
+      "R01": "PASS",
+      "R02": "PASS",
+      "R03": "PASS",
+      "R04": "PASS",
+      "R05": "PASS",
+      "R06": "PASS",
+      "R07": "PASS",
+      "R08": "PASS",
+      "R09": "PASS",
+      "R10": "PASS",
+      "R11": "PASS",
+      "R12": "PASS"
+    },
+    "r12": {
+      "initial": "PARTIAL",
+      "fresh_agent_retest": "PASS",
+      "shared_local_workspace": true
+    },
+    "platform_research_runs": 0
+  },
+  "evidence_note": "SHA256 覆盖本阶段列出的项目文件。清单自身及提交哈希补录不进入文件摘要。",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "d1015fb8338311128bfe01797d4693de7d59cc11c7602a5cade46fda6824d1d9",
+      "bytes": 1507
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "fb7d88f5e7a33948837fe657d9fed4950c0f2944de5fb31f2ed6196fff2750e4",
+      "bytes": 733
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "sha256": "5b259a2327f3b119571ab033e66444eb98aa51db34a5a1aa834f76ef9029173d",
+      "bytes": 900
+    },
+    {
+      "path": "README.md",
+      "sha256": "1107f135a7aa9473113f5ad2d342f18068185bb391a8279ce66404c7cded97cc",
+      "bytes": 2707
+    },
+    {
+      "path": "config/project.yaml",
+      "sha256": "77d5ca5ceaae32b084ca1801ce933f1b8bf162cce6a538bf711038456b11102b",
+      "bytes": 524
+    },
+    {
+      "path": "knowledge/research_methods/SOURCES.md",
+      "sha256": "da710955ccfbc1c868983a50ecd47f2ee61b476e9be8cb4b2a410d9c7622c34e",
+      "bytes": 6143
+    },
+    {
+      "path": "protocols/Research_Audit_Interface.md",
+      "sha256": "c82a15d460b7e3f93e509edd765cf43ee0deae5533ebc123808c36eb3c5241f3",
+      "bytes": 1513
+    },
+    {
+      "path": "protocols/Research_Budget.md",
+      "sha256": "92797f5d08c602ed5bc8fd92850b8ae215a9315cfc97f78ebe3c5aff270b2cbd",
+      "bytes": 1697
+    },
+    {
+      "path": "protocols/Research_Knowledge.md",
+      "sha256": "cc2f36c708563c20870c7a67c21fdec41efb61f342d22ca28671021df1746d7d",
+      "bytes": 1374
+    },
+    {
+      "path": "protocols/Research_Loop.md",
+      "sha256": "88e3a3dcb656559fa100555223dc129bcdb2932be46983c2be1fac749cfa2daf",
+      "bytes": 1549
+    },
+    {
+      "path": "protocols/Research_Protocol.md",
+      "sha256": "46f5a1ecc335506cb9241bf0261b303076edc6d5cefc15370f898c19e4f5908e",
+      "bytes": 6473
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "d8b157a9625763e500eb7f8b73e7d68f369bca0e0dd524f82881a25476d264f0",
+      "bytes": 278
+    },
+    {
+      "path": "reports/Phase02_自主研究方法论建设验收报告.md",
+      "sha256": "00ca9550eedaa165b3e1f4da1bb8f400d865410e859a14a03f11adaca279ed05",
+      "bytes": 8561
+    },
+    {
+      "path": "requirements.lock",
+      "sha256": "c6631932993fb40122a54eb6161c0bc5467fe32b4e15c673eb0ecc4454c6ed40",
+      "bytes": 225
+    },
+    {
+      "path": "schemas/README.md",
+      "sha256": "43b312ce23278a8daaf00a9d959b056d5d444271785782f8a9b97e1c80dd9e89",
+      "bytes": 2164
+    },
+    {
+      "path": "schemas/audit_submission.schema.json",
+      "sha256": "3acb68eb926b79ebf4317fd851db40f9bd027a32679d86ccc6225a87e9594a1d",
+      "bytes": 5754
+    },
+    {
+      "path": "schemas/candidate.schema.json",
+      "sha256": "b1a4cd5c92950b5a8f89db7ff6cceecc7092b726633bb2e566e716550b82819a",
+      "bytes": 7304
+    },
+    {
+      "path": "schemas/experiment.schema.json",
+      "sha256": "a6f01cf7a507ac3f355b9d08071add676454a27b2daf5ec4b29e541f26b7f1ec",
+      "bytes": 5406
+    },
+    {
+      "path": "schemas/experiment_result.schema.json",
+      "sha256": "a28c040b8af808db5b347530f25721a38ebb846c00c04d6eb0d69da39b7f9355",
+      "bytes": 5765
+    },
+    {
+      "path": "schemas/factor.schema.json",
+      "sha256": "c48e074e4e368d59034b495fab6996b0800b89449bb36ffa6a1456a13949b872",
+      "bytes": 5499
+    },
+    {
+      "path": "schemas/hypothesis.schema.json",
+      "sha256": "49d9f6f465e0bf7d5ccf106b86f07d0d150f5400495fcb04e05afe076fdf059e",
+      "bytes": 3709
+    },
+    {
+      "path": "schemas/portfolio.schema.json",
+      "sha256": "b34dc03412cc2028341216761263e95e764c38b686c29f90a714a087a49d53ec",
+      "bytes": 4431
+    },
+    {
+      "path": "schemas/research_common.schema.json",
+      "sha256": "668d22a8ceeb261e2f75c590beca810ebaed033f9392f761250fdf29886eaba9",
+      "bytes": 4467
+    },
+    {
+      "path": "schemas/research_decision.schema.json",
+      "sha256": "fce913de144f52979f41f7008a41290f0469c10b0c88e1f1a278c8e24af11739",
+      "bytes": 4814
+    },
+    {
+      "path": "schemas/research_task.schema.json",
+      "sha256": "e6238d20025dba7be407f943aa73aa601c778117c2967d26e3931ac9098d6e6d",
+      "bytes": 9611
+    },
+    {
+      "path": "schemas/strategy.schema.json",
+      "sha256": "2aa8fb259d62026c36358cd3b6191953f5fe460a06b44b5eebb4451d4d807ee6",
+      "bytes": 3470
+    },
+    {
+      "path": "scripts/validate_research_contract.py",
+      "sha256": "14f0fb9dfabb59fb5e6d5d162943263ae9f3dc4a71f958f74e9ba30c75e0f57a",
+      "bytes": 17052
+    },
+    {
+      "path": "skills/research/SKILL.md",
+      "sha256": "87f8861fa5296e67e0aa01eaf76300cf882473d8d00cf3c506b9c266a90b44f1",
+      "bytes": 3915
+    },
+    {
+      "path": "tasks/templates/README.md",
+      "sha256": "f0e19bf855c253ae0a988ea777fb8b399fe2890c0ae52457513551d4da2bcd31",
+      "bytes": 1463
+    },
+    {
+      "path": "tasks/templates/audit_submission.template.yaml",
+      "sha256": "586e24ac95213bfd3553bc4585796ba54088d763fcd4f216e3ef0579c71bfb0e",
+      "bytes": 1148
+    },
+    {
+      "path": "tasks/templates/candidate.template.yaml",
+      "sha256": "e1b0cc2a11fad82aebe943728f6603e213345a22ba7db21f42cc6bdeeeade5de",
+      "bytes": 1552
+    },
+    {
+      "path": "tasks/templates/experiment.template.yaml",
+      "sha256": "90a712d4a9af25db111ce87ac3739ff2517618867e72fad851de81abb197502c",
+      "bytes": 1000
+    },
+    {
+      "path": "tasks/templates/experiment_result.template.yaml",
+      "sha256": "3707f8029acc6fc99097d21c5dbfbb58e6e797f31a417470a9a4c0d164b9832f",
+      "bytes": 1013
+    },
+    {
+      "path": "tasks/templates/factor.template.yaml",
+      "sha256": "041c05c1f0e99649b005f20ce1513d7e37cf3da606397a7db3d1c83a55bd4067",
+      "bytes": 1581
+    },
+    {
+      "path": "tasks/templates/hypothesis.template.yaml",
+      "sha256": "ac61de5ea26222bf283c7b60e44c4fdfbcf2744985470c41fa35a5aecb39a5ba",
+      "bytes": 1024
+    },
+    {
+      "path": "tasks/templates/portfolio.template.yaml",
+      "sha256": "2ec0012c18d7f1f934b53906fe1d52470aa1e48b41c5f9962c2c2b1972c24ba3",
+      "bytes": 1061
+    },
+    {
+      "path": "tasks/templates/research_decision.template.yaml",
+      "sha256": "b0f85f6059865863d555bb3e046ed403c5201bd5e3539a0f93cfe99ca6d5fbb1",
+      "bytes": 1145
+    },
+    {
+      "path": "tasks/templates/research_task.template.yaml",
+      "sha256": "e82c6c10aa916143dcb5a28e1dd85b877505e9719335e07cfead40c58003687f",
+      "bytes": 2327
+    },
+    {
+      "path": "tasks/templates/strategy.template.yaml",
+      "sha256": "a6c1ad9e106a75b71b4612d7c1d16d0dda6ee8fa9c8aa2569c6b3e83e5798517",
+      "bytes": 1064
+    },
+    {
+      "path": "tests/fixtures/research/exp-sim-factor-a.yaml",
+      "sha256": "50cb7aefdde872173eef353fb43b3d1c158617cde0135fb3aea877342bbf8608",
+      "bytes": 1017
+    },
+    {
+      "path": "tests/fixtures/research/exp-sim-factor-b.yaml",
+      "sha256": "2b3e5aab3f7c519a57307b55f22818f045aa1b1ba2dff2566b763b1c12c5eb41",
+      "bytes": 1017
+    },
+    {
+      "path": "tests/fixtures/research/fac-sim-turnover-b.yaml",
+      "sha256": "b7e01b8a20e8a3ce9cb40f1d284223f5d3e69775bb615a966ee9ed231b229f6d",
+      "bytes": 1581
+    },
+    {
+      "path": "tests/fixtures/research/res-sim-factor-a.yaml",
+      "sha256": "b1dcfb2cb781a8be5bff910169cef897448f87c37a553cb09196a8b1406a41ee",
+      "bytes": 997
+    },
+    {
+      "path": "tests/fixtures/research/res-sim-factor-b.yaml",
+      "sha256": "19c139a5237c9fdaa2ede7c4970154438d300159b5e361d9d1b112e351b30d2b",
+      "bytes": 998
+    },
+    {
+      "path": "tests/unit/test_research_contract.py",
+      "sha256": "df8a4bc87f2094fcf9a92d26747bf8195dfcd158d9727ab31e165f22a7cc4c37",
+      "bytes": 6678
+    }
+  ]
+}

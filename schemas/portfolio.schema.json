@@ -1,0 +1,228 @@
+{
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "portfolio"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(?:port)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^(?:task)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "$ref": "urn:supermind:research:common:1.0#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "linked_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:supermind:research:common:1.0#/$defs/id"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "code_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "config_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:supermind:research:common:1.0#/$defs/evidence"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "REGISTERED",
+        "EVALUATED",
+        "PARKED",
+        "REJECTED"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "portfolio_type": {
+      "enum": [
+        "MULTI_FACTOR",
+        "MULTI_STRATEGY"
+      ]
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:fac|str)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "minItems": 2,
+      "uniqueItems": true
+    },
+    "method": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "benchmark": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "incremental_plan": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "exposures": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "redundancy": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "overlap": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "weighting": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "trading_constraints": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "requires_portfolio_audit": {
+      "const": true
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "task_id",
+    "parent_id",
+    "linked_ids",
+    "schema_version",
+    "protocol_version",
+    "created_at",
+    "updated_at",
+    "code_version",
+    "config_version",
+    "evidence",
+    "status",
+    "reason",
+    "changes",
+    "portfolio_type",
+    "components",
+    "method",
+    "benchmark",
+    "incremental_plan",
+    "exposures",
+    "redundancy",
+    "overlap",
+    "weighting",
+    "trading_constraints",
+    "requires_portfolio_audit"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:research:portfolio:1.0",
+  "title": "portfolio",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "portfolio_type": {
+            "const": "MULTI_FACTOR"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(?:fac)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "minItems": 2,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "portfolio_type": {
+            "const": "MULTI_STRATEGY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(?:str)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "minItems": 2,
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  ]
+}

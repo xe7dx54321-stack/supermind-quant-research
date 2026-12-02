@@ -1,0 +1,254 @@
+{
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "research_decision"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(?:dec)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^(?:task)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "$ref": "urn:supermind:research:common:1.0#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "linked_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:supermind:research:common:1.0#/$defs/id"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "code_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "config_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:supermind:research:common:1.0#/$defs/evidence"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "RECORDED"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "previous_experiment_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:exp)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "action": {
+      "enum": [
+        "EXPLORE",
+        "REFINE",
+        "DIAGNOSE",
+        "COMBINE",
+        "FREEZE",
+        "PARK",
+        "REJECT",
+        "STOP"
+      ]
+    },
+    "actual_feedback": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "next_experiment_plan": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "used": {
+          "$ref": "urn:supermind:research:common:1.0#/$defs/observedBudget"
+        },
+        "remaining": {
+          "$ref": "urn:supermind:research:common:1.0#/$defs/observedBudget"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": [
+        "used",
+        "remaining",
+        "currency"
+      ],
+      "additionalProperties": false
+    },
+    "change_flags": {
+      "type": "object",
+      "properties": {
+        "hypothesis": {
+          "type": "boolean"
+        },
+        "parameters": {
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "hypothesis",
+        "parameters",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "approval_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "task_id",
+    "parent_id",
+    "linked_ids",
+    "schema_version",
+    "protocol_version",
+    "created_at",
+    "updated_at",
+    "code_version",
+    "config_version",
+    "evidence",
+    "status",
+    "reason",
+    "changes",
+    "previous_experiment_id",
+    "action",
+    "actual_feedback",
+    "next_experiment_plan",
+    "budget",
+    "change_flags",
+    "approval_ref"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:research:research_decision:1.0",
+  "title": "research_decision",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "STOP"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "next_experiment_plan": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "enum": [
+              "EXPLORE",
+              "REFINE",
+              "DIAGNOSE",
+              "COMBINE"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "next_experiment_plan": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  ]
+}

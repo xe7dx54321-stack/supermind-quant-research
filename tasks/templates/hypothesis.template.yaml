@@ -1,0 +1,29 @@
+# 合成示例，仅演示契约。使用时替换全部示例数据、引用、版本和时点。
+kind: hypothesis
+id: hyp-sim-liquidity
+task_id: task-sim-industry
+parent_id: task-sim-industry
+linked_ids: []
+schema_version: '1.0'
+protocol_version: '1.0'
+created_at: '2026-12-02T11:00:00Z'
+updated_at: '2026-12-02T11:00:00Z'
+code_version: sim-code-v1
+config_version: sim-config-v1
+evidence:
+- ref: synthetic://fixture/r02
+  description: 合成示例证据占位
+  sha256: null
+status: REGISTERED
+reason: 示例假设预登记。
+changes: []
+economic_mechanism: 流动性改善可能降低短期交易摩擦并吸引新增买方。
+expected_direction: 在示例条件下预期呈正向关系
+scope: 合成行业成员
+holding_period: 下一个调仓周期
+testable_claim: 扣费后，排序高组相较行业等权增量为正。
+falsification_condition: 增量方向与假设相反，或差异可由暴露与现金解释。
+alternative_explanations:
+- 规模暴露
+- 市场共振
+independent_mechanism_id: hyp-sim-liquidity

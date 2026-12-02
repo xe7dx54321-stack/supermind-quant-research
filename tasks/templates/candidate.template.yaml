@@ -1,0 +1,50 @@
+# 合成示例，仅演示契约。使用时替换全部示例数据、引用、版本和时点。
+kind: candidate
+id: cand-sim-fixed-v1
+task_id: task-sim-industry
+parent_id: str-sim-fixed
+linked_ids: []
+schema_version: '1.0'
+protocol_version: '1.0'
+created_at: '2026-12-02T11:00:00Z'
+updated_at: '2026-12-02T11:00:00Z'
+code_version: sim-code-v1
+config_version: sim-config-v1
+evidence:
+- ref: synthetic://fixture/r02
+  description: 合成示例证据占位
+  sha256: null
+status: FROZEN
+reason: 仅演示冻结结构及合成哈希，未实际冻结研究产物。
+changes: []
+subject_id: str-sim-fixed
+candidate_version: 1
+supersedes_id: null
+frozen_at: '2026-12-02T11:00:00Z'
+experiment_ids:
+- exp-sim-factor-a
+- exp-sim-factor-b
+- exp-sim-strategy
+result_ids:
+- res-sim-factor-a
+- res-sim-factor-b
+- res-sim-strategy
+native_backtest_ids:
+- SIM-NATIVE-001
+data_declaration: 合成数据声明 sim-dev-v1
+file_manifest:
+- role: CODE
+  path: simulated/code.py
+  sha256: 40e727e9d3a233cd6919ea22adccf31e3864d2d8ea13e3637cc0bcc8d83e438c
+- role: CONFIG
+  path: simulated/config.yaml
+  sha256: 9cca931e7563847b0b52503d83cb5c7da25d9cdc94721bd9dea01b26d32ee270
+- role: DATA_DECLARATION
+  path: simulated/data.json
+  sha256: bb148aacae2c029e0696409019550c3b775f7903bf6197bcfb07666c8a780b01
+- role: EXPERIMENT_INDEX
+  path: simulated/experiments.json
+  sha256: 274f8953ab94b83c4045ac177d717be3bb08d9f5b1e41edea46686f9bab439ba
+- role: NATIVE_BACKTEST
+  path: simulated/native-report.md
+  sha256: af980a5c406ab10e4f3566590d5bb8ad1d721d938f8293aae58186568c219363

@@ -1,0 +1,48 @@
+# 合成示例，仅演示契约。使用时替换全部示例数据、引用、版本和时点。
+kind: research_decision
+id: dec-sim-stop
+task_id: task-sim-industry
+parent_id: exp-sim-strategy
+linked_ids: []
+schema_version: '1.0'
+protocol_version: '1.0'
+created_at: '2026-12-02T11:00:00Z'
+updated_at: '2026-12-02T11:00:00Z'
+code_version: sim-code-v1
+config_version: sim-config-v1
+evidence:
+- ref: synthetic://fixture/r02
+  description: 合成示例证据占位
+  sha256: null
+status: RECORDED
+reason: 按示例停止条件结束当前研究。
+changes: []
+previous_experiment_id: exp-sim-strategy
+action: STOP
+actual_feedback: 研究证据不足，按示例停止条件停止追加实验。
+next_experiment_plan: null
+budget:
+  used:
+    hypotheses: 1
+    candidates: 3
+    remote_runs: 2
+    backtests: 1
+    iteration_depth: 0
+    freezes: 1
+    compute_seconds: 6
+    cost: 0
+  remaining:
+    hypotheses: 1
+    candidates: 1
+    remote_runs: 4
+    backtests: 2
+    iteration_depth: 2
+    freezes: 0
+    compute_seconds: 594
+    cost: 0
+  currency: CNY
+change_flags:
+  hypothesis: false
+  parameters: false
+  scope: false
+approval_ref: null

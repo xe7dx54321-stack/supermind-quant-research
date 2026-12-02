@@ -1,0 +1,458 @@
+{
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "research_task"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(?:task)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^(?:task)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "$ref": "urn:supermind:research:common:1.0#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "linked_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:supermind:research:common:1.0#/$defs/id"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "code_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "config_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:supermind:research:common:1.0#/$defs/evidence"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "READY",
+        "BLOCKED",
+        "CLOSED"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "research_type": {
+      "enum": [
+        "INDUSTRY",
+        "MARKET_WIDE_SELECTION",
+        "SECTOR_ROTATION",
+        "TIMING",
+        "MULTI_STRATEGY"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "market": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "assets": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "universe": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "timezone": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "market",
+        "assets",
+        "universe",
+        "timezone"
+      ],
+      "additionalProperties": false
+    },
+    "return_objective": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "risk_objective": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "trade_frequency": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "capital": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "additionalProperties": false
+    },
+    "benchmark": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "user_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "agent_discretion": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "approval_required": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "authorization_ref": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "permissions": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "RESEARCH_ONLY"
+        },
+        "live_trading": {
+          "const": false
+        },
+        "real_orders": {
+          "const": false
+        },
+        "paid_service_purchase": {
+          "const": false
+        },
+        "unauthorized_external_upload": {
+          "const": false
+        }
+      },
+      "required": [
+        "mode",
+        "live_trading",
+        "real_orders",
+        "paid_service_purchase",
+        "unauthorized_external_upload"
+      ],
+      "additionalProperties": false
+    },
+    "audit_policy": {
+      "type": "object",
+      "properties": {
+        "independent_review": {
+          "const": true
+        },
+        "policy_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "independent_review",
+        "policy_ref"
+      ],
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "limits": {
+          "$ref": "urn:supermind:research:common:1.0#/$defs/budget"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "authorization_ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "stop_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "limits",
+        "currency",
+        "authorization_ref",
+        "stop_conditions"
+      ],
+      "additionalProperties": false
+    },
+    "sample_policy": {
+      "type": "object",
+      "properties": {
+        "development": {
+          "$ref": "urn:supermind:research:common:1.0#/$defs/period"
+        },
+        "validation": {
+          "$ref": "urn:supermind:research:common:1.0#/$defs/period"
+        },
+        "final_test": {
+          "type": "object",
+          "properties": {
+            "definition_ref": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "version": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "window": {
+              "anyOf": [
+                {
+                  "$ref": "urn:supermind:research:common:1.0#/$defs/sampleWindow"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "exposure": {
+              "enum": [
+                "UNSEEN",
+                "SEEN",
+                "UNKNOWN"
+              ]
+            },
+            "after_freeze_only": {
+              "const": true
+            }
+          },
+          "required": [
+            "definition_ref",
+            "version",
+            "window",
+            "exposure",
+            "after_freeze_only"
+          ],
+          "additionalProperties": false
+        },
+        "forward": {
+          "type": "object",
+          "properties": {
+            "plan": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "window": {
+              "anyOf": [
+                {
+                  "$ref": "urn:supermind:research:common:1.0#/$defs/sampleWindow"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "plan",
+            "window"
+          ],
+          "additionalProperties": false
+        },
+        "prior_exposure": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "RECORDED",
+                "NONE",
+                "UNKNOWN"
+              ]
+            },
+            "details": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "details"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "development",
+        "validation",
+        "final_test",
+        "forward",
+        "prior_exposure"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "task_id",
+    "parent_id",
+    "linked_ids",
+    "schema_version",
+    "protocol_version",
+    "created_at",
+    "updated_at",
+    "code_version",
+    "config_version",
+    "evidence",
+    "status",
+    "reason",
+    "changes",
+    "title",
+    "research_type",
+    "scope",
+    "return_objective",
+    "risk_objective",
+    "trade_frequency",
+    "capital",
+    "benchmark",
+    "user_constraints",
+    "agent_discretion",
+    "approval_required",
+    "authorization_ref",
+    "permissions",
+    "audit_policy",
+    "budget",
+    "sample_policy"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:research:research_task:1.0",
+  "title": "research_task",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "READY",
+              "CLOSED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "config_version": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  ]
+}

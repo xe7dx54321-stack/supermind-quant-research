@@ -1,0 +1,278 @@
+{
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "audit_submission"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(?:audsub)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^(?:task)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "$ref": "urn:supermind:research:common:1.0#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "linked_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:supermind:research:common:1.0#/$defs/id"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "code_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "config_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:supermind:research:common:1.0#/$defs/evidence"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "SUBMITTED",
+        "WITHDRAWN"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "candidate_id": {
+      "type": "string",
+      "pattern": "^(?:cand)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "audited_subject_type": {
+      "enum": [
+        "STRATEGY",
+        "PORTFOLIO"
+      ]
+    },
+    "experiment_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:exp)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "result_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:res)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "native_backtest_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "sample_exposure": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "final_test_definition_ref": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "policy_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "submitted_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "submitter_role": {
+      "const": "RESEARCH"
+    },
+    "independent_review_required": {
+      "const": true
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "task_id",
+    "parent_id",
+    "linked_ids",
+    "schema_version",
+    "protocol_version",
+    "created_at",
+    "updated_at",
+    "code_version",
+    "config_version",
+    "evidence",
+    "status",
+    "reason",
+    "changes",
+    "candidate_id",
+    "audited_subject_type",
+    "experiment_ids",
+    "result_ids",
+    "native_backtest_ids",
+    "sample_exposure",
+    "final_test_definition_ref",
+    "limitations",
+    "policy_ref",
+    "submitted_at",
+    "submitter_role",
+    "independent_review_required"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:research:audit_submission:1.0",
+  "title": "audit_submission",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "SUBMITTED",
+              "WITHDRAWN"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code_version": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "config_version": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "submitted_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:supermind:research:common:1.0#/$defs/evidence"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "experiment_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(?:exp)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "result_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(?:res)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "native_backtest_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  ]
+}

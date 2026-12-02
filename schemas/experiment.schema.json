@@ -1,0 +1,276 @@
+{
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "experiment"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(?:exp)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^(?:task)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "$ref": "urn:supermind:research:common:1.0#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "linked_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:supermind:research:common:1.0#/$defs/id"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "code_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "config_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:supermind:research:common:1.0#/$defs/evidence"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "PLANNED",
+        "REGISTERED",
+        "RUNNING",
+        "CLOSED"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "hypothesis_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:hyp)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "subject_id": {
+      "type": "string",
+      "pattern": "^(?:fac|str|port)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "attempt_type": {
+      "enum": [
+        "CANDIDATE",
+        "RETRY",
+        "REPRODUCTION"
+      ]
+    },
+    "batch_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:batch)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "baseline": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "comparison_plan": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "falsification_criterion": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "sample": {
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "enum": [
+            "DEVELOPMENT",
+            "VALIDATION"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "window": {
+          "$ref": "urn:supermind:research:common:1.0#/$defs/sampleWindow"
+        }
+      },
+      "required": [
+        "purpose",
+        "version",
+        "window"
+      ],
+      "additionalProperties": false
+    },
+    "iteration_depth": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "estimated_resources": {
+      "type": "object",
+      "properties": {
+        "remote_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "backtests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "compute_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cost": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "remote_runs",
+        "backtests",
+        "compute_seconds",
+        "cost"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "task_id",
+    "parent_id",
+    "linked_ids",
+    "schema_version",
+    "protocol_version",
+    "created_at",
+    "updated_at",
+    "code_version",
+    "config_version",
+    "evidence",
+    "status",
+    "reason",
+    "changes",
+    "hypothesis_ids",
+    "subject_id",
+    "attempt_type",
+    "batch_id",
+    "baseline",
+    "comparison_plan",
+    "falsification_criterion",
+    "sample",
+    "iteration_depth",
+    "estimated_resources"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:research:experiment:1.0",
+  "title": "experiment",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "REGISTERED",
+              "RUNNING",
+              "CLOSED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code_version": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "config_version": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "attempt_type": {
+            "enum": [
+              "RETRY",
+              "REPRODUCTION"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parent_id": {
+            "type": "string",
+            "pattern": "^(?:exp)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        }
+      }
+    }
+  ]
+}

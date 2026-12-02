@@ -1,0 +1,90 @@
+# 合成示例，仅演示契约。使用时替换全部示例数据、引用、版本和时点。
+kind: research_task
+id: task-sim-industry
+task_id: task-sim-industry
+parent_id: null
+linked_ids: []
+schema_version: '1.0'
+protocol_version: '1.0'
+created_at: '2026-12-02T11:00:00Z'
+updated_at: '2026-12-02T11:00:00Z'
+code_version: sim-code-v1
+config_version: sim-config-v1
+evidence:
+- ref: synthetic://fixture/r02
+  description: 合成示例证据占位
+  sha256: null
+status: READY
+reason: 合成研究任务，用于演示契约。
+changes: []
+title: 合成行业研究
+research_type: INDUSTRY
+scope:
+  market: 合成市场
+  assets: 合成股票
+  universe: 按合成行业成员表逐期确定
+  timezone: Asia/Shanghai
+return_objective: 比较扣费后年内收益与合成行业等权基准
+risk_objective: 比较回撤与波动，记录暴露及集中度
+trade_frequency: 月度调仓
+capital:
+  amount: 1000000
+  currency: CNY
+benchmark: 合成行业等权
+user_constraints:
+- 仅合成数据
+- 仅研究用途
+- 费用授权为 0
+agent_discretion:
+- 选择对照和预登记因子变体
+approval_required:
+- 变更市场、频次、预算或资金须获授权
+authorization_ref: synthetic://authorization/r02
+permissions:
+  mode: RESEARCH_ONLY
+  live_trading: false
+  real_orders: false
+  paid_service_purchase: false
+  unauthorized_external_upload: false
+audit_policy:
+  independent_review: true
+  policy_ref: null
+budget:
+  limits:
+    hypotheses: 2
+    candidates: 4
+    remote_runs: 6
+    backtests: 3
+    iteration_depth: 2
+    freezes: 1
+    compute_seconds: 600
+    cost: 0
+  currency: CNY
+  authorization_ref: synthetic://authorization/r02
+  stop_conditions:
+  - 预算耗尽
+  - 关键时点证据无法获得
+sample_policy:
+  development:
+    version: sim-dev-v1
+    window:
+      start: '2000-01-01'
+      end: '2000-06-30'
+  validation:
+    version: sim-val-v1
+    window:
+      start: '2000-07-01'
+      end: '2000-12-31'
+  final_test:
+    definition_ref: synthetic://sample/heldout-v1
+    version: sim-holdout-v1
+    window: null
+    exposure: UNSEEN
+    after_freeze_only: true
+  forward:
+    plan: 冻结后自然产生的合成样本，在独立授权时登记
+    window: null
+  prior_exposure:
+    status: RECORDED
+    details:
+    - 开发及验证合成样本均已见，未访问最终测试数据

@@ -1,0 +1,185 @@
+{
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "strategy"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(?:str)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^(?:task)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "$ref": "urn:supermind:research:common:1.0#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "linked_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:supermind:research:common:1.0#/$defs/id"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "code_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "config_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:supermind:research:common:1.0#/$defs/evidence"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "REGISTERED",
+        "EVALUATED",
+        "PARKED",
+        "REJECTED"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "factor_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:fac)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "engine": {
+      "const": "SUPERMIND_NATIVE"
+    },
+    "universe": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "signal": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "eligibility": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "selection": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "weighting": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "exposure": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "rebalancing": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "execution": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "cost": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "benchmark": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "task_id",
+    "parent_id",
+    "linked_ids",
+    "schema_version",
+    "protocol_version",
+    "created_at",
+    "updated_at",
+    "code_version",
+    "config_version",
+    "evidence",
+    "status",
+    "reason",
+    "changes",
+    "factor_ids",
+    "engine",
+    "universe",
+    "signal",
+    "eligibility",
+    "selection",
+    "weighting",
+    "exposure",
+    "rebalancing",
+    "execution",
+    "cost",
+    "benchmark"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:research:strategy:1.0",
+  "title": "strategy"
+}

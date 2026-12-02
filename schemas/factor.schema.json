@@ -1,0 +1,272 @@
+{
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "factor"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(?:fac)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^(?:task)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "$ref": "urn:supermind:research:common:1.0#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "linked_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:supermind:research:common:1.0#/$defs/id"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "code_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "config_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:supermind:research:common:1.0#/$defs/evidence"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "REGISTERED",
+        "EVALUATED",
+        "PARKED",
+        "REJECTED"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "hypothesis_id": {
+      "type": "string",
+      "pattern": "^(?:hyp)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "role": {
+      "enum": [
+        "ALPHA",
+        "TIMING",
+        "RISK",
+        "ELIGIBILITY",
+        "WEIGHTING"
+      ]
+    },
+    "expression": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "hypothesis_alignment": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "data_fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "dictionary_version": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "units": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "availability": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "name",
+          "source",
+          "dictionary_version",
+          "units",
+          "availability"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "observation_time": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "tradable_return_start": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "missing_rule": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "near_zero_rule": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "outlier_rule": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "fiscal_year_alignment": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "complexity": {
+      "type": "object",
+      "properties": {
+        "operators": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "free_parameters": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "rationale": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "operators",
+        "free_parameters",
+        "rationale"
+      ],
+      "additionalProperties": false
+    },
+    "originality_comparison": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "redundancy_plan": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "incremental_plan": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "evaluation_method": {
+      "enum": [
+        "SUPERMIND_NATIVE",
+        "OFFICIAL_TEMPLATE",
+        "CUSTOM_EXPLORATORY"
+      ]
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "task_id",
+    "parent_id",
+    "linked_ids",
+    "schema_version",
+    "protocol_version",
+    "created_at",
+    "updated_at",
+    "code_version",
+    "config_version",
+    "evidence",
+    "status",
+    "reason",
+    "changes",
+    "hypothesis_id",
+    "role",
+    "expression",
+    "hypothesis_alignment",
+    "data_fields",
+    "observation_time",
+    "tradable_return_start",
+    "missing_rule",
+    "near_zero_rule",
+    "outlier_rule",
+    "fiscal_year_alignment",
+    "complexity",
+    "originality_comparison",
+    "redundancy_plan",
+    "incremental_plan",
+    "evaluation_method"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:research:factor:1.0",
+  "title": "factor"
+}

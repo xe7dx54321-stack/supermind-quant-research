@@ -1,0 +1,39 @@
+# 合成示例，仅演示契约。使用时替换全部示例数据、引用、版本和时点。
+kind: audit_submission
+id: audsub-sim-fixed-v1
+task_id: task-sim-industry
+parent_id: cand-sim-fixed-v1
+linked_ids: []
+schema_version: '1.0'
+protocol_version: '1.0'
+created_at: '2026-12-02T11:00:00Z'
+updated_at: '2026-12-02T11:00:00Z'
+code_version: sim-code-v1
+config_version: sim-config-v1
+evidence:
+- ref: synthetic://fixture/r02
+  description: 合成示例证据占位
+  sha256: null
+status: SUBMITTED
+reason: 仅演示交接字段，无真实审计请求。
+changes: []
+candidate_id: cand-sim-fixed-v1
+audited_subject_type: STRATEGY
+experiment_ids:
+- exp-sim-factor-a
+- exp-sim-factor-b
+- exp-sim-strategy
+result_ids:
+- res-sim-factor-a
+- res-sim-factor-b
+- res-sim-strategy
+native_backtest_ids:
+- SIM-NATIVE-001
+sample_exposure: 已接触开发集和验证集，最终测试内容始终隔离。
+final_test_definition_ref: synthetic://sample/heldout-v1
+limitations:
+- 合成记录，证据路径为占位符，不供真实审计。
+policy_ref: null
+submitted_at: '2026-12-02T11:00:00Z'
+submitter_role: RESEARCH
+independent_review_required: true

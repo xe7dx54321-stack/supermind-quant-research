@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:research:common:1.0",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^(?:task|hyp|fac|exp|res|dec|str|port|cand|audsub)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "description",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "hypotheses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "remote_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "backtests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "iteration_depth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "freezes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "compute_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cost": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "hypotheses",
+        "candidates",
+        "remote_runs",
+        "backtests",
+        "iteration_depth",
+        "freezes",
+        "compute_seconds",
+        "cost"
+      ],
+      "additionalProperties": false
+    },
+    "observedBudget": {
+      "type": "object",
+      "properties": {
+        "hypotheses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "remote_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "backtests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "iteration_depth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "freezes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "compute_seconds": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cost": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "hypotheses",
+        "candidates",
+        "remote_runs",
+        "backtests",
+        "iteration_depth",
+        "freezes",
+        "compute_seconds",
+        "cost"
+      ],
+      "additionalProperties": false
+    },
+    "manifestEntry": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "enum": [
+            "CODE",
+            "CONFIG",
+            "DATA_DECLARATION",
+            "EXPERIMENT_INDEX",
+            "NATIVE_BACKTEST",
+            "OTHER"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "role",
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "sampleWindow": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date"
+        },
+        "end": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "period": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "window": {
+          "$ref": "urn:supermind:research:common:1.0#/$defs/sampleWindow"
+        }
+      },
+      "required": [
+        "version",
+        "window"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -2,7 +2,7 @@
 name = "supermind-quant-research"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["PyYAML==6.0.3"]
+dependencies = ["PyYAML==6.0.3", "jsonschema==4.26.0", "referencing==0.37.0"]
 [project.optional-dependencies]
 test = ["pytest==8.4.2"]
 [tool.pytest.ini_options]
