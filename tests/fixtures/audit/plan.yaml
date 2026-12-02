@@ -1,0 +1,156 @@
+# 合成流程验收例，无真实审计结论。
+kind: audit_plan
+id: aplan-sim-industry
+schema_version: '1.0'
+protocol_version: '1.0'
+policy_version: '1.0'
+purpose: SYNTHETIC
+created_at: '2026-12-03T11:00:00Z'
+snapshot:
+  task_id: task-sim-industry
+  candidate_id: cand-sim-fixed-v1
+  submission_id: audsub-sim-fixed-v1
+  task_sha256: e82c6c10aa916143dcb5a28e1dd85b877505e9719335e07cfead40c58003687f
+  candidate_sha256: e1b0cc2a11fad82aebe943728f6603e213345a22ba7db21f42cc6bdeeeade5de
+  submission_sha256: 586e24ac95213bfd3553bc4585796ba54088d763fcd4f216e3ef0579c71bfb0e
+status: LOCKED
+locked_at: '2026-12-03T11:01:00Z'
+policy_ref: protocols/Audit_Policy.md
+auditor_id: synthetic/auditor
+research_actor_ids:
+- synthetic/researcher
+process_authorization_ref: synthetic://authorized-process/audit
+planned_checks:
+- check_key: akey-a0
+  module: A0
+  dimension: CORRECTNESS
+  required: true
+  method: frozen-integrity
+  prerequisites:
+  - 引述合成证据索引
+  criterion: 示例满足预定的模拟规则
+  fallback: null
+  non_applicability_rule: null
+  statistical_design: null
+- check_key: akey-a1
+  module: A1
+  dimension: CORRECTNESS
+  required: true
+  method: historical-data
+  prerequisites:
+  - 引述合成证据索引
+  criterion: 示例满足预定的模拟规则
+  fallback: null
+  non_applicability_rule: null
+  statistical_design: null
+- check_key: akey-a2
+  module: A2
+  dimension: CORRECTNESS
+  required: true
+  method: native-reconciliation
+  prerequisites:
+  - 引述合成证据索引
+  criterion: 示例满足预定的模拟规则
+  fallback: null
+  non_applicability_rule: null
+  statistical_design: null
+- check_key: akey-a3
+  module: A3
+  dimension: VALIDITY
+  required: true
+  method: factor-coverage
+  prerequisites:
+  - 引述合成证据索引
+  criterion: 示例满足预定的模拟规则
+  fallback: null
+  non_applicability_rule: null
+  statistical_design: null
+- check_key: akey-a4
+  module: A4
+  dimension: VALIDITY
+  required: true
+  method: hac-difference
+  prerequisites:
+  - 引述合成证据索引
+  criterion: 示例满足预定的模拟规则
+  fallback: null
+  non_applicability_rule: null
+  statistical_design:
+    family_id: afam-sim-confirmation
+    estimand: 模拟逐期净超额均值
+    null_hypothesis: 均值不高于模拟经济下限
+    alternative_hypothesis: 均值高于模拟经济下限
+    direction: GREATER
+    alpha: 0.05
+    target_power: 0.8
+    minimum_effect: 0.01
+    design_alternative: 0.03
+    unit: 模拟百分点
+    benchmark: 合成等权
+    loss_or_return_definition: 完全虚构的逐期净超额收益
+    multiplicity: 单一模拟终点
+    dependence: 预定 HAC 检查，仅演示
+    sample_requirement: 模拟规划数与实际覆盖均须核查
+- check_key: akey-a5
+  module: A5
+  dimension: VALIDITY
+  required: true
+  method: selection-family
+  prerequisites:
+  - 引述合成证据索引
+  criterion: 示例满足预定的模拟规则
+  fallback: null
+  non_applicability_rule: null
+  statistical_design: null
+- check_key: akey-a6-c
+  module: A6
+  dimension: CORRECTNESS
+  required: true
+  method: holdout-access
+  prerequisites:
+  - 引述合成证据索引
+  criterion: 示例满足预定的模拟规则
+  fallback: null
+  non_applicability_rule: null
+  statistical_design: null
+- check_key: akey-a6-v
+  module: A6
+  dimension: VALIDITY
+  required: true
+  method: holdout-evidence
+  prerequisites:
+  - 引述合成证据索引
+  criterion: 示例满足预定的模拟规则
+  fallback: null
+  non_applicability_rule: null
+  statistical_design: null
+- check_key: akey-a7
+  module: A7
+  dimension: VALIDITY
+  required: true
+  method: portfolio-review
+  prerequisites:
+  - 引述合成证据索引
+  criterion: 示例满足预定的模拟规则
+  fallback: null
+  non_applicability_rule: 仅当冻结对象为独立策略且无组合主张
+  statistical_design: null
+- check_key: akey-a8
+  module: A8
+  dimension: SUITABILITY
+  required: true
+  method: user-constraints
+  prerequisites:
+  - 引述合成证据索引
+  criterion: 示例满足预定的模拟规则
+  fallback: null
+  non_applicability_rule: null
+  statistical_design: null
+final_sample:
+  definition_ref: synthetic://sample/heldout-v1
+  version: sim-holdout-v1
+  exposure_at_lock: UNSEEN
+  access_rule: 仅合成 Audit Agent 执行模拟授权
+  disclosure_rule: 本例不披露明细
+exposure_history: 合成研究此前已见开发及验证区间
+tool_plan: 仅模拟，未运行统计实现

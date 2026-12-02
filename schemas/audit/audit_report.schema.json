@@ -1,0 +1,226 @@
+{
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "audit_report"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^arpt-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "policy_version": {
+      "const": "1.0"
+    },
+    "purpose": {
+      "enum": [
+        "SYNTHETIC",
+        "INDEPENDENT_AUDIT"
+      ]
+    },
+    "created_at": {
+      "$ref": "urn:supermind:audit:common:1.0#/$defs/timestamp"
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^aplan-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "snapshot": {
+      "$ref": "urn:supermind:audit:common:1.0#/$defs/snapshot"
+    },
+    "auditor_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "evidence_manifest_id": {
+      "type": "string",
+      "pattern": "^aevm-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "check_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^acheck-[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "minItems": 9,
+      "uniqueItems": true
+    },
+    "dimensions": {
+      "type": "object",
+      "properties": {
+        "CORRECTNESS": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "INCONCLUSIVE"
+          ]
+        },
+        "VALIDITY": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "INCONCLUSIVE"
+          ]
+        },
+        "SUITABILITY": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "INCONCLUSIVE"
+          ]
+        }
+      },
+      "required": [
+        "CORRECTNESS",
+        "VALIDITY",
+        "SUITABILITY"
+      ],
+      "additionalProperties": false
+    },
+    "disposition": {
+      "enum": [
+        "ELIGIBLE",
+        "OBSERVATION",
+        "REJECTED",
+        "PENDING_EVIDENCE"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "follow_up": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "final_sample_verdict": {
+      "enum": [
+        "INDEPENDENT_EVIDENCE_USED",
+        "UNAVAILABLE",
+        "PREVIOUSLY_SEEN",
+        "NOT_EXECUTED"
+      ]
+    },
+    "final_sample_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "enum": [
+              "AUTHORIZED",
+              "EXECUTED",
+              "DISCLOSED"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actor": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "scope": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "evidence_id": {
+            "$ref": "urn:supermind:audit:common:1.0#/$defs/evidence_id"
+          }
+        },
+        "required": [
+          "event",
+          "at",
+          "actor",
+          "scope",
+          "evidence_id"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "schema_version",
+    "protocol_version",
+    "policy_version",
+    "purpose",
+    "created_at",
+    "plan_id",
+    "snapshot",
+    "auditor_id",
+    "evidence_manifest_id",
+    "check_ids",
+    "dimensions",
+    "disposition",
+    "rationale",
+    "limitations",
+    "follow_up",
+    "final_sample_verdict",
+    "final_sample_events"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "ELIGIBLE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "dimensions": {
+            "type": "object",
+            "properties": {
+              "CORRECTNESS": {
+                "const": "PASS"
+              },
+              "VALIDITY": {
+                "const": "PASS"
+              },
+              "SUITABILITY": {
+                "const": "PASS"
+              }
+            },
+            "required": [
+              "CORRECTNESS",
+              "VALIDITY",
+              "SUITABILITY"
+            ],
+            "additionalProperties": false
+          },
+          "final_sample_verdict": {
+            "const": "INDEPENDENT_EVIDENCE_USED"
+          }
+        }
+      }
+    }
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:audit:report:1.0"
+}

@@ -1,0 +1,402 @@
+{
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "audit_check"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^acheck-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "policy_version": {
+      "const": "1.0"
+    },
+    "purpose": {
+      "enum": [
+        "SYNTHETIC",
+        "INDEPENDENT_AUDIT"
+      ]
+    },
+    "created_at": {
+      "$ref": "urn:supermind:audit:common:1.0#/$defs/timestamp"
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^aplan-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "check_key": {
+      "type": "string",
+      "pattern": "^akey-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "module": {
+      "enum": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8"
+      ]
+    },
+    "dimension": {
+      "enum": [
+        "CORRECTNESS",
+        "VALIDITY",
+        "SUITABILITY"
+      ]
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "INCONCLUSIVE",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "execution_status": {
+      "enum": [
+        "NOT_RUN",
+        "SUCCEEDED",
+        "ERROR",
+        "BLOCKED"
+      ]
+    },
+    "method_used": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "fallback_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "execution_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:supermind:audit:common:1.0#/$defs/evidence_id"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "estimate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "interval": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "lower": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "upper": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "level": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 1
+                  }
+                },
+                "required": [
+                  "lower",
+                  "upper",
+                  "level"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "p_raw": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "p_adjusted": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "n_observed": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "n_effective": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "method_notes": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "metric",
+          "estimate",
+          "unit",
+          "interval",
+          "p_raw",
+          "p_adjusted",
+          "n_observed",
+          "n_effective",
+          "method_notes"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "applicability_basis": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "first_results_access_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "schema_version",
+    "protocol_version",
+    "policy_version",
+    "purpose",
+    "created_at",
+    "plan_id",
+    "check_key",
+    "module",
+    "dimension",
+    "status",
+    "execution_status",
+    "method_used",
+    "fallback_reason",
+    "execution_ref",
+    "evidence_ids",
+    "reason",
+    "gaps",
+    "measurements",
+    "applicability_basis",
+    "first_results_access_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "execution_status": {
+            "const": "SUCCEEDED"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:supermind:audit:common:1.0#/$defs/evidence_id"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "NOT_APPLICABLE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "execution_status": {
+            "const": "NOT_RUN"
+          },
+          "applicability_basis": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:supermind:audit:common:1.0#/$defs/evidence_id"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "INCONCLUSIVE"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "applicability_basis": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "INCONCLUSIVE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "gaps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:audit:check:1.0"
+}

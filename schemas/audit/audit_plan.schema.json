@@ -1,0 +1,355 @@
+{
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "audit_plan"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^aplan-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "policy_version": {
+      "const": "1.0"
+    },
+    "purpose": {
+      "enum": [
+        "SYNTHETIC",
+        "INDEPENDENT_AUDIT"
+      ]
+    },
+    "created_at": {
+      "$ref": "urn:supermind:audit:common:1.0#/$defs/timestamp"
+    },
+    "snapshot": {
+      "$ref": "urn:supermind:audit:common:1.0#/$defs/snapshot"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "LOCKED"
+      ]
+    },
+    "locked_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "policy_ref": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "auditor_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "research_actor_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "process_authorization_ref": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "planned_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "check_key": {
+            "type": "string",
+            "pattern": "^akey-[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "module": {
+            "enum": [
+              "A0",
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8"
+            ]
+          },
+          "dimension": {
+            "enum": [
+              "CORRECTNESS",
+              "VALIDITY",
+              "SUITABILITY"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "method": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "criterion": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "fallback": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "non_applicability_rule": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "statistical_design": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "family_id": {
+                    "type": "string",
+                    "pattern": "^afam-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  },
+                  "estimand": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "null_hypothesis": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "alternative_hypothesis": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "direction": {
+                    "enum": [
+                      "GREATER",
+                      "LESS",
+                      "TWO_SIDED"
+                    ]
+                  },
+                  "alpha": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 1
+                  },
+                  "target_power": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 1
+                  },
+                  "minimum_effect": {
+                    "type": "number"
+                  },
+                  "design_alternative": {
+                    "type": "number"
+                  },
+                  "unit": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "benchmark": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "loss_or_return_definition": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "multiplicity": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "dependence": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "sample_requirement": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "family_id",
+                  "estimand",
+                  "null_hypothesis",
+                  "alternative_hypothesis",
+                  "direction",
+                  "alpha",
+                  "target_power",
+                  "minimum_effect",
+                  "design_alternative",
+                  "unit",
+                  "benchmark",
+                  "loss_or_return_definition",
+                  "multiplicity",
+                  "dependence",
+                  "sample_requirement"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "check_key",
+          "module",
+          "dimension",
+          "required",
+          "method",
+          "prerequisites",
+          "criterion",
+          "fallback",
+          "non_applicability_rule",
+          "statistical_design"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 9,
+      "uniqueItems": true
+    },
+    "final_sample": {
+      "type": "object",
+      "properties": {
+        "definition_ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "exposure_at_lock": {
+          "enum": [
+            "UNSEEN",
+            "SEEN",
+            "UNKNOWN"
+          ]
+        },
+        "access_rule": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "disclosure_rule": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "definition_ref",
+        "version",
+        "exposure_at_lock",
+        "access_rule",
+        "disclosure_rule"
+      ],
+      "additionalProperties": false
+    },
+    "exposure_history": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "tool_plan": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "schema_version",
+    "protocol_version",
+    "policy_version",
+    "purpose",
+    "created_at",
+    "snapshot",
+    "status",
+    "locked_at",
+    "policy_ref",
+    "auditor_id",
+    "research_actor_ids",
+    "process_authorization_ref",
+    "planned_checks",
+    "final_sample",
+    "exposure_history",
+    "tool_plan"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "LOCKED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "locked_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "DRAFT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "locked_at": {
+            "const": null
+          }
+        }
+      }
+    }
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:audit:plan:1.0"
+}

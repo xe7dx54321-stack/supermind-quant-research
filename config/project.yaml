@@ -1,4 +1,4 @@
-project: {name: supermind_quant_research, version: 0.1.0, phase: "02", mode: research_only}
+project: {name: supermind_quant_research, version: 0.1.0, phase: "03", mode: research_only}
 platform: {provider: supermind, use_native_backtest: true, use_official_skill: true}
 permissions: {live_trading: false, paid_service_purchase: false, external_upload: false}
 research: {independent_audit_required: true, experiment_registration_required: true}

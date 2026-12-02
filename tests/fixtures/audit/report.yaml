@@ -1,0 +1,50 @@
+# 合成流程验收例，无真实审计结论。
+kind: audit_report
+id: arpt-sim-industry
+schema_version: '1.0'
+protocol_version: '1.0'
+policy_version: '1.0'
+purpose: SYNTHETIC
+created_at: '2026-12-03T11:30:00Z'
+snapshot:
+  task_id: task-sim-industry
+  candidate_id: cand-sim-fixed-v1
+  submission_id: audsub-sim-fixed-v1
+  task_sha256: e82c6c10aa916143dcb5a28e1dd85b877505e9719335e07cfead40c58003687f
+  candidate_sha256: e1b0cc2a11fad82aebe943728f6603e213345a22ba7db21f42cc6bdeeeade5de
+  submission_sha256: 586e24ac95213bfd3553bc4585796ba54088d763fcd4f216e3ef0579c71bfb0e
+auditor_id: synthetic/auditor
+evidence_manifest_id: aevm-sim-industry
+check_ids:
+- acheck-sim-a0
+- acheck-sim-a1
+- acheck-sim-a2
+- acheck-sim-a3
+- acheck-sim-a4
+- acheck-sim-a5
+- acheck-sim-a6-c
+- acheck-sim-a6-v
+- acheck-sim-a7
+- acheck-sim-a8
+dimensions:
+  CORRECTNESS: PASS
+  VALIDITY: PASS
+  SUITABILITY: PASS
+disposition: ELIGIBLE
+rationale: 仅演示处置状态，无真实候选获准。
+limitations:
+- 所有研究和审计数据均为合成示例
+follow_up: []
+final_sample_verdict: INDEPENDENT_EVIDENCE_USED
+final_sample_events:
+- event: AUTHORIZED
+  at: '2026-12-03T11:03:00Z'
+  actor: synthetic/approver
+  scope: 仅授权合成样本
+  evidence_id: aev-sim-authorize
+- event: EXECUTED
+  at: '2026-12-03T11:10:00Z'
+  actor: synthetic/auditor
+  scope: 模拟一次测试执行
+  evidence_id: aev-sim-execute
+plan_id: aplan-sim-industry

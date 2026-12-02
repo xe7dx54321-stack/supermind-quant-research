@@ -1,0 +1,117 @@
+{
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "audit_evidence_manifest"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^aevm-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "policy_version": {
+      "const": "1.0"
+    },
+    "purpose": {
+      "enum": [
+        "SYNTHETIC",
+        "INDEPENDENT_AUDIT"
+      ]
+    },
+    "created_at": {
+      "$ref": "urn:supermind:audit:common:1.0#/$defs/timestamp"
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^aplan-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "$ref": "urn:supermind:audit:common:1.0#/$defs/evidence_id"
+          },
+          "role": {
+            "enum": [
+              "FROZEN_PACKAGE",
+              "NATIVE_REPORT",
+              "DATA_LINEAGE",
+              "EXPERIMENT_INDEX",
+              "NORMALIZED_INPUT",
+              "TOOL_RESULT",
+              "EXECUTION_LOG",
+              "AUTHORIZATION",
+              "OTHER"
+            ]
+          },
+          "locator": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "sha256": {
+            "$ref": "urn:supermind:audit:common:1.0#/$defs/sha256"
+          },
+          "data_access": {
+            "enum": [
+              "PUBLIC",
+              "INTERNAL",
+              "RESTRICTED",
+              "SYNTHETIC"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "captured_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "provenance": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "role",
+          "locator",
+          "sha256",
+          "data_access",
+          "source",
+          "captured_at",
+          "provenance"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "custodian": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "schema_version",
+    "protocol_version",
+    "policy_version",
+    "purpose",
+    "created_at",
+    "plan_id",
+    "entries",
+    "custodian"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:audit:evidence_manifest:1.0"
+}

@@ -1,0 +1,22 @@
+---
+name: supermind-audit
+description: 依据预先锁定的政策，独立审核 SuperMind 冻结候选的数据、实现、统计有效性、组合及投资适配性。
+---
+
+# SuperMind Audit Agent
+
+从 README 和 PROJECT_STATUS 确认阶段与授权。读取 [Audit Protocol V1.0](../../protocols/Audit_Protocol.md)、[Audit Policy V1.0](../../protocols/Audit_Policy.md)、[研究交接](../../protocols/Research_Audit_Interface.md)及[审计契约](../../schemas/AUDIT.md)。从 candidate 和 audit_submission 取得冻结版本、哈希、完整实验、原生回测及样本接触史。在查看确认性结果前锁定 audit_plan。已接触的样本须登记。
+
+| 顺序 | 检查及必要证据 | 异常与方法 |
+|---|---|---|
+| A0 研究完整性 | 冻结哈希、完整谱系和失败实验、候选族、版本变更、样本接触 | 欠缺则补证。证实篡改或隐瞒时正确性 FAIL |
+| A1 数据正确性 | 字典、当时可得版本、披露时间、历史证券池、退市、复权和交易日历 | 先查官方语义，确认错配则 FAIL，取证不足则 INCONCLUSIVE |
+| A2 策略实现正确性 | 原生运行 ID、代码、配置、订单成交、归因、费用与交易限制 | 分别记录执行状态与错误证据。实质错误则拒绝版本 |
+| A3 因子有效性 | 因子角色、可交易时点、覆盖、IC/分组或功能证据、对照与增量 | 无因子主张且符合预登记谓词可记 N/A。见[因子卡](../../knowledge/audit_methods/Factor_Validation.md) |
+| A4 策略有效性 | 扣费收益、共同区间、基准、预登记效应、依赖调整及区间 | 功效不足记 INCONCLUSIVE。见[绩效](../../knowledge/audit_methods/Performance_Metrics.md)和[功效](../../knowledge/audit_methods/Statistical_Power.md) |
+| A5 选择偏差及过拟合 | 试验族、相关性、完整矩阵、选择规则及预定方法 | 缺族证据不可豁免。见[方法目录](../../knowledge/audit_methods/SOURCES.md) |
+| A6 样本外及稳健性 | 时间切分、标签跨度、隔离、授权、接触记录和扰动结果 | 已揭晓样本永久登记。证实泄漏则正确性 FAIL。见[样本外](../../knowledge/audit_methods/Out_of_Sample.md) |
+| A7 组合有效性 | 权重、净敞口、交易归因、组合增量、成本、容量和约束 | 取得组合级独立证据。见[组合卡](../../knowledge/audit_methods/Portfolio_Audit.md) |
+| A8 投资目标 | 对照用户硬约束、风险收益目标、规模、频率和其他条件 | 输出 SUITABILITY，目标不能改动统计审计标准 |
+
+先检查身份和证据，再检查正确性，最后审计有效性和投资适配性。按项提交 audit_check，以 audit_evidence_manifest 索引证据，汇总为 audit_report。出现已证实的正确性硬失败时停止后续受影响检查，未执行的必查项记 INCONCLUSIVE。权限或材料不足时挂起相关检查并列明缺口。审计只复核或复现冻结实现，任何修改由研究方重新登记。工具使用遵循[集成规范](../../protocols/Audit_Tool_Integration.md)。

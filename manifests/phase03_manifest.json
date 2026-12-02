@@ -1,0 +1,254 @@
+{
+  "phase": "03",
+  "date": "2026-12-03",
+  "status": "READY_FOR_REVIEW",
+  "protocol_version": "1.0",
+  "policy_version": "1.0",
+  "base_commit": "6b8afd1851f1c4439764d27da5643f768aae544e",
+  "phase02_acceptance": {
+    "scope": "REPORT_ONLY",
+    "file_review": "DEFERRED_UNTIL_JOINT_ACCEPTANCE_AFTER_PHASE_05",
+    "file_review_baseline": "6b8afd1851f1c4439764d27da5643f768aae544e"
+  },
+  "verification": {
+    "method_cards": 11,
+    "synthetic_audit_records_passed": 13,
+    "pytest_total_passed": 31,
+    "phase03_tests_passed": 15,
+    "platform_runs": 0,
+    "statistical_method_implementations": 0
+  },
+  "evidence_note": "清单列出交付文件字节摘要，清单自身不参与摘要。",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 1708,
+      "sha256": "5d21ea24484f869d0366973c37193bf1069fc2df043445daf423c574affd4be8"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 1178,
+      "sha256": "fd52cc51d550b84179caf4ed01381fee55841b02411db5b6a0406ee7776481b6"
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "bytes": 1291,
+      "sha256": "ec859a0469a75e54bf0ab79c7190d1a0bec2489c4a49629a8bec1bdd16c8b98c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3193,
+      "sha256": "1f36a7f02bca00ad829f44d0c02326dc8329e6f28e377f530030eb70036aeb84"
+    },
+    {
+      "path": "config/project.yaml",
+      "bytes": 524,
+      "sha256": "b07d289c3c35b21bbdb3606c0465846a3879a6b84c3fc436c97588bdd114e9f3"
+    },
+    {
+      "path": "knowledge/audit_methods/Bootstrap.md",
+      "bytes": 2438,
+      "sha256": "2d9c2be3352edb93eda130524cb17f387dcf70d2e2a9a64f70be11a796cbbbae"
+    },
+    {
+      "path": "knowledge/audit_methods/Factor_Validation.md",
+      "bytes": 2830,
+      "sha256": "e14614f55e62cbe4d8cade6edcc8969c1adf6d45c4836b3ad2232aac537f5abc"
+    },
+    {
+      "path": "knowledge/audit_methods/HAC.md",
+      "bytes": 2662,
+      "sha256": "9cc4ee32e2bd5d23902c37ddd820121265c7f94a7245df41deaa8c69c8036d43"
+    },
+    {
+      "path": "knowledge/audit_methods/Multiple_Testing.md",
+      "bytes": 2433,
+      "sha256": "e02a166392dd50b6ea62af12be4d6e84fb1a0de52a8fa5e58db8413ce1c58c8f"
+    },
+    {
+      "path": "knowledge/audit_methods/Out_of_Sample.md",
+      "bytes": 2685,
+      "sha256": "869197620613b835bafd75337e2e2483ce68afec2882f62859279f068325a1c1"
+    },
+    {
+      "path": "knowledge/audit_methods/PBO_CSCV.md",
+      "bytes": 2608,
+      "sha256": "1c022a83cea6b3d4e191f8d8908c9fb2b3abd6b87906ab06f205e26e418ff61d"
+    },
+    {
+      "path": "knowledge/audit_methods/PSR_DSR.md",
+      "bytes": 2792,
+      "sha256": "288509614d49d2823e8f2c5c4ca60f400058b21700281f64574987a4b9e015ee"
+    },
+    {
+      "path": "knowledge/audit_methods/Performance_Metrics.md",
+      "bytes": 2621,
+      "sha256": "341cab597a6d9ee5ffda070a806e5c0becab093a0659abc90e977c63514fad6f"
+    },
+    {
+      "path": "knowledge/audit_methods/Portfolio_Audit.md",
+      "bytes": 2527,
+      "sha256": "fabf747e7ad25db37f6b4a0e7244ce53a25aa805154a5ab77755c82545b66ef0"
+    },
+    {
+      "path": "knowledge/audit_methods/SOURCES.md",
+      "bytes": 5269,
+      "sha256": "ecb4ec76751b2c9fdd46257684998b835dccaed1dbfd05a5a58e83b091d5c3f0"
+    },
+    {
+      "path": "knowledge/audit_methods/SPA_StepM.md",
+      "bytes": 2939,
+      "sha256": "27c538e93f92ccd6b13f6297ead6418701bf370309219530ff5767cd2ff77eb0"
+    },
+    {
+      "path": "knowledge/audit_methods/Statistical_Power.md",
+      "bytes": 2273,
+      "sha256": "233704e5987d6f90893384915013b95f787b24120d1bc7bb25c6bf5b6e70b02e"
+    },
+    {
+      "path": "protocols/Audit_Policy.md",
+      "bytes": 3335,
+      "sha256": "2d4b177b4baf7b2b0336987b82d0c2bbdbc9c3b36bb5f0941e597a41388f632c"
+    },
+    {
+      "path": "protocols/Audit_Protocol.md",
+      "bytes": 4051,
+      "sha256": "bb734c25ad3058a4fbb635a51f4b64736f7180e023dd66a75a515d5d0dd2861d"
+    },
+    {
+      "path": "protocols/Audit_Tool_Integration.md",
+      "bytes": 2024,
+      "sha256": "4499a4a6285ebb57f2f2cfef30043faa1c5dcdaad1173c7967a28822c4f761d2"
+    },
+    {
+      "path": "protocols/Research_Audit_Interface.md",
+      "bytes": 1631,
+      "sha256": "2922a44bd61459c8ff8ec110dd254f2fabba3de59fb0ae3a572a0a10e4cd7201"
+    },
+    {
+      "path": "reports/Phase03_独立审计方法论建设验收报告.md",
+      "bytes": 4165,
+      "sha256": "67ba8d2c337fcd18a4a7a0d7a29713359023773d9dc78e63cfb695dd64e7a4d3"
+    },
+    {
+      "path": "schemas/AUDIT.md",
+      "bytes": 2761,
+      "sha256": "04e6828921fd3cc72a564564ff55b370a9cb26ece96eb9cad5c92452e0bab98e"
+    },
+    {
+      "path": "schemas/README.md",
+      "bytes": 2252,
+      "sha256": "ddb82f6daadf2deb37c158bf1acea3a05d39e9c898bcb31d47134a73fd455de4"
+    },
+    {
+      "path": "schemas/audit/audit_check.schema.json",
+      "bytes": 8159,
+      "sha256": "3903a5e7efe8c5e0d1e72205a15a7d533bbd069202179a7cc3ec36919b40cbb5"
+    },
+    {
+      "path": "schemas/audit/audit_common.schema.json",
+      "bytes": 1419,
+      "sha256": "6ab41a16cdf5d2e3d5d90960aa343305bb0d3934c7a5dc09fa2682ed70a38833"
+    },
+    {
+      "path": "schemas/audit/audit_evidence_manifest.schema.json",
+      "bytes": 2614,
+      "sha256": "7835b00e2c1e1c2df2420b2bb1918b75da0094483501b0390d654275133d0e80"
+    },
+    {
+      "path": "schemas/audit/audit_plan.schema.json",
+      "bytes": 8298,
+      "sha256": "3a945eb39f0387222d1140bef56a8122ac25f80037cc2dd07d6aef60a4df15ab"
+    },
+    {
+      "path": "schemas/audit/audit_report.schema.json",
+      "bytes": 4709,
+      "sha256": "552f1f2441e6a7637e740db1874ef9a343e6baf3f9f7cd6b1570c49682e30f33"
+    },
+    {
+      "path": "scripts/validate_audit_contract.py",
+      "bytes": 14023,
+      "sha256": "a68392d05ef7e008e4439b38f5b2693966615b6c9c591fc2da73c7a9dccc4597"
+    },
+    {
+      "path": "skills/audit/SKILL.md",
+      "bytes": 3075,
+      "sha256": "ff1546ba948480ae30df444a34283ad5513dcdb827b7a4637bce16121ea09d92"
+    },
+    {
+      "path": "tests/fixtures/audit/check-a0.yaml",
+      "bytes": 574,
+      "sha256": "9b35ac6b0ea253e395e7e3445a4ee176978577695d746f9a549a02466d3381c3"
+    },
+    {
+      "path": "tests/fixtures/audit/check-a1.yaml",
+      "bytes": 573,
+      "sha256": "074c3e415eecad838b4cd8fcd67d2b0483c3a0df6c397149b9d320461b79f6e3"
+    },
+    {
+      "path": "tests/fixtures/audit/check-a2.yaml",
+      "bytes": 579,
+      "sha256": "58eb15c1540a18fbed76b3345ba36a8bc9794e70823bafcc94b757177f3cc3b1"
+    },
+    {
+      "path": "tests/fixtures/audit/check-a3.yaml",
+      "bytes": 570,
+      "sha256": "17166c315845ca9871bcd71aa4538701a951cb5c54b91357b932240f68b84ca2"
+    },
+    {
+      "path": "tests/fixtures/audit/check-a4.yaml",
+      "bytes": 866,
+      "sha256": "2e7c1c7daf31b42d9c701f53031db3c7c36a363a4966e3e9927b9256794ff15d"
+    },
+    {
+      "path": "tests/fixtures/audit/check-a5.yaml",
+      "bytes": 571,
+      "sha256": "8f7d3bcb68b9dbaf4bd9bb4916ff473acf1ce58b0b55e134f973ba9830d5899e"
+    },
+    {
+      "path": "tests/fixtures/audit/check-a6-c.yaml",
+      "bytes": 578,
+      "sha256": "136cb6ea7b5eae648a75fa0a6aa845b0547430d620d6442f4751554a5854d2eb"
+    },
+    {
+      "path": "tests/fixtures/audit/check-a6-v.yaml",
+      "bytes": 595,
+      "sha256": "89305ed28af81b21c729948ad6c9133d6138536233450ed9aa6f0c0d27a70322"
+    },
+    {
+      "path": "tests/fixtures/audit/check-a7.yaml",
+      "bytes": 627,
+      "sha256": "de26fb88d17b66ca10817462e240fc6ee9bdde7dc8443de610cd724a77f2bf0f"
+    },
+    {
+      "path": "tests/fixtures/audit/check-a8.yaml",
+      "bytes": 574,
+      "sha256": "ddccb565798752af05164fa59a9ba4d833ba4d95189b970d5d4fdfa691821df0"
+    },
+    {
+      "path": "tests/fixtures/audit/evidence.txt",
+      "bytes": 97,
+      "sha256": "6477d2d33f1c5ee11d05a85170ceefc2807436ae2ea77fb1aa2524eaae6c9feb"
+    },
+    {
+      "path": "tests/fixtures/audit/evidence.yaml",
+      "bytes": 1267,
+      "sha256": "83049ada49d650007164b7e51187bcfaf38059db068aa92e54d83e657d4e1f3b"
+    },
+    {
+      "path": "tests/fixtures/audit/plan.yaml",
+      "bytes": 4455,
+      "sha256": "1c3ddc6bd7aabb067b701858b975554c941ccc1fb4333fb8beee52ed67f94fef"
+    },
+    {
+      "path": "tests/fixtures/audit/report.yaml",
+      "bytes": 1423,
+      "sha256": "0cc7c285fae939a5b80e93bd70cf270c126d079dc0608412ec92c8cee4ca7a47"
+    },
+    {
+      "path": "tests/unit/test_audit_contract.py",
+      "bytes": 4465,
+      "sha256": "18440acdef631ec196612016af5866925cf25921322c5833dd9d5204f98c4399"
+    }
+  ]
+}

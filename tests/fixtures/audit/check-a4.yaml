@@ -1,0 +1,36 @@
+# 合成流程验收例，无真实审计结论。
+kind: audit_check
+id: acheck-sim-a4
+schema_version: '1.0'
+protocol_version: '1.0'
+policy_version: '1.0'
+purpose: SYNTHETIC
+created_at: '2026-12-03T11:20:00Z'
+check_key: akey-a4
+module: A4
+dimension: VALIDITY
+status: PASS
+execution_status: SUCCEEDED
+method_used: hac-difference
+fallback_reason: null
+execution_ref: synthetic://execution/a4
+evidence_ids:
+- aev-sim-check
+gaps: []
+measurements:
+- metric: 模拟净超额均值
+  estimate: 0.027
+  unit: 模拟百分点
+  interval:
+    lower: 0.014
+    upper: null
+    level: 0.95
+  p_raw: 0.02
+  p_adjusted: 0.02
+  n_observed: 160
+  n_effective: 100
+  method_notes: 合成示例，数值仅为占位，没有实际统计执行
+reason: 合成示例模拟满足规则
+applicability_basis: null
+first_results_access_at: '2026-12-03T11:16:00Z'
+plan_id: aplan-sim-industry

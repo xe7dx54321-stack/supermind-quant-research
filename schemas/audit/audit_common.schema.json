@@ -1,0 +1,60 @@
+{
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "pattern": "^task-[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "candidate_id": {
+          "type": "string",
+          "pattern": "^cand-[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "submission_id": {
+          "type": "string",
+          "pattern": "^audsub-[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "candidate_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "submission_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "task_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "task_id",
+        "candidate_id",
+        "submission_id",
+        "candidate_sha256",
+        "submission_sha256",
+        "task_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^aev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:audit:common:1.0"
+}

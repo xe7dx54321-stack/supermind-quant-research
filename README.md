@@ -10,7 +10,7 @@
 
 目录：config 配置；skills 官方、研究、审计入口；knowledge 平台知识、来源及问题；protocols/schemas 研究协议与契约；tasks 任务及模板；research/experiments 研究与实验；registry/strategies/portfolios 版本与组合；audit 审计；artifacts 结果；tests/scripts 验证与入口；reports/manifests 交付及证据；logs 临时日志。空目录以 .gitkeep 保留。大结果及官方文件不进 Git；不删除失败实验，后续需建立独立留存机制。
 
-官方 Skill 使用 `.venv/bin/python scripts/supermind.py --help`，实际子命令见官方 SKILL.md。仅同步必需文件，先确认远端映射；禁止关闭 SSL 或把密钥写入文件。Git 无远程上传。阶段完成须项目指挥官独立验收。
+官方 Skill 使用 `.venv/bin/python scripts/supermind.py --help`，实际子命令见官方 SKILL.md。仅同步必需文件，先确认远端映射；禁止关闭 SSL 或把密钥写入文件。GitHub 推送与资料公开须有明确授权。阶段完成须项目指挥官独立验收。
 
 ## Research Agent
 
@@ -22,3 +22,7 @@
 .venv/bin/python scripts/validate_research_contract.py --bundle tasks/templates/*.yaml tests/fixtures/research/*.yaml
 .venv/bin/python -m pytest
 ```
+
+## Audit Agent
+
+从 [Audit Skill](skills/audit/SKILL.md)进入 A0–A8，参照[审计协议 V1.0](protocols/Audit_Protocol.md)和[审计政策 V1.0](protocols/Audit_Policy.md)，以冻结的研究提交作为输入。[方法卡](knowledge/audit_methods/SOURCES.md)给出选择条件与证据限度，[审计契约](schemas/AUDIT.md)附本地合成校验命令，[工具集成规范](protocols/Audit_Tool_Integration.md)定义阶段 04 的接口与验收。

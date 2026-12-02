@@ -1,0 +1,24 @@
+# 合成流程验收例，无真实审计结论。
+kind: audit_check
+id: acheck-sim-a8
+schema_version: '1.0'
+protocol_version: '1.0'
+policy_version: '1.0'
+purpose: SYNTHETIC
+created_at: '2026-12-03T11:20:00Z'
+check_key: akey-a8
+module: A8
+dimension: SUITABILITY
+status: PASS
+execution_status: SUCCEEDED
+method_used: user-constraints
+fallback_reason: null
+execution_ref: synthetic://execution/a8
+evidence_ids:
+- aev-sim-check
+gaps: []
+measurements: []
+reason: 合成示例模拟满足规则
+applicability_basis: null
+first_results_access_at: null
+plan_id: aplan-sim-industry

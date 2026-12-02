@@ -1,0 +1,35 @@
+# 合成流程验收例，无真实审计结论。
+kind: audit_evidence_manifest
+id: aevm-sim-industry
+schema_version: '1.0'
+protocol_version: '1.0'
+policy_version: '1.0'
+purpose: SYNTHETIC
+created_at: '2026-12-03T11:20:00Z'
+entries:
+- evidence_id: aev-sim-check
+  role: OTHER
+  locator: tests/fixtures/audit/evidence.txt
+  sha256: 6477d2d33f1c5ee11d05a85170ceefc2807436ae2ea77fb1aa2524eaae6c9feb
+  data_access: SYNTHETIC
+  source: 合成流程夹具
+  captured_at: '2026-12-03T11:15:00Z'
+  provenance: 用于检查记录关系，无实际市场数据
+- evidence_id: aev-sim-authorize
+  role: AUTHORIZATION
+  locator: tests/fixtures/audit/evidence.txt
+  sha256: 6477d2d33f1c5ee11d05a85170ceefc2807436ae2ea77fb1aa2524eaae6c9feb
+  data_access: SYNTHETIC
+  source: 合成流程夹具
+  captured_at: '2026-12-03T11:15:00Z'
+  provenance: 用于检查记录关系，无实际市场数据
+- evidence_id: aev-sim-execute
+  role: EXECUTION_LOG
+  locator: tests/fixtures/audit/evidence.txt
+  sha256: 6477d2d33f1c5ee11d05a85170ceefc2807436ae2ea77fb1aa2524eaae6c9feb
+  data_access: SYNTHETIC
+  source: 合成流程夹具
+  captured_at: '2026-12-03T11:15:00Z'
+  provenance: 用于检查记录关系，无实际市场数据
+custodian: synthetic/auditor
+plan_id: aplan-sim-industry
