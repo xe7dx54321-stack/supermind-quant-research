@@ -5,7 +5,7 @@
 - 日期：2026-12-02（Asia/Shanghai）；根目录：`/Users/apple/Documents/基于SuperMind的自主量化投资研究与审计平台`。
 - 本地：macOS 27.2.1 (26B131)，arm64，Python 3.12.15（项目独立 `.venv`），Git 2.39.5；初始化时磁盘可用约 282 GiB。
 - 官方 Skill 1.0：用户提供 ZIP 的 21 个文件与项目副本逐字节一致，校验见 `manifests/supermind_skill_manifest.json`；另安装到 `~/.codex/skills/supermind-quant-developer`。官方客户端复用 `~/.supermind-mcp/bin/macos/arm64/supermind-mci`，不与其他项目共用虚拟环境。
-- 远端 Python 3.11.5；工作目录 `/home/jovyan/work/mcp/supermind_autonomous_research_phase01`。Git 提交 ID 以 `git log -1 --format=%H` 为准；提交自身哈希不能预先写入其自身文件，见阶段清单所记录的初始化提交。
+- 远端 Python 3.11.5；工作目录 `/home/jovyan/work/mcp/supermind_autonomous_research_phase01`。Git 提交 ID 以 `git log -1 --format=%H` 为准；提交自身哈希不能预先写入其自身文件，初始化提交 `c9858eefda01992419f94a371eb260606f666bdb` 亦记录于阶段清单。
 
 ## 2. 实际目录树
 
