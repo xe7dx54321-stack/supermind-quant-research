@@ -37,3 +37,7 @@ replay_dir=$(mktemp -d .local/joint05-readonly.XXXXXX)
 ```
 
 供应商语义入口包括官方 Skill 的 Order、Trade 和 Bar 类型说明，以及原生研究环境和量化实验室文档。[官方 Skill 安装定位](../../manifests/supermind_skill_manifest.json) · [研究环境](https://quant.10jqka.com.cn/view/help/14) · [量化实验室](https://quant.10jqka.com.cn/view/help/24)
+
+## 阶段 06 日频成交价格核对
+
+官方 Skill 1.0 的 `set_execution` 文档默认值为 `next_open`，描述为下一 Bar 开盘价。两次同一标的技术运行的 09:31 成交唯一符合委托当日开盘价经默认滑点调整后的价格。应用于其他日期、频率、调用方式时需单独复核。以截止前一交易日的数据生成信号时，仍须按已核验的委托、成交和可交易标签起点做回测。下一步在同一已授权开发范围内显式设置并核对撮合口径。[专项观察与计划](../../reports/Phase06_原生成交价格基准与推进路线.md)

@@ -1,0 +1,192 @@
+{
+  "scope": "Phase 06 development technical evidence only",
+  "preregistered_commit": "f250aeec77bd58e19b128030f96e0174d4713765",
+  "ledger_head": {
+    "seq": 106,
+    "sha256": "b3fe5e133f756e70a28e264e79d89f1a757a8d2d185614f12bad35c9a6e4e6e8"
+  },
+  "reference_source": {
+    "attempt": "exec-2ab7360002b24150a8821e174ee78add",
+    "provider": "SuperMind get_trade_days + get_price, 1d, unadjusted",
+    "security": "000001.SZ",
+    "dates": [
+      "2023-01-12",
+      "2023-01-13",
+      "2023-01-16",
+      "2023-01-17",
+      "2023-01-18"
+    ],
+    "completed": true,
+    "source_sha256": "9813ee1c55d8a8edba7bc79f3e1e2eb5f12c59a23be601389e0db2eddaa10ec9",
+    "config_sha256": "9370c4c69f6171f390c87b13c341f2a0b6f5ed308fb73b23354aeef92ca46be5",
+    "execution": {
+      "sha256": "32fa0810fa1662a10957fc618987adae52fe7dc544c902e9e05b648fa666019b",
+      "bytes": 1734
+    },
+    "receipt": {
+      "sha256": "9e887032cfb2b97c9fb2f150a13a008f7517def94ed3ff5a362b730541927a76",
+      "bytes": 515
+    }
+  },
+  "assessment": "Same-vendor price and export cross-check; no claim about actual engine bar schedule.",
+  "runs": [
+    {
+      "attempt": "exec-111dad17c24947c58fc0faa7390400d9",
+      "native_backtest_id": "6b118a721d93ee801669e839",
+      "artifacts": {
+        "trade_callback_log": {
+          "sha256": "b800f99611dcf2776ac78e9d17819379ec1aa06261bb2176f863ebccb728a93c",
+          "bytes": 12043
+        },
+        "trade_export": {
+          "sha256": "ed6b78809ab29ef92db62021879eea28df1232194a0d23d54cc7ee4963ff1a3b",
+          "bytes": 270
+        },
+        "report": {
+          "sha256": "fa2da9ae2d81e37822dcbc4223d61759aa29fc398d379ca47d39d5684ead7b3b",
+          "bytes": 2923
+        }
+      },
+      "price_comparison": {
+        "status": "UNIQUE_OBSERVED_REFERENCE",
+        "reference": "SAME_SESSION_OPEN",
+        "proportional_slippage": "0.002",
+        "callback_abs_tolerance_cny": "1E-8",
+        "export_abs_tolerance_cny": "0.000050001",
+        "fills": [
+          {
+            "security_id": "000001.SZ",
+            "order_day": "2023-01-12",
+            "next_session_day": "2023-01-13",
+            "side": "BUY",
+            "checks": {
+              "SAME_SESSION_OPEN": {
+                "callback_abs_residual_cny": "0",
+                "export_abs_residual_cny": "0.00003",
+                "match": true
+              },
+              "SAME_SESSION_CLOSE": {
+                "callback_abs_residual_cny": "0.1001",
+                "export_abs_residual_cny": "0.10013",
+                "match": false
+              },
+              "NEXT_SESSION_OPEN": {
+                "callback_abs_residual_cny": "0.1001",
+                "export_abs_residual_cny": "0.10013",
+                "match": false
+              }
+            },
+            "matching_references": [
+              "SAME_SESSION_OPEN"
+            ]
+          },
+          {
+            "security_id": "000001.SZ",
+            "order_day": "2023-01-17",
+            "next_session_day": "2023-01-18",
+            "side": "SELL",
+            "checks": {
+              "SAME_SESSION_OPEN": {
+                "callback_abs_residual_cny": "2E-15",
+                "export_abs_residual_cny": "0.00003",
+                "match": true
+              },
+              "SAME_SESSION_CLOSE": {
+                "callback_abs_residual_cny": "0.159840000000002",
+                "export_abs_residual_cny": "0.15987",
+                "match": false
+              },
+              "NEXT_SESSION_OPEN": {
+                "callback_abs_residual_cny": "0.179820000000002",
+                "export_abs_residual_cny": "0.17985",
+                "match": false
+              }
+            },
+            "matching_references": [
+              "SAME_SESSION_OPEN"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attempt": "exec-c0dab39858044d20b73aa9c9c4059e79",
+      "native_backtest_id": "6b11938b1fd5a2cc94c5165e",
+      "artifacts": {
+        "trade_callback_log": {
+          "sha256": "012ce0e1a9b20bb98c7b1073cc71d8179ed949d95c7bbb5252e798e891dbff49",
+          "bytes": 2951
+        },
+        "trade_export": {
+          "sha256": "ed6b78809ab29ef92db62021879eea28df1232194a0d23d54cc7ee4963ff1a3b",
+          "bytes": 270
+        },
+        "report": {
+          "sha256": "e4d59575fce1d671ad33c0e0e93b316bfec135a62f2bb2995b447aac0bf6a074",
+          "bytes": 3439
+        }
+      },
+      "price_comparison": {
+        "status": "UNIQUE_OBSERVED_REFERENCE",
+        "reference": "SAME_SESSION_OPEN",
+        "proportional_slippage": "0.002",
+        "callback_abs_tolerance_cny": "1E-8",
+        "export_abs_tolerance_cny": "0.000050001",
+        "fills": [
+          {
+            "security_id": "000001.SZ",
+            "order_day": "2023-01-12",
+            "next_session_day": "2023-01-13",
+            "side": "BUY",
+            "checks": {
+              "SAME_SESSION_OPEN": {
+                "callback_abs_residual_cny": "0",
+                "export_abs_residual_cny": "0.00003",
+                "match": true
+              },
+              "SAME_SESSION_CLOSE": {
+                "callback_abs_residual_cny": "0.1001",
+                "export_abs_residual_cny": "0.10013",
+                "match": false
+              },
+              "NEXT_SESSION_OPEN": {
+                "callback_abs_residual_cny": "0.1001",
+                "export_abs_residual_cny": "0.10013",
+                "match": false
+              }
+            },
+            "matching_references": [
+              "SAME_SESSION_OPEN"
+            ]
+          },
+          {
+            "security_id": "000001.SZ",
+            "order_day": "2023-01-17",
+            "next_session_day": "2023-01-18",
+            "side": "SELL",
+            "checks": {
+              "SAME_SESSION_OPEN": {
+                "callback_abs_residual_cny": "2E-15",
+                "export_abs_residual_cny": "0.00003",
+                "match": true
+              },
+              "SAME_SESSION_CLOSE": {
+                "callback_abs_residual_cny": "0.159840000000002",
+                "export_abs_residual_cny": "0.15987",
+                "match": false
+              },
+              "NEXT_SESSION_OPEN": {
+                "callback_abs_residual_cny": "0.179820000000002",
+                "export_abs_residual_cny": "0.17985",
+                "match": false
+              }
+            },
+            "matching_references": [
+              "SAME_SESSION_OPEN"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
