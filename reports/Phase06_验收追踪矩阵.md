@@ -115,3 +115,10 @@ PASS 仅适用于本行所列环境。CONDITIONAL 表示具有技术证据及真
 | C14、C22、D09、D11、D20 | 生产开关关闭。真实零候选，原生技术冻结经模拟官方响应及独立结算回归覆盖 | CONDITIONAL，真实冻结、生产回执和资格未开放 |
 
 [真实运行摘要](evidence/phase06_real/broker_evidence.json) · [独立复核](evidence/phase06_real/independent_audit.md) · [依赖序列开发](evidence/phase06/dependent_mean_development.md)
+
+## 原生时点专项增量
+
+- A1/A2、C04/C05。新增真实原生运行 `6b11938b1fd5a2cc94c5165e`，在两个对照日分别验证前日数据、09:00 信号、09:31 委托意图及其成交回调顺序。官方撮合实际设置、Bar 序号与旧策略 09:31 的当日收盘字段可见性均保持 INCONCLUSIVE。
+- B06/B12。原经济边界、方向错误率和 80% 门槛下增加已知协方差的功效可行性复核。当前 1,008 及 2,520 日设计均不足，统计批准仍为空。
+
+[专项复核报告](Phase06_原生时点专项与统计可行性.md)

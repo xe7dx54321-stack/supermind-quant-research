@@ -1,0 +1,334 @@
+{
+  "timezone": "Asia/Shanghai",
+  "episode": "one preregistered prior-close timing backtest",
+  "preregistration_commit": "3be55c6",
+  "task": "task-phase06-real-technical",
+  "chain_head": {
+    "seq": 90,
+    "sha256": "acd5210ff3a1042c1a1ea13aa10dbe0898ec0f13f3ccc7bb6ea30d65a8fad0db"
+  },
+  "runs": [
+    {
+      "id": "exec-7d899cd0e31d4b07807875a40715c84e",
+      "experiment": "exp-real-round1",
+      "purpose": "initial_research",
+      "workspace": "mcp/supermind_autonomous_research_phase06_technical/exec-7d899cd0e31d4b07807875a40715c84e",
+      "manifest_sha256": "71343ebd05ea59d03ee8249ba6fe11d9236aea7fc0ae672f9a38532e0a3dd3ed",
+      "source": {
+        "id": "artifact-48f67cc45c6c493393d3a302fc21db21",
+        "sha256": "df292fd1c607c683091ccc6d8ddaab8a72f14c41eb5cf19d9d24398673b8c474"
+      },
+      "config": {
+        "id": "artifact-20326dee703c4104839507cd7f1f5ab4",
+        "sha256": "d79af02d4802b61b6c66b6cade1091e0cb6c79a0388df8dba7a85e36ed06b8ae"
+      },
+      "scope": {
+        "dataset_identity": "supermind-a-share-daily",
+        "symbols": [
+          "000001.SZ",
+          "600519.SH",
+          "601318.SH"
+        ],
+        "window": {
+          "end": "2023-04-28",
+          "start": "2023-01-03"
+        }
+      },
+      "started_local": "2026-12-03T23:13:01.371995+08:00",
+      "capture": {
+        "attempt_id": "exec-7d899cd0e31d4b07807875a40715c84e",
+        "captured": [
+          "execute.txt"
+        ],
+        "commands": [
+          {
+            "exit_code": 1,
+            "phase": "execute",
+            "subcommand": "execute"
+          }
+        ],
+        "manifest_sha256": "71343ebd05ea59d03ee8249ba6fe11d9236aea7fc0ae672f9a38532e0a3dd3ed",
+        "missing": [],
+        "namespace": "REAL_DEVELOPMENT_TECHNICAL",
+        "observed_execution": "UNKNOWN",
+        "observed_local_seconds": 49.253,
+        "provider_run_id": null,
+        "source_sha256": "df292fd1c607c683091ccc6d8ddaab8a72f14c41eb5cf19d9d24398673b8c474"
+      },
+      "artifacts": {
+        "execute.txt": {
+          "artifact_id": "artifact-8118a1b807134b1d9bd6d459395dc25d",
+          "sha256": "2d99f07f9b809b9fab06e7c9ada3f2e88c169a750486accfed40d7558b1cb888",
+          "bytes": 1136
+        },
+        "capture.json": {
+          "artifact_id": "artifact-5db3bcc319144aeaac9c359ea7bac776",
+          "sha256": "81f66c45268518a02de02e23d5275b22b61743def3b79b70883ba0b0724ead67",
+          "bytes": 514
+        }
+      }
+    },
+    {
+      "id": "exec-ed60bcc2030c4bb699f6c1142e959713",
+      "experiment": "exp-network-recovery",
+      "purpose": "recovery_research",
+      "workspace": "mcp/supermind_autonomous_research_phase06_technical/exec-ed60bcc2030c4bb699f6c1142e959713",
+      "manifest_sha256": "086134bdab9971e78b05b5ed2a739589e0014308505c4a69405b1ca67f9297ee",
+      "source": {
+        "id": "artifact-04785fe5aa254225ab698202d6377035",
+        "sha256": "9bf376b1ee37bf338ae6a2c252552a811d2b2c399944fe47de0b98675f2ba475"
+      },
+      "config": {
+        "id": "artifact-496660f299a247dfbef249f9113f847e",
+        "sha256": "5e01dffe6e0b0069eaf35459541e6989ef467a3f39fa0b85fc0914602a344749"
+      },
+      "scope": {
+        "dataset_identity": "supermind-a-share-daily",
+        "symbols": [
+          "000001.SZ",
+          "600519.SH",
+          "601318.SH"
+        ],
+        "window": {
+          "end": "2023-04-28",
+          "start": "2023-01-03"
+        }
+      },
+      "started_local": "2026-12-03T23:23:56.905255+08:00",
+      "capture": {
+        "attempt_id": "exec-ed60bcc2030c4bb699f6c1142e959713",
+        "captured": [
+          "execute.txt"
+        ],
+        "commands": [
+          {
+            "exit_code": 0,
+            "phase": "execute",
+            "subcommand": "execute"
+          }
+        ],
+        "manifest_sha256": "086134bdab9971e78b05b5ed2a739589e0014308505c4a69405b1ca67f9297ee",
+        "missing": [],
+        "namespace": "REAL_DEVELOPMENT_TECHNICAL",
+        "observed_execution": "COMPLETED",
+        "observed_local_seconds": 8.097,
+        "provider_run_id": null,
+        "source_sha256": "9bf376b1ee37bf338ae6a2c252552a811d2b2c399944fe47de0b98675f2ba475"
+      },
+      "artifacts": {
+        "execute.txt": {
+          "artifact_id": "artifact-ddbea4ad913e43acb97a8243ad67b33b",
+          "sha256": "2852711d95937d37dd3c59a7dd6151fc8fc87c7329238c5028b6bc1823dada1a",
+          "bytes": 1919
+        },
+        "capture.json": {
+          "artifact_id": "artifact-60ce829cec4d4f5a9dcd5784f69b5a46",
+          "sha256": "436ed5ed640e414975725d70ef2180b0481f2e609f8880604e885390409faa3a",
+          "bytes": 515
+        }
+      }
+    },
+    {
+      "id": "exec-111dad17c24947c58fc0faa7390400d9",
+      "experiment": "exp-native-technical",
+      "purpose": "original_native",
+      "workspace": "mcp/supermind_autonomous_research_phase06_technical/exec-111dad17c24947c58fc0faa7390400d9",
+      "manifest_sha256": "b5ef3e8e05ebd906dc45c0838c9a2251e0f75a0d2e09d8e990a48fc219dd25e0",
+      "source": {
+        "id": "artifact-4936d054fe6341fc9fca79234389b4af",
+        "sha256": "7a310cbaf02eee02a3c40e1a721641db6cfe618363712a0f50c62fc0b5ed188c"
+      },
+      "config": {
+        "id": "artifact-58b0ab4c148d46a5b159f4cb81de14df",
+        "sha256": "29f0fbe7d2aead6daca90594288749c19c4b961f42983aea4ae71a8cdcfaaad4"
+      },
+      "scope": {
+        "dataset_identity": "supermind-a-share-daily",
+        "symbols": [
+          "000001.SZ",
+          "600519.SH",
+          "601318.SH"
+        ],
+        "window": {
+          "end": "2023-04-28",
+          "start": "2023-01-03"
+        }
+      },
+      "started_local": "2026-12-03T23:27:31.340043+08:00",
+      "capture": {
+        "attempt_id": "exec-111dad17c24947c58fc0faa7390400d9",
+        "captured": [
+          "execute.txt",
+          "sync.txt",
+          "交易记录.csv",
+          "净值曲线.csv",
+          "回测报告.html",
+          "回测报告.md",
+          "日志.log"
+        ],
+        "commands": [
+          {
+            "exit_code": 0,
+            "phase": "sync",
+            "subcommand": "sync-files"
+          },
+          {
+            "exit_code": 0,
+            "phase": "execute",
+            "subcommand": "execute"
+          }
+        ],
+        "manifest_sha256": "b5ef3e8e05ebd906dc45c0838c9a2251e0f75a0d2e09d8e990a48fc219dd25e0",
+        "missing": [],
+        "namespace": "REAL_DEVELOPMENT_TECHNICAL",
+        "observed_execution": "COMPLETED",
+        "observed_local_seconds": 25.076,
+        "provider_run_id": "sm-6b118a721d93ee801669e839",
+        "source_sha256": "7a310cbaf02eee02a3c40e1a721641db6cfe618363712a0f50c62fc0b5ed188c"
+      },
+      "artifacts": {
+        "sync.txt": {
+          "artifact_id": "artifact-34dc4a5de51847e1a0dc4bde9e738961",
+          "sha256": "afc2f9662f2e8073bd82c1e290a146555e46281ffad3c2c708da9086925e5080",
+          "bytes": 428
+        },
+        "execute.txt": {
+          "artifact_id": "artifact-53b17bda45d24b358929d40314cc6a93",
+          "sha256": "20e71abdcad69cc131267f0e8d031d132991587a56ec7c917836f6ad39efe0d0",
+          "bytes": 6555
+        },
+        "交易记录.csv": {
+          "artifact_id": "artifact-3efd6829b9ce4493b679b0750f5767ce",
+          "sha256": "ed6b78809ab29ef92db62021879eea28df1232194a0d23d54cc7ee4963ff1a3b",
+          "bytes": 270
+        },
+        "净值曲线.csv": {
+          "artifact_id": "artifact-c4e32b9072c54044905c591e5bce664b",
+          "sha256": "d965b3720b40933c05db3eb9a7dc875ced8f713b7cad54b73c182e738422528b",
+          "bytes": 3987
+        },
+        "回测报告.html": {
+          "artifact_id": "artifact-856612b8a930443289dacdf4e4c35806",
+          "sha256": "42dc82b5eb8332463649f5b306cde6fa7a43ff75286b1295b679febdff4f3e36",
+          "bytes": 42252
+        },
+        "回测报告.md": {
+          "artifact_id": "artifact-d21226d31233420bbe5f4c4f9ffe3ad0",
+          "sha256": "fa2da9ae2d81e37822dcbc4223d61759aa29fc398d379ca47d39d5684ead7b3b",
+          "bytes": 2923
+        },
+        "日志.log": {
+          "artifact_id": "artifact-e19a1085f4b74fbfb46feb60be9f6539",
+          "sha256": "b800f99611dcf2776ac78e9d17819379ec1aa06261bb2176f863ebccb728a93c",
+          "bytes": 12043
+        },
+        "capture.json": {
+          "artifact_id": "artifact-adc6804fb4cd4cfcaf2f25964ad6eb43",
+          "sha256": "8c1035e4a50d6cbda272da470cf95820af437fd70815e8b4770b65caf1139af8",
+          "bytes": 698
+        }
+      }
+    },
+    {
+      "id": "exec-c0dab39858044d20b73aa9c9c4059e79",
+      "experiment": "exp-native-prior-close",
+      "purpose": "prior_close_native",
+      "workspace": "mcp/supermind_autonomous_research_phase06_technical/exec-c0dab39858044d20b73aa9c9c4059e79",
+      "manifest_sha256": "72c09059395344c8902cd5f8ec1a0df7298d9206f6e2d7c7fb90ab2b3afd97e7",
+      "source": {
+        "id": "artifact-21ae28d1314a4e13ab5a9cb158ec1a38",
+        "sha256": "384ed44c94509d5f179ad96dd27d975765fd44e83e5d91fb02bc447c14861129"
+      },
+      "config": {
+        "id": "artifact-1565e2f8f36a4c0d959e0aedd489bdc2",
+        "sha256": "29f0fbe7d2aead6daca90594288749c19c4b961f42983aea4ae71a8cdcfaaad4"
+      },
+      "scope": {
+        "dataset_identity": "supermind-a-share-daily",
+        "symbols": [
+          "000001.SZ",
+          "600519.SH",
+          "601318.SH"
+        ],
+        "window": {
+          "end": "2023-04-28",
+          "start": "2023-01-03"
+        }
+      },
+      "started_local": "2026-12-04T00:06:20.735706+08:00",
+      "capture": {
+        "attempt_id": "exec-c0dab39858044d20b73aa9c9c4059e79",
+        "captured": [
+          "execute.txt",
+          "sync.txt",
+          "交易记录.csv",
+          "净值曲线.csv",
+          "回测报告.html",
+          "回测报告.md",
+          "日志.log"
+        ],
+        "commands": [
+          {
+            "exit_code": 0,
+            "phase": "sync",
+            "subcommand": "sync-files"
+          },
+          {
+            "exit_code": 0,
+            "phase": "execute",
+            "subcommand": "execute"
+          }
+        ],
+        "manifest_sha256": "72c09059395344c8902cd5f8ec1a0df7298d9206f6e2d7c7fb90ab2b3afd97e7",
+        "missing": [],
+        "namespace": "REAL_DEVELOPMENT_TECHNICAL",
+        "observed_execution": "COMPLETED",
+        "observed_local_seconds": 24.645,
+        "provider_run_id": "sm-6b11938b1fd5a2cc94c5165e",
+        "source_sha256": "384ed44c94509d5f179ad96dd27d975765fd44e83e5d91fb02bc447c14861129"
+      },
+      "artifacts": {
+        "sync.txt": {
+          "artifact_id": "artifact-6cfbe0f4457f49d89ed08b265d0ffc0d",
+          "sha256": "29954f4f8fcf05a5400479b11e15b8715e2829379b6b05f1c6e159564b5a6fce",
+          "bytes": 428
+        },
+        "execute.txt": {
+          "artifact_id": "artifact-a9f0f909be8649ce89a2ff7c9edd408a",
+          "sha256": "9d4cf32ab5290caa66001b9b128dd56f6f5c4043e50b975900e7ee8fecbc29ce",
+          "bytes": 6555
+        },
+        "交易记录.csv": {
+          "artifact_id": "artifact-29f35a96c9c84a4190a24cbe6ca7a002",
+          "sha256": "ed6b78809ab29ef92db62021879eea28df1232194a0d23d54cc7ee4963ff1a3b",
+          "bytes": 270
+        },
+        "净值曲线.csv": {
+          "artifact_id": "artifact-5de6eff38d0144b9936b48ca92430d42",
+          "sha256": "d965b3720b40933c05db3eb9a7dc875ced8f713b7cad54b73c182e738422528b",
+          "bytes": 3987
+        },
+        "回测报告.html": {
+          "artifact_id": "artifact-e157a9c3a8cc4eefa6b7eaf96f9528e6",
+          "sha256": "3d34ebbc3e3108ce703c89ffa3466dce126b64010aa0b132f1a0d2a3237e840f",
+          "bytes": 34808
+        },
+        "回测报告.md": {
+          "artifact_id": "artifact-74d30a561aeb40109309464e2d59fee2",
+          "sha256": "e4d59575fce1d671ad33c0e0e93b316bfec135a62f2bb2995b447aac0bf6a074",
+          "bytes": 3439
+        },
+        "日志.log": {
+          "artifact_id": "artifact-15242cf8ecba4db3953bc092cf5af3e8",
+          "sha256": "012ce0e1a9b20bb98c7b1073cc71d8179ed949d95c7bbb5252e798e891dbff49",
+          "bytes": 2951
+        },
+        "capture.json": {
+          "artifact_id": "artifact-184a9e5bf1c44efba2e0897ae3f86fb0",
+          "sha256": "69b3433d75a356024b58f1221f67de596c73b1049babdd84e16072e9ce64fd37",
+          "bytes": 698
+        }
+      }
+    }
+  ]
+}

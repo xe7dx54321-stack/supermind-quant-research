@@ -1,0 +1,80 @@
+{
+  "purpose": "Planning comparison only; no method, policy, observed return or configuration changes",
+  "config_sha256": "19f64e1bbbe792e0305055999f1c017ff3725afe70f7fab5e1fb3f7a9843c50a",
+  "model": "Stationary Gaussian AR(1), known marginal variance and rho, known Gaussian GLS calibration",
+  "effective_information": "(n * (1 - rho) + 2 * rho) / (1 + rho)",
+  "family_control": "Predeclared direction-specific Bonferroni per-endpoint size, one look",
+  "economic_boundary": 0.0002,
+  "reference_daily_sd": 0.01,
+  "design_gap_above_boundary": 0.0005,
+  "target_power": 0.8,
+  "scenarios": [
+    {
+      "family_size": 1,
+      "per_endpoint_alpha": 0.025,
+      "rho": 0,
+      "power_at_locked_n": {
+        "1008": 0.3547553937142619,
+        "2520": 0.7088458328898906
+      },
+      "n_for_80_percent_power_at_design_gap": 3140,
+      "gap_bp_for_80_percent_at_2520": 5.58089134029493
+    },
+    {
+      "family_size": 1,
+      "per_endpoint_alpha": 0.025,
+      "rho": 0.25,
+      "power_at_locked_n": {
+        "1008": 0.23271852394145964,
+        "2520": 0.49382277733276
+      },
+      "n_for_80_percent_power_at_design_gap": 5232,
+      "gap_bp_for_80_percent_at_2520": 7.203946899303827
+    },
+    {
+      "family_size": 1,
+      "per_endpoint_alpha": 0.025,
+      "rho": 0.55,
+      "power_at_locked_n": {
+        "1008": 0.1348868705333321,
+        "2520": 0.2719616195154909
+      },
+      "n_for_80_percent_power_at_design_gap": 10812,
+      "gap_bp_for_80_percent_at_2520": 10.352676050320595
+    },
+    {
+      "family_size": 3,
+      "per_endpoint_alpha": 0.008333333333333333,
+      "rho": 0,
+      "power_at_locked_n": {
+        "1008": 0.2099689430036747,
+        "2520": 0.5461738399710374
+      },
+      "n_for_80_percent_power_at_design_gap": 4188,
+      "gap_bp_for_80_percent_at_2520": 6.445471539168932
+    },
+    {
+      "family_size": 3,
+      "per_endpoint_alpha": 0.008333333333333333,
+      "rho": 0.25,
+      "power_at_locked_n": {
+        "1008": 0.12222433618207346,
+        "2520": 0.32653534715930876
+      },
+      "n_for_80_percent_power_at_design_gap": 6979,
+      "gap_bp_for_80_percent_at_2520": 8.319967524523294
+    },
+    {
+      "family_size": 3,
+      "per_endpoint_alpha": 0.008333333333333333,
+      "rho": 0.55,
+      "power_at_locked_n": {
+        "1008": 0.062073276248930734,
+        "2520": 0.14895939490890553
+      },
+      "n_for_80_percent_power_at_design_gap": 14422,
+      "gap_bp_for_80_percent_at_2520": 11.956491314351748
+    }
+  ],
+  "decision": "CURRENT_DESIGN_INFEASIBLE"
+}

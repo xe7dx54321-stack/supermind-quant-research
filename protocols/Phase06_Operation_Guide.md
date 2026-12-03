@@ -60,10 +60,10 @@ JS
 
 真实开发适配器 `SUPERMIND_DEVELOPMENT` 通过官方 Skill 运行动态 Python 或日频股票原生技术回测。仅在新建的私有 test 台账首次以 `research_control.py serve` 的 `--supermind-development-workspace` 指定已授权技术目录时启用。启用状态和目录持久记录。关掉选项时可读既有证据，不能再派发。生产及合成研究沿用各自入口。当前实测的目录为 `mcp/supermind_autonomous_research_phase06_technical`，每个尝试进入独立子目录。
 
-1. 运行保留 TLS 的官方 `doctor`，从 broker 私密进程环境配置 `MGLLM_API_KEY`。核对供应商工作区、额度及实际费用授权。免费公测显示不代替实际用量凭证。阻断时区分文件 API、内核 API 和网络；本轮使用同一密钥切换网络后恢复。
+1. 运行保留 TLS 的官方 `doctor`，从 broker 私密进程环境配置 `MGLLM_API_KEY`。核对供应商工作区。SuperMind 账户按指挥官确认的不限量使用条件执行。阻断时区分文件 API、内核 API 和网络；本轮使用同一密钥切换网络后恢复。
 2. 授权方创建一个技术研究任务，授予已有 `RESEARCH` 及精确作用域 `supermind-real-development` 内的 `EXECUTE_SUPERMIND_DEVELOPMENT`。登记 `DEVELOPMENT` 样本，托管的 JSON 声明包含 `dataset_identity`、`window` 和 `symbols`。该台账禁止注册最终样本和任何候选准入。
 3. Research Agent 上传 Python 及配置原件为 `code` 和 `config`，用其摘要登记 V1.1 实验，按每个真实评价调用 `register_batch` 和预占。普通实验复用任务授权。配置是包含 `kind`、`outputs`、`parameters` 的 JSON，见真实登记源码同目录的样例。分析程序在运行时得到 `SM_DEVELOPMENT_SCOPE` 和 `SM_RESEARCH_PARAMETERS`。原生策略仅同步登记的策略文件，使用官方股票回测及标准导出。
-4. 调用 `dispatch`。完成与计量分列在 `capture.json`。官方进程超时、后台仍运行、结果缺失或供应商用量未知时，保留预占，禁止重复派发同一尝试。确认真实用量且原件可核验后，由授权方通过既有 `reconcile` 接入证据。研究角色可读取 broker 返回的原件与已核验的描述输出，继续评价或选择停止。已结清的原生技术候选可用既有冻结接口绑定回测 ID、报告和历史，核心回归已验证。
+4. 调用 `dispatch`。执行观察记录在 `capture.json`。官方进程超时、后台仍运行或结果缺失时，按已有未决执行流程核验原件和执行终态，禁止重复派发同一尝试。研究角色可读取 broker 返回的原件与已核验的描述输出，继续评价或选择停止。已结清的原生技术候选可用既有冻结接口绑定回测 ID、报告和历史，核心回归已验证。
 5. Audit Agent 使用独立授权只读复查原件及谱系。生产必须另行证明供应商最小权限和账号隔离。声明中的数据窗口和登记代码可供复核，任意远端 Python 的可访问范围和实际搜索量仍有台账外边界。
 
 真实结果和原件范围见[本轮运行摘要](../reports/evidence/phase06_real/broker_evidence.json)及[独立复核](../reports/evidence/phase06_real/independent_audit.md)。
