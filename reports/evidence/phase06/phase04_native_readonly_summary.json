@@ -1,0 +1,76 @@
+{
+  "scope": "INDEPENDENT_LOCAL_READ_ONLY_TECHNICAL_RECONCILIATION",
+  "reviewed_at": "2026-12-03T09:08:23.774438+00:00",
+  "verify_original": {
+    "reference_manifest": "manifests/phase04_manifest.json",
+    "passed": true,
+    "native_originals_verified": 5,
+    "registered_source_inputs_verified": 3,
+    "native_run_id_bound": true
+  },
+  "runner": {
+    "runner_exit_code": 0,
+    "mode": "TECHNICAL_SMOKE",
+    "policy_version": "1.0",
+    "execution_status": "COMPLETED",
+    "disposition": "PENDING_EVIDENCE",
+    "dimensions": {
+      "CORRECTNESS": "INCONCLUSIVE",
+      "SUITABILITY": "INCONCLUSIVE",
+      "VALIDITY": "INCONCLUSIVE"
+    },
+    "runner_error_count": 0,
+    "production_receipt": "OPEN",
+    "verified_request_file_count": 8,
+    "native_identity_binding_reconciled": true,
+    "native": {
+      "nav_records": 25,
+      "orders": 2,
+      "order_events": 6,
+      "fills": 2,
+      "account_rows": 24,
+      "transaction_reconciliation": "RECONCILED_OBSERVED",
+      "cash_flow_status": "RECONCILED_OBSERVED",
+      "max_unexplained_cash_within_one_cent": true,
+      "full_correctness": "INCONCLUSIVE",
+      "remaining_reconciliation_gap_count": 0,
+      "independent_securities_position_ledger_available": false
+    },
+    "jobs": [
+      {
+        "method": "native_nav",
+        "execution_status": "SUCCEEDED",
+        "verification_scope": "DESCRIPTIVE_VERIFIED",
+        "observation_count": 24,
+        "job_confirmation_status": "NOT_AUTHORIZED_BY_RUNNER"
+      },
+      {
+        "method": "describe",
+        "execution_status": "SUCCEEDED",
+        "verification_scope": "DESCRIPTIVE_VERIFIED",
+        "observation_count": 24,
+        "job_confirmation_status": "NOT_AUTHORIZED_BY_RUNNER"
+      },
+      {
+        "method": "hac",
+        "execution_status": "BLOCKED",
+        "verification_scope": "NUMERIC_ONLY",
+        "observation_count": null,
+        "job_confirmation_status": "NOT_AUTHORIZED_BY_RUNNER",
+        "missing_condition": "24 returns below registered minimum of 40"
+      }
+    ]
+  },
+  "session_boundary": {
+    "independent_audit_session": true,
+    "originals_owned_by_current_os_user": 5,
+    "originals_with_group_read_mode": 5,
+    "originals_with_other_read_mode": 5,
+    "distinct_os_identities_tested": false,
+    "production_permissions_verified": false,
+    "external_provider_accessed": false,
+    "original_content_or_sensitive_fields_exported": false,
+    "original_file_size_mtime_owner_mode_unchanged": true,
+    "request_and_full_result_were_private_temporary_and_removed": true
+  }
+}

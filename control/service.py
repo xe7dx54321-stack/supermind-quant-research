@@ -2,6 +2,7 @@
 
 import base64
 import binascii
+from functools import partial
 import json
 import os
 import uuid
@@ -10,7 +11,7 @@ from pathlib import Path
 import sqlite3
 
 from audit.contracts_v11 import check_record
-from control import admission, confirmation_registry, dynamic, ledger, qualification, store
+from control import admission, confirmation_executor, confirmation_registry, dynamic, ledger, qualification, store
 from control.canonical import (
     ControlError,
     canonical,
@@ -62,7 +63,7 @@ RESEARCH_KINDS = (
     "portfolio",
 )
 TERMINAL = {"SUCCEEDED", "FAILED", "CANCELLED"}
-READ_ONLY = {"checkpoint", "status", "qualification_status"}
+READ_ONLY = {"checkpoint", "status", "qualification_status", "mean_confirmation_status"}
 SCOPES = {
     "SIMULATED": "synthetic",
     dynamic.RECIPE: dynamic.SCOPE,
@@ -155,6 +156,9 @@ class Service:
             "reserve_confirmation_family": self.reserve_confirmation_family,
             "register_confirmation_holm": self.register_confirmation_holm,
             "bind_research_objectives": self.bind_research_objectives,
+            "lock_mean_confirmation": partial(confirmation_executor.lock, self),
+            "execute_mean_confirmation": partial(confirmation_executor.execute, self),
+            "mean_confirmation_status": partial(confirmation_executor.status, self),
         }
         if operation not in methods or not isinstance(arguments, dict):
             raise ControlError("unknown broker operation")
@@ -1613,8 +1617,11 @@ class Service:
         }
         local = payload.get("evidence_scope") == "LOCAL_TECHNICAL"
         if local:
-            if self.namespace != "test" or payload["native_backtest_ids"]:
-                raise ControlError("local research evidence cannot claim a native or production run")
+            if (
+                self.namespace != "test" or payload["native_backtest_ids"]
+                or payload["parent_id"] != payload["subject_id"]
+            ):
+                raise ControlError("local research freeze must link its subject without a native or production claim")
             needed.remove("NATIVE_BACKTEST")
             needed.add("OTHER")
         if task_record["schema_version"] == "1.1":
@@ -2492,13 +2499,13 @@ class Service:
             "audit-disclosure",
         )
 
-    def _assigned_plan(self, db, actor, plan_id):
+    def _assigned_plan(self, db, actor, plan_id, kind="audit_plan"):
         plan = db.execute(
             "SELECT * FROM audit_plans WHERE plan_id=?", (plan_id,)
         ).fetchone()
         if not plan or plan["auditor"] != actor["id"]:
             raise ControlError("audit operation requires the assigned independent peer")
-        rec, payload = ledger.record(db, plan_id, "audit_plan")
+        rec, payload = ledger.record(db, plan_id, kind)
         self.permitted(db, actor, rec["task_id"], "AUDIT")
         if ledger.state(db, "candidate", plan["candidate_id"]) != "AUDITING":
             raise ControlError("audit has closed")

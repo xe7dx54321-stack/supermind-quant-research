@@ -1,0 +1,851 @@
+{
+  "scope": "LOCAL_SYNTHETIC_TECHNICAL_ONLY",
+  "cases": {
+    "zero": {
+      "generator_mean": 0,
+      "issued": {
+        "artifact_id": "artifact-f21d5cf9f1744fd7b6cb2f0c45e07952",
+        "sha256": "88d88b35eb024f1ae71885858505a83f64f10eafa10c65499bb529c6b507bdf7",
+        "size": 13340,
+        "disposition": "PENDING_EVIDENCE",
+        "test_endpoint_verdicts": {
+          "claim-effect-0": "INCONCLUSIVE",
+          "claim-effect-1": "INCONCLUSIVE",
+          "claim-effect-2": "INCONCLUSIVE"
+        },
+        "production_approval": "NONE"
+      },
+      "status": {
+        "artifact_id": "artifact-f21d5cf9f1744fd7b6cb2f0c45e07952",
+        "sha256": "88d88b35eb024f1ae71885858505a83f64f10eafa10c65499bb529c6b507bdf7",
+        "size": 13340,
+        "historical_test_verdicts": {
+          "claim-effect-0": "INCONCLUSIVE",
+          "claim-effect-1": "INCONCLUSIVE",
+          "claim-effect-2": "INCONCLUSIVE"
+        },
+        "qualification_status": "NOT_QUALIFIED",
+        "evidence_current": true,
+        "production_approval": "NONE"
+      },
+      "research": {
+        "task_id": "task-phase06-synthetic",
+        "status": "CLOSED",
+        "experiments": 1
+      },
+      "receipts": {
+        "claim-effect-0": {
+          "auditor_id": "auditor",
+          "candidate": {
+            "candidate_id": "cand-benchmark",
+            "freeze_sha256": "bc48f75334761315ebaeb02859df9cc2a4f930fbafa57d815506aa9a890d71cc"
+          },
+          "check_key": "check-4",
+          "claim_id": "claim-effect-0",
+          "claim_sha256": "220a1dd3cd90562c4de962faff7b4e454c83fa3b570bf6d0c4854a0e4959e7d3",
+          "confirmation_family_id": "family-example",
+          "confirmation_family_sha256": "4023be5b776600a9be25767f3bc2d5d13d81337e4077eec8cefe405cd573fdfc",
+          "derived_sha256": "6d15bdd3ad431e148c688af82aa6f33e606f648bc95cb2c7e0a0518af4e7ca1d",
+          "endpoint_id": "endpoint-effect-0",
+          "evaluated_at": "2026-12-03T09:13:40.891908+00:00",
+          "hypothesis_id": "hypothesis-effect-0",
+          "input_sha256": "c6e2c2ab3096e83f490fc9f0085d1001102054ad9da2601be5f3e485bc16ff83",
+          "kind": "confirmation_receipt_v11",
+          "look_id": "look-final",
+          "measurements": {
+            "estimate": 0.00030454257691873553,
+            "fail_p": {
+              "adjusted": 0.2996600248551981,
+              "raw": 0.14983001242759905
+            },
+            "interval": {
+              "lower": -0.0036452233501317365,
+              "upper": 0.0042543085039692076
+            },
+            "n_observed": 128,
+            "pass_p": {
+              "adjusted": 1.0,
+              "raw": 0.8501699875724009
+            }
+          },
+          "method": {
+            "approval_ref": "test-only://auth-0f258c52fa84428f89ba5d1698556973",
+            "calibration_ref": "sha256:7bd0ad21165bd3c0aa7fbdc6494cbc1849b3ec7c86b6e234bf5bb29a1148eb70",
+            "data_type": "synthetic_iid_gaussian_period_returns",
+            "dependencies": {
+              "numpy": "1.26.4",
+              "scipy": "1.14.1",
+              "statsmodels": "0.14.4"
+            },
+            "execution_status": "SUCCEEDED",
+            "implementation_version": "sha256:22236d223a8a1b0c8a2a6a1d8e20a89f1380a3da927c0edb5e49c214c6c0b2b5",
+            "independent_verification_ref": "test-only://broker-recomputed-marginals",
+            "method_id": "phase06-iid-mean-t",
+            "parameters": {
+              "configuration_sha256": "7bd0ad21165bd3c0aa7fbdc6494cbc1849b3ec7c86b6e234bf5bb29a1148eb70",
+              "configuration_version": "phase06-mean-lock-02"
+            },
+            "provenance": "BROKER_RUN"
+          },
+          "multiplicity_evidence_sha256": "607cc81400287453eca781b9b56cdd4f6e7f45cbec079c3a83358e918067c017",
+          "output_sha256": "cf1de503ac8ad8c4343fb0ebf2994afeb69c3ef7e02b384a1f0411a856550c15",
+          "plan_id": "aplan-joint02",
+          "plan_sha256": "eecd82e0d320f3d41b7c0772cf60a0a5ba68eddcb636426e1f05d63ce8d84e18",
+          "policy_version": "1.1",
+          "purpose": "SYNTHETIC",
+          "sample": {
+            "dataset_identity": "synthetic-independent-phase06",
+            "sample_id": "sample-phase06-holdout",
+            "sample_version": "sim-holdout-v1",
+            "sha256": "f3b3124d2889bf00a53969eb56f4eea0357a6449461f5614f91143c0cf2aad94",
+            "window": {
+              "end": "2001-05-09",
+              "start": "2001-01-02"
+            }
+          },
+          "sample_authorization_id": "auth-0f258c52fa84428f89ba5d1698556973",
+          "sample_execution_event": 2
+        },
+        "claim-effect-1": {
+          "auditor_id": "auditor",
+          "candidate": {
+            "candidate_id": "cand-benchmark",
+            "freeze_sha256": "bc48f75334761315ebaeb02859df9cc2a4f930fbafa57d815506aa9a890d71cc"
+          },
+          "check_key": "check-effect-1",
+          "claim_id": "claim-effect-1",
+          "claim_sha256": "63c964a812c7e7159a1f0d06de096ba43d494c74f7ef32f7e67905e9d4b0ca9c",
+          "confirmation_family_id": "family-example",
+          "confirmation_family_sha256": "4023be5b776600a9be25767f3bc2d5d13d81337e4077eec8cefe405cd573fdfc",
+          "derived_sha256": "61721c04e9454233fc01e5517646df8c92657c75d03dfa3e82f97cdee52b8c74",
+          "endpoint_id": "endpoint-effect-1",
+          "evaluated_at": "2026-12-03T09:13:40.891908+00:00",
+          "hypothesis_id": "hypothesis-effect-1",
+          "input_sha256": "0587d2d767b5a2f11d720320562887cce8f865338bab7fcad127bd1282f24e49",
+          "kind": "confirmation_receipt_v11",
+          "look_id": "look-final",
+          "measurements": {
+            "estimate": 0.001832257791634975,
+            "fail_p": {
+              "adjusted": 0.45941855110204877,
+              "raw": 0.45941855110204877
+            },
+            "interval": {
+              "lower": -0.002153579743440876,
+              "upper": 0.005818095326710826
+            },
+            "n_observed": 128,
+            "pass_p": {
+              "adjusted": 1.0,
+              "raw": 0.5405814488979512
+            }
+          },
+          "method": {
+            "approval_ref": "test-only://auth-0f258c52fa84428f89ba5d1698556973",
+            "calibration_ref": "sha256:7bd0ad21165bd3c0aa7fbdc6494cbc1849b3ec7c86b6e234bf5bb29a1148eb70",
+            "data_type": "synthetic_iid_gaussian_period_returns",
+            "dependencies": {
+              "numpy": "1.26.4",
+              "scipy": "1.14.1",
+              "statsmodels": "0.14.4"
+            },
+            "execution_status": "SUCCEEDED",
+            "implementation_version": "sha256:22236d223a8a1b0c8a2a6a1d8e20a89f1380a3da927c0edb5e49c214c6c0b2b5",
+            "independent_verification_ref": "test-only://broker-recomputed-marginals",
+            "method_id": "phase06-iid-mean-t",
+            "parameters": {
+              "configuration_sha256": "7bd0ad21165bd3c0aa7fbdc6494cbc1849b3ec7c86b6e234bf5bb29a1148eb70",
+              "configuration_version": "phase06-mean-lock-02"
+            },
+            "provenance": "BROKER_RUN"
+          },
+          "multiplicity_evidence_sha256": "607cc81400287453eca781b9b56cdd4f6e7f45cbec079c3a83358e918067c017",
+          "output_sha256": "2df7d60db9520758aad1f77a2f286a8c7cfe9ad6054932736e6c5a91031e9654",
+          "plan_id": "aplan-joint02",
+          "plan_sha256": "eecd82e0d320f3d41b7c0772cf60a0a5ba68eddcb636426e1f05d63ce8d84e18",
+          "policy_version": "1.1",
+          "purpose": "SYNTHETIC",
+          "sample": {
+            "dataset_identity": "synthetic-independent-phase06",
+            "sample_id": "sample-phase06-holdout",
+            "sample_version": "sim-holdout-v1",
+            "sha256": "f3b3124d2889bf00a53969eb56f4eea0357a6449461f5614f91143c0cf2aad94",
+            "window": {
+              "end": "2001-05-09",
+              "start": "2001-01-02"
+            }
+          },
+          "sample_authorization_id": "auth-0f258c52fa84428f89ba5d1698556973",
+          "sample_execution_event": 2
+        },
+        "claim-effect-2": {
+          "auditor_id": "auditor",
+          "candidate": {
+            "candidate_id": "cand-benchmark",
+            "freeze_sha256": "bc48f75334761315ebaeb02859df9cc2a4f930fbafa57d815506aa9a890d71cc"
+          },
+          "check_key": "check-effect-2",
+          "claim_id": "claim-effect-2",
+          "claim_sha256": "614b4a02c99742fa31254d3aeae271a560491025c2384a73df24d2cc37df49b4",
+          "confirmation_family_id": "family-example",
+          "confirmation_family_sha256": "4023be5b776600a9be25767f3bc2d5d13d81337e4077eec8cefe405cd573fdfc",
+          "derived_sha256": "6a4264d6ac3398d36626eb1e2d7de070eff87f5a747c57af1420e5e82bb29564",
+          "endpoint_id": "endpoint-effect-2",
+          "evaluated_at": "2026-12-03T09:13:40.891908+00:00",
+          "hypothesis_id": "hypothesis-effect-2",
+          "input_sha256": "363fdf3632174e074bf1192b2154cfbe3ca89ec261003c50b7355688bf1858dc",
+          "kind": "confirmation_receipt_v11",
+          "look_id": "look-final",
+          "measurements": {
+            "estimate": -0.0006294879225544161,
+            "fail_p": {
+              "adjusted": 0.1538708724095434,
+              "raw": 0.051290290803181135
+            },
+            "interval": {
+              "lower": -0.004509123688926517,
+              "upper": 0.003250147843817685
+            },
+            "n_observed": 128,
+            "pass_p": {
+              "adjusted": 1.0,
+              "raw": 0.9487097091968189
+            }
+          },
+          "method": {
+            "approval_ref": "test-only://auth-0f258c52fa84428f89ba5d1698556973",
+            "calibration_ref": "sha256:7bd0ad21165bd3c0aa7fbdc6494cbc1849b3ec7c86b6e234bf5bb29a1148eb70",
+            "data_type": "synthetic_iid_gaussian_period_returns",
+            "dependencies": {
+              "numpy": "1.26.4",
+              "scipy": "1.14.1",
+              "statsmodels": "0.14.4"
+            },
+            "execution_status": "SUCCEEDED",
+            "implementation_version": "sha256:22236d223a8a1b0c8a2a6a1d8e20a89f1380a3da927c0edb5e49c214c6c0b2b5",
+            "independent_verification_ref": "test-only://broker-recomputed-marginals",
+            "method_id": "phase06-iid-mean-t",
+            "parameters": {
+              "configuration_sha256": "7bd0ad21165bd3c0aa7fbdc6494cbc1849b3ec7c86b6e234bf5bb29a1148eb70",
+              "configuration_version": "phase06-mean-lock-02"
+            },
+            "provenance": "BROKER_RUN"
+          },
+          "multiplicity_evidence_sha256": "607cc81400287453eca781b9b56cdd4f6e7f45cbec079c3a83358e918067c017",
+          "output_sha256": "385042bb92072b90f2440167f9935b8db37deed835af39297f07a22e60f1adeb",
+          "plan_id": "aplan-joint02",
+          "plan_sha256": "eecd82e0d320f3d41b7c0772cf60a0a5ba68eddcb636426e1f05d63ce8d84e18",
+          "policy_version": "1.1",
+          "purpose": "SYNTHETIC",
+          "sample": {
+            "dataset_identity": "synthetic-independent-phase06",
+            "sample_id": "sample-phase06-holdout",
+            "sample_version": "sim-holdout-v1",
+            "sha256": "f3b3124d2889bf00a53969eb56f4eea0357a6449461f5614f91143c0cf2aad94",
+            "window": {
+              "end": "2001-05-09",
+              "start": "2001-01-02"
+            }
+          },
+          "sample_authorization_id": "auth-0f258c52fa84428f89ba5d1698556973",
+          "sample_execution_event": 2
+        }
+      },
+      "holm": {
+        "fail": {
+          "result": {
+            "alpha": 0.025,
+            "confirmation_family_id": "family-example",
+            "direction": "fail",
+            "family_sha256": "4023be5b776600a9be25767f3bc2d5d13d81337e4077eec8cefe405cd573fdfc",
+            "raw_members": [
+              {
+                "claim_id": "claim-effect-0",
+                "claim_sha256": "220a1dd3cd90562c4de962faff7b4e454c83fa3b570bf6d0c4854a0e4959e7d3",
+                "effect_boundary": {
+                  "lower": 0.002,
+                  "upper": null
+                },
+                "endpoint_id": "endpoint-effect-0",
+                "hypothesis_direction": "GREATER",
+                "hypothesis_id": "hypothesis-effect-0",
+                "marginal_verified": true,
+                "raw_p": 0.14983001242759905,
+                "raw_receipt_sha256": "33ef94d1fc9776e87a1aeb0563c12880eb93b210ce57fda3bcacc7fa715a414d"
+              },
+              {
+                "claim_id": "claim-effect-1",
+                "claim_sha256": "63c964a812c7e7159a1f0d06de096ba43d494c74f7ef32f7e67905e9d4b0ca9c",
+                "effect_boundary": {
+                  "lower": 0.002,
+                  "upper": null
+                },
+                "endpoint_id": "endpoint-effect-1",
+                "hypothesis_direction": "GREATER",
+                "hypothesis_id": "hypothesis-effect-1",
+                "marginal_verified": true,
+                "raw_p": 0.45941855110204877,
+                "raw_receipt_sha256": "a38686afc7c9a54632a5855e24f9d25d3c0e3164180c539f860918d9e8f828de"
+              },
+              {
+                "claim_id": "claim-effect-2",
+                "claim_sha256": "614b4a02c99742fa31254d3aeae271a560491025c2384a73df24d2cc37df49b4",
+                "effect_boundary": {
+                  "lower": 0.002,
+                  "upper": null
+                },
+                "endpoint_id": "endpoint-effect-2",
+                "hypothesis_direction": "GREATER",
+                "hypothesis_id": "hypothesis-effect-2",
+                "marginal_verified": true,
+                "raw_p": 0.051290290803181135,
+                "raw_receipt_sha256": "d407d579371a94802bcbd045cea278a100792448770b9ac84cb835ef314c365a"
+              }
+            ],
+            "rejected": [],
+            "results": {
+              "claim-effect-0": {
+                "adjusted": 0.2996600248551981,
+                "reject": false
+              },
+              "claim-effect-1": {
+                "adjusted": 0.45941855110204877,
+                "reject": false
+              },
+              "claim-effect-2": {
+                "adjusted": 0.1538708724095434,
+                "reject": false
+              }
+            }
+          },
+          "trusted_sha256": "45c9f1c0b6afc4ed578b8233f866459208c891e11b4c4dd7eb0bf8a845e08562"
+        },
+        "pass": {
+          "result": {
+            "alpha": 0.025,
+            "confirmation_family_id": "family-example",
+            "direction": "pass",
+            "family_sha256": "4023be5b776600a9be25767f3bc2d5d13d81337e4077eec8cefe405cd573fdfc",
+            "raw_members": [
+              {
+                "claim_id": "claim-effect-0",
+                "claim_sha256": "220a1dd3cd90562c4de962faff7b4e454c83fa3b570bf6d0c4854a0e4959e7d3",
+                "effect_boundary": {
+                  "lower": 0.002,
+                  "upper": null
+                },
+                "endpoint_id": "endpoint-effect-0",
+                "hypothesis_direction": "GREATER",
+                "hypothesis_id": "hypothesis-effect-0",
+                "marginal_verified": true,
+                "raw_p": 0.8501699875724009,
+                "raw_receipt_sha256": "9bb20e95a522cd0f456f31d2be22a7ac9c5adfea96e2c436043aad2a566d3343"
+              },
+              {
+                "claim_id": "claim-effect-1",
+                "claim_sha256": "63c964a812c7e7159a1f0d06de096ba43d494c74f7ef32f7e67905e9d4b0ca9c",
+                "effect_boundary": {
+                  "lower": 0.002,
+                  "upper": null
+                },
+                "endpoint_id": "endpoint-effect-1",
+                "hypothesis_direction": "GREATER",
+                "hypothesis_id": "hypothesis-effect-1",
+                "marginal_verified": true,
+                "raw_p": 0.5405814488979512,
+                "raw_receipt_sha256": "c7f8651e06516d8eaa588dc429336d8134dbab61c58ee1df24a8a546bbe08859"
+              },
+              {
+                "claim_id": "claim-effect-2",
+                "claim_sha256": "614b4a02c99742fa31254d3aeae271a560491025c2384a73df24d2cc37df49b4",
+                "effect_boundary": {
+                  "lower": 0.002,
+                  "upper": null
+                },
+                "endpoint_id": "endpoint-effect-2",
+                "hypothesis_direction": "GREATER",
+                "hypothesis_id": "hypothesis-effect-2",
+                "marginal_verified": true,
+                "raw_p": 0.9487097091968189,
+                "raw_receipt_sha256": "02f44805d616ebeb5e0083d58d95233fad7f4b10de63934f58003ded40410ac0"
+              }
+            ],
+            "rejected": [],
+            "results": {
+              "claim-effect-0": {
+                "adjusted": 1.0,
+                "reject": false
+              },
+              "claim-effect-1": {
+                "adjusted": 1.0,
+                "reject": false
+              },
+              "claim-effect-2": {
+                "adjusted": 1.0,
+                "reject": false
+              }
+            }
+          },
+          "trusted_sha256": "355488753f0eac143b245027d1234537c2488a8d684e4aae03c7fffdd3d1fdad"
+        }
+      },
+      "objectives": {
+        "objectives": {
+          "objective-forward-return": {
+            "scope": "FORWARD_SUPPORT_ONLY",
+            "status": "INCONCLUSIVE"
+          },
+          "objective-forward-risk": {
+            "scope": "FORWARD_SUPPORT_ONLY",
+            "status": "INCONCLUSIVE"
+          },
+          "objective-history": {
+            "scope": "HISTORICAL_ONLY",
+            "status": "PASS"
+          },
+          "objective-universe": {
+            "scope": "HARD_CONSTRAINT",
+            "status": "INCONCLUSIVE"
+          }
+        },
+        "status": "INCONCLUSIVE"
+      },
+      "research_history": {
+        "cross_task_search": "INCONCLUSIVE",
+        "frozen_records_complete": true,
+        "later_same_task_experiment_ids": [],
+        "status": "NO_ADDITIONAL_WITHIN_TASK"
+      },
+      "refusals": {
+        "execute_mean_confirmation": "sample overlap or repeat execution",
+        "access_sample": "final sample uses independent one-time authorization",
+        "read_artifact": "artifact unavailable for this role and access path"
+      }
+    },
+    "effect": {
+      "generator_mean": 0.012,
+      "issued": {
+        "artifact_id": "artifact-d7db20015afe4da8947325bb66936724",
+        "sha256": "c5bda4ba30b5611f7a21cd8dab2e872d0a0823c8856bb95ec61b8b5bd3415565",
+        "size": 13373,
+        "disposition": "PENDING_EVIDENCE",
+        "test_endpoint_verdicts": {
+          "claim-effect-0": "PASS",
+          "claim-effect-1": "PASS",
+          "claim-effect-2": "PASS"
+        },
+        "production_approval": "NONE"
+      },
+      "status": {
+        "artifact_id": "artifact-d7db20015afe4da8947325bb66936724",
+        "sha256": "c5bda4ba30b5611f7a21cd8dab2e872d0a0823c8856bb95ec61b8b5bd3415565",
+        "size": 13373,
+        "historical_test_verdicts": {
+          "claim-effect-0": "PASS",
+          "claim-effect-1": "PASS",
+          "claim-effect-2": "PASS"
+        },
+        "qualification_status": "NOT_QUALIFIED",
+        "evidence_current": true,
+        "production_approval": "NONE"
+      },
+      "research": {
+        "task_id": "task-phase06-synthetic",
+        "status": "CLOSED",
+        "experiments": 1
+      },
+      "receipts": {
+        "claim-effect-0": {
+          "auditor_id": "auditor",
+          "candidate": {
+            "candidate_id": "cand-benchmark",
+            "freeze_sha256": "22bd3eb9d9cf13450c8004de4a0eb4d46eba1374855d25f2a9ee9bbeed07ed80"
+          },
+          "check_key": "check-4",
+          "claim_id": "claim-effect-0",
+          "claim_sha256": "220a1dd3cd90562c4de962faff7b4e454c83fa3b570bf6d0c4854a0e4959e7d3",
+          "confirmation_family_id": "family-example",
+          "confirmation_family_sha256": "24c5cc8b0a60f3297bb7fce161c180dcd8c7a0cd9f0d5c64ac247e98d7584100",
+          "derived_sha256": "f871ec27c41ad07ac1ed6de5277a7225f40c954a3490792523980a8cf5a3aef2",
+          "endpoint_id": "endpoint-effect-0",
+          "evaluated_at": "2026-12-03T09:13:41.064659+00:00",
+          "hypothesis_id": "hypothesis-effect-0",
+          "input_sha256": "73a16ba7a8aa9a9e058199dfe10053eff1c196c6ec02e4751cda7f9c645aa851",
+          "kind": "confirmation_receipt_v11",
+          "look_id": "look-final",
+          "measurements": {
+            "estimate": 0.012304542576918737,
+            "fail_p": {
+              "adjusted": 1.0,
+              "raw": 0.9999999980639507
+            },
+            "interval": {
+              "lower": 0.008354776649868265,
+              "upper": 0.01625430850396921
+            },
+            "n_observed": 128,
+            "pass_p": {
+              "adjusted": 3.872098767587876e-09,
+              "raw": 1.936049383793938e-09
+            }
+          },
+          "method": {
+            "approval_ref": "test-only://auth-840e538ac6f74eceb9ca28d42cdddb1e",
+            "calibration_ref": "sha256:7bd0ad21165bd3c0aa7fbdc6494cbc1849b3ec7c86b6e234bf5bb29a1148eb70",
+            "data_type": "synthetic_iid_gaussian_period_returns",
+            "dependencies": {
+              "numpy": "1.26.4",
+              "scipy": "1.14.1",
+              "statsmodels": "0.14.4"
+            },
+            "execution_status": "SUCCEEDED",
+            "implementation_version": "sha256:22236d223a8a1b0c8a2a6a1d8e20a89f1380a3da927c0edb5e49c214c6c0b2b5",
+            "independent_verification_ref": "test-only://broker-recomputed-marginals",
+            "method_id": "phase06-iid-mean-t",
+            "parameters": {
+              "configuration_sha256": "7bd0ad21165bd3c0aa7fbdc6494cbc1849b3ec7c86b6e234bf5bb29a1148eb70",
+              "configuration_version": "phase06-mean-lock-02"
+            },
+            "provenance": "BROKER_RUN"
+          },
+          "multiplicity_evidence_sha256": "56e2d9799114437a706fdda16a4a9a5b6a35a7f52c3f20db79000f31667459ac",
+          "output_sha256": "8520a6161d276d7a2fb9585568a93371b097b3d84383b71a117e75af85596d45",
+          "plan_id": "aplan-joint02",
+          "plan_sha256": "519f44901548087e51d16e39865f0759ac19b6e8636293fd1c33f45d37f4110b",
+          "policy_version": "1.1",
+          "purpose": "SYNTHETIC",
+          "sample": {
+            "dataset_identity": "synthetic-independent-phase06",
+            "sample_id": "sample-phase06-holdout",
+            "sample_version": "sim-holdout-v1",
+            "sha256": "c623ac26724f7b6b818a397fda1443f7f3353fa9f8a1d466e14ceaf41cdef689",
+            "window": {
+              "end": "2001-05-09",
+              "start": "2001-01-02"
+            }
+          },
+          "sample_authorization_id": "auth-840e538ac6f74eceb9ca28d42cdddb1e",
+          "sample_execution_event": 2
+        },
+        "claim-effect-1": {
+          "auditor_id": "auditor",
+          "candidate": {
+            "candidate_id": "cand-benchmark",
+            "freeze_sha256": "22bd3eb9d9cf13450c8004de4a0eb4d46eba1374855d25f2a9ee9bbeed07ed80"
+          },
+          "check_key": "check-effect-1",
+          "claim_id": "claim-effect-1",
+          "claim_sha256": "63c964a812c7e7159a1f0d06de096ba43d494c74f7ef32f7e67905e9d4b0ca9c",
+          "confirmation_family_id": "family-example",
+          "confirmation_family_sha256": "24c5cc8b0a60f3297bb7fce161c180dcd8c7a0cd9f0d5c64ac247e98d7584100",
+          "derived_sha256": "bdc57b2f88f609f4540d0b36b43d618d02ce751a46a9384f7ac4b3b1b7671f3d",
+          "endpoint_id": "endpoint-effect-1",
+          "evaluated_at": "2026-12-03T09:13:41.064659+00:00",
+          "hypothesis_id": "hypothesis-effect-1",
+          "input_sha256": "68ea83266a4cf37c45ad2317341ee947bfb4a7bec52b8849bbac05f085d62a29",
+          "kind": "confirmation_receipt_v11",
+          "look_id": "look-final",
+          "measurements": {
+            "estimate": 0.013832257791634973,
+            "fail_p": {
+              "adjusted": 1.0,
+              "raw": 0.9999999999768528
+            },
+            "interval": {
+              "lower": 0.009846420256559123,
+              "upper": 0.017818095326710824
+            },
+            "n_observed": 128,
+            "pass_p": {
+              "adjusted": 6.944152485940069e-11,
+              "raw": 2.3147174953133562e-11
+            }
+          },
+          "method": {
+            "approval_ref": "test-only://auth-840e538ac6f74eceb9ca28d42cdddb1e",
+            "calibration_ref": "sha256:7bd0ad21165bd3c0aa7fbdc6494cbc1849b3ec7c86b6e234bf5bb29a1148eb70",
+            "data_type": "synthetic_iid_gaussian_period_returns",
+            "dependencies": {
+              "numpy": "1.26.4",
+              "scipy": "1.14.1",
+              "statsmodels": "0.14.4"
+            },
+            "execution_status": "SUCCEEDED",
+            "implementation_version": "sha256:22236d223a8a1b0c8a2a6a1d8e20a89f1380a3da927c0edb5e49c214c6c0b2b5",
+            "independent_verification_ref": "test-only://broker-recomputed-marginals",
+            "method_id": "phase06-iid-mean-t",
+            "parameters": {
+              "configuration_sha256": "7bd0ad21165bd3c0aa7fbdc6494cbc1849b3ec7c86b6e234bf5bb29a1148eb70",
+              "configuration_version": "phase06-mean-lock-02"
+            },
+            "provenance": "BROKER_RUN"
+          },
+          "multiplicity_evidence_sha256": "56e2d9799114437a706fdda16a4a9a5b6a35a7f52c3f20db79000f31667459ac",
+          "output_sha256": "4b662702ccffcacc15e631b1c98b51918974ad65772a7a2a104158dda1f9b0ca",
+          "plan_id": "aplan-joint02",
+          "plan_sha256": "519f44901548087e51d16e39865f0759ac19b6e8636293fd1c33f45d37f4110b",
+          "policy_version": "1.1",
+          "purpose": "SYNTHETIC",
+          "sample": {
+            "dataset_identity": "synthetic-independent-phase06",
+            "sample_id": "sample-phase06-holdout",
+            "sample_version": "sim-holdout-v1",
+            "sha256": "c623ac26724f7b6b818a397fda1443f7f3353fa9f8a1d466e14ceaf41cdef689",
+            "window": {
+              "end": "2001-05-09",
+              "start": "2001-01-02"
+            }
+          },
+          "sample_authorization_id": "auth-840e538ac6f74eceb9ca28d42cdddb1e",
+          "sample_execution_event": 2
+        },
+        "claim-effect-2": {
+          "auditor_id": "auditor",
+          "candidate": {
+            "candidate_id": "cand-benchmark",
+            "freeze_sha256": "22bd3eb9d9cf13450c8004de4a0eb4d46eba1374855d25f2a9ee9bbeed07ed80"
+          },
+          "check_key": "check-effect-2",
+          "claim_id": "claim-effect-2",
+          "claim_sha256": "614b4a02c99742fa31254d3aeae271a560491025c2384a73df24d2cc37df49b4",
+          "confirmation_family_id": "family-example",
+          "confirmation_family_sha256": "24c5cc8b0a60f3297bb7fce161c180dcd8c7a0cd9f0d5c64ac247e98d7584100",
+          "derived_sha256": "da14b88dc2204e7aac60ca6c73c4d189721a0cba033e55cdd497552822cd68d0",
+          "endpoint_id": "endpoint-effect-2",
+          "evaluated_at": "2026-12-03T09:13:41.064659+00:00",
+          "hypothesis_id": "hypothesis-effect-2",
+          "input_sha256": "65f58a04e64797d5f1d07733a1bc9f0dd8a03b9506fb4d4d7716f9d0e0b7e451",
+          "kind": "confirmation_receipt_v11",
+          "look_id": "look-final",
+          "measurements": {
+            "estimate": 0.011370512077445584,
+            "fail_p": {
+              "adjusted": 1.0,
+              "raw": 0.999999981255679
+            },
+            "interval": {
+              "lower": 0.007490876311073483,
+              "upper": 0.015250147843817684
+            },
+            "n_observed": 128,
+            "pass_p": {
+              "adjusted": 1.8744320980163956e-08,
+              "raw": 1.8744320980163956e-08
+            }
+          },
+          "method": {
+            "approval_ref": "test-only://auth-840e538ac6f74eceb9ca28d42cdddb1e",
+            "calibration_ref": "sha256:7bd0ad21165bd3c0aa7fbdc6494cbc1849b3ec7c86b6e234bf5bb29a1148eb70",
+            "data_type": "synthetic_iid_gaussian_period_returns",
+            "dependencies": {
+              "numpy": "1.26.4",
+              "scipy": "1.14.1",
+              "statsmodels": "0.14.4"
+            },
+            "execution_status": "SUCCEEDED",
+            "implementation_version": "sha256:22236d223a8a1b0c8a2a6a1d8e20a89f1380a3da927c0edb5e49c214c6c0b2b5",
+            "independent_verification_ref": "test-only://broker-recomputed-marginals",
+            "method_id": "phase06-iid-mean-t",
+            "parameters": {
+              "configuration_sha256": "7bd0ad21165bd3c0aa7fbdc6494cbc1849b3ec7c86b6e234bf5bb29a1148eb70",
+              "configuration_version": "phase06-mean-lock-02"
+            },
+            "provenance": "BROKER_RUN"
+          },
+          "multiplicity_evidence_sha256": "56e2d9799114437a706fdda16a4a9a5b6a35a7f52c3f20db79000f31667459ac",
+          "output_sha256": "a101ef43506399483cdc215358dab6fe7d3d0f49ff429d4ab53b5bf47bdd6fb1",
+          "plan_id": "aplan-joint02",
+          "plan_sha256": "519f44901548087e51d16e39865f0759ac19b6e8636293fd1c33f45d37f4110b",
+          "policy_version": "1.1",
+          "purpose": "SYNTHETIC",
+          "sample": {
+            "dataset_identity": "synthetic-independent-phase06",
+            "sample_id": "sample-phase06-holdout",
+            "sample_version": "sim-holdout-v1",
+            "sha256": "c623ac26724f7b6b818a397fda1443f7f3353fa9f8a1d466e14ceaf41cdef689",
+            "window": {
+              "end": "2001-05-09",
+              "start": "2001-01-02"
+            }
+          },
+          "sample_authorization_id": "auth-840e538ac6f74eceb9ca28d42cdddb1e",
+          "sample_execution_event": 2
+        }
+      },
+      "holm": {
+        "fail": {
+          "result": {
+            "alpha": 0.025,
+            "confirmation_family_id": "family-example",
+            "direction": "fail",
+            "family_sha256": "24c5cc8b0a60f3297bb7fce161c180dcd8c7a0cd9f0d5c64ac247e98d7584100",
+            "raw_members": [
+              {
+                "claim_id": "claim-effect-0",
+                "claim_sha256": "220a1dd3cd90562c4de962faff7b4e454c83fa3b570bf6d0c4854a0e4959e7d3",
+                "effect_boundary": {
+                  "lower": 0.002,
+                  "upper": null
+                },
+                "endpoint_id": "endpoint-effect-0",
+                "hypothesis_direction": "GREATER",
+                "hypothesis_id": "hypothesis-effect-0",
+                "marginal_verified": true,
+                "raw_p": 0.9999999980639507,
+                "raw_receipt_sha256": "ef4fe81dba72b480f5f7fac01bad3f852cc43db4a2e419d1465e200458860175"
+              },
+              {
+                "claim_id": "claim-effect-1",
+                "claim_sha256": "63c964a812c7e7159a1f0d06de096ba43d494c74f7ef32f7e67905e9d4b0ca9c",
+                "effect_boundary": {
+                  "lower": 0.002,
+                  "upper": null
+                },
+                "endpoint_id": "endpoint-effect-1",
+                "hypothesis_direction": "GREATER",
+                "hypothesis_id": "hypothesis-effect-1",
+                "marginal_verified": true,
+                "raw_p": 0.9999999999768528,
+                "raw_receipt_sha256": "c5be7d56209a3d979fa59de29a6329c2c2b6322c037aa8af1e8fa0007e3aeafe"
+              },
+              {
+                "claim_id": "claim-effect-2",
+                "claim_sha256": "614b4a02c99742fa31254d3aeae271a560491025c2384a73df24d2cc37df49b4",
+                "effect_boundary": {
+                  "lower": 0.002,
+                  "upper": null
+                },
+                "endpoint_id": "endpoint-effect-2",
+                "hypothesis_direction": "GREATER",
+                "hypothesis_id": "hypothesis-effect-2",
+                "marginal_verified": true,
+                "raw_p": 0.999999981255679,
+                "raw_receipt_sha256": "5c5b0c3443322e59495192066d1851e34f795f36b7b26c876fb88f69f9cd6419"
+              }
+            ],
+            "rejected": [],
+            "results": {
+              "claim-effect-0": {
+                "adjusted": 1.0,
+                "reject": false
+              },
+              "claim-effect-1": {
+                "adjusted": 1.0,
+                "reject": false
+              },
+              "claim-effect-2": {
+                "adjusted": 1.0,
+                "reject": false
+              }
+            }
+          },
+          "trusted_sha256": "e2ae33244ea202f96bd744cd58d14ab88bea5027e3cf060ce7c4b0b03a715fcf"
+        },
+        "pass": {
+          "result": {
+            "alpha": 0.025,
+            "confirmation_family_id": "family-example",
+            "direction": "pass",
+            "family_sha256": "24c5cc8b0a60f3297bb7fce161c180dcd8c7a0cd9f0d5c64ac247e98d7584100",
+            "raw_members": [
+              {
+                "claim_id": "claim-effect-0",
+                "claim_sha256": "220a1dd3cd90562c4de962faff7b4e454c83fa3b570bf6d0c4854a0e4959e7d3",
+                "effect_boundary": {
+                  "lower": 0.002,
+                  "upper": null
+                },
+                "endpoint_id": "endpoint-effect-0",
+                "hypothesis_direction": "GREATER",
+                "hypothesis_id": "hypothesis-effect-0",
+                "marginal_verified": true,
+                "raw_p": 1.936049383793938e-09,
+                "raw_receipt_sha256": "106bf80dc02cc88187a9008248d43223fa298a55409fef30ee84ebb150fc5c14"
+              },
+              {
+                "claim_id": "claim-effect-1",
+                "claim_sha256": "63c964a812c7e7159a1f0d06de096ba43d494c74f7ef32f7e67905e9d4b0ca9c",
+                "effect_boundary": {
+                  "lower": 0.002,
+                  "upper": null
+                },
+                "endpoint_id": "endpoint-effect-1",
+                "hypothesis_direction": "GREATER",
+                "hypothesis_id": "hypothesis-effect-1",
+                "marginal_verified": true,
+                "raw_p": 2.3147174953133562e-11,
+                "raw_receipt_sha256": "93e36599d589534aa76cdeac5a57960dd8875a7f3e3b68860da0dacdb6360b91"
+              },
+              {
+                "claim_id": "claim-effect-2",
+                "claim_sha256": "614b4a02c99742fa31254d3aeae271a560491025c2384a73df24d2cc37df49b4",
+                "effect_boundary": {
+                  "lower": 0.002,
+                  "upper": null
+                },
+                "endpoint_id": "endpoint-effect-2",
+                "hypothesis_direction": "GREATER",
+                "hypothesis_id": "hypothesis-effect-2",
+                "marginal_verified": true,
+                "raw_p": 1.8744320980163956e-08,
+                "raw_receipt_sha256": "f88b89936737814abbaa677f47ed694985c059e00607084530d14f0102b1462b"
+              }
+            ],
+            "rejected": [
+              "claim-effect-0",
+              "claim-effect-1",
+              "claim-effect-2"
+            ],
+            "results": {
+              "claim-effect-0": {
+                "adjusted": 3.872098767587876e-09,
+                "reject": true
+              },
+              "claim-effect-1": {
+                "adjusted": 6.944152485940069e-11,
+                "reject": true
+              },
+              "claim-effect-2": {
+                "adjusted": 1.8744320980163956e-08,
+                "reject": true
+              }
+            }
+          },
+          "trusted_sha256": "55c39eff558fc43af421d2cb2a62fb37b4824a2d2b8cc5877f87a04818293476"
+        }
+      },
+      "objectives": {
+        "objectives": {
+          "objective-forward-return": {
+            "scope": "FORWARD_SUPPORT_ONLY",
+            "status": "INCONCLUSIVE"
+          },
+          "objective-forward-risk": {
+            "scope": "FORWARD_SUPPORT_ONLY",
+            "status": "INCONCLUSIVE"
+          },
+          "objective-history": {
+            "scope": "HISTORICAL_ONLY",
+            "status": "PASS"
+          },
+          "objective-universe": {
+            "scope": "HARD_CONSTRAINT",
+            "status": "INCONCLUSIVE"
+          }
+        },
+        "status": "INCONCLUSIVE"
+      },
+      "research_history": {
+        "cross_task_search": "INCONCLUSIVE",
+        "frozen_records_complete": true,
+        "later_same_task_experiment_ids": [],
+        "status": "NO_ADDITIONAL_WITHIN_TASK"
+      },
+      "refusals": {
+        "execute_mean_confirmation": "sample overlap or repeat execution",
+        "access_sample": "final sample uses independent one-time authorization",
+        "read_artifact": "artifact unavailable for this role and access path"
+      }
+    }
+  }
+}

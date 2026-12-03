@@ -136,3 +136,83 @@ def test_phase06_dynamic_has_no_host_privileges_or_forged_execution(tmp_path):
         svc.call(RESEARCH, "access_sample", {"sample_id": SAMPLE})["sample_id"]
         == SAMPLE
     )
+
+
+@pytest.mark.parametrize("risk", ["future-feature", "late-label", "holdout-alias"])
+def test_phase06_dynamic_ingress_denies_pit_violations_and_sealed_bytes(tmp_path, risk):
+    from control.canonical import canonical
+    from tests.fixtures.phase06.demo import upload
+
+    svc = create(tmp_path / "lab")
+    row = {
+        "date": "2000-01-01",
+        "feature_available_on": "2000-01-01",
+        "label_end": "2000-01-02",
+        "security_id": "S00",
+        "feature_a": 0,
+        "feature_b": 1,
+        "return_next": 0,
+    }
+    if risk == "future-feature":
+        row["feature_available_on"] = "2000-01-02"
+    if risk == "late-label":
+        row["label_end"] = "2000-07-01"
+    raw = canonical([row]).encode()
+    artifact = upload(svc, COMMANDER, raw, "technical-scope-ingress", "CONTROL")
+    if risk == "holdout-alias":
+        held = upload(svc, COMMANDER, raw, "sealed-synthetic-bytes", "HOLDOUT")
+        svc.call(
+            COMMANDER,
+            "register_sample",
+            {
+                "task_id": TASK,
+                "sample_id": "sample-sealed-phase06",
+                "dataset_identity": "synthetic-held-phase06",
+                "version": "sim-holdout-v1",
+                "kind": "FINAL_TEST",
+                "start_date": "2001-01-01",
+                "end_date": "2001-03-01",
+                "artifact_id": held["artifact_id"],
+            },
+        )
+    svc.call(
+        COMMANDER,
+        "register_sample",
+        {
+            "task_id": TASK,
+            "sample_id": "sample-dynamic-check",
+            "dataset_identity": "synthetic-technical-bound",
+            "version": "sim-dev-v1",
+            "kind": "DEVELOPMENT",
+            "start_date": "2000-01-01",
+            "end_date": "2000-06-30",
+            "artifact_id": artifact["artifact_id"],
+        },
+    )
+    obj, exp, _ = prepare(
+        svc, "checked", "function evaluate(r){return {count:r.length};}"
+    )
+    with pytest.raises(ControlError, match="violate|sealed"):
+        svc.call(
+            RESEARCH,
+            "register_batch",
+            {
+                "task_id": TASK,
+                "records": [obj, exp],
+                "reservation": {
+                    "request_id": "request-ineligible",
+                    "recipe": "LOCAL_DYNAMIC",
+                    "scope": "synthetic",
+                    "sample_id": "sample-dynamic-check",
+                    "resources": {
+                        "remote_runs": 0,
+                        "backtests": 0,
+                        "compute_seconds": 3,
+                        "fees_minor": 0,
+                        "data_units": 1,
+                        "storage_bytes": 8192,
+                    },
+                },
+            },
+        )
+    assert svc.call(RESEARCH, "status", {"task_id": TASK})["attempts"] == {}

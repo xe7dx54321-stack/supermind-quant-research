@@ -264,6 +264,7 @@ def handoff(service, label):
     submission.update(
         task_id=TASK, parent_id=candidate["id"], candidate_id=candidate["id"]
     )
+    submission["sample_exposure"] = "Synthetic development sample read; validation and final samples not read"
     for field in (
         "experiment_ids",
         "result_ids",
