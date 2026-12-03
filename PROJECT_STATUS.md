@@ -23,3 +23,5 @@
 阶段 02–05 文件级联合独立验收已完成并正式通过，阶段 05 基础建设结项。最终验收基准为 `7a79be65ec37ec8d2161a67644cc3b8807bdf08c`，Git Tree 为 `f78eef494282c6b43041a10eeeaa58923bc810a5`。[最终验收意见](reports/Phase02-05_项目指挥官最终联合验收意见.md) · [联合验收追踪](reports/Joint_Review_Final_Traceability.md)
 
 真实动态研究执行、生产隔离及统计适用性保留在联合验收遗留事项总表。生产正式策略准入和生产最终样本释放继续关闭，生产统计回执及 S1 真实预测快照保持 OPEN。HAC、IC HAC 及当前区块 Bootstrap 保持 NUMERIC_ONLY。指挥官已授权阶段 06 全部四个专项，当前为 IN_PROGRESS。[遗留事项总表](reports/Joint_Review_Open_Items.md) · [阶段 06 建设与验收方案](protocols/Phase06_Implementation_and_Acceptance_Plan.md)
+
+阶段 06 已完成本地合成研究、冻结、独立技术回执和红队回归。真实 SuperMind 动态执行、独立系统身份和生产统计回执仍有未满足的外部条件，阶段 06 保持 IN_PROGRESS，阶段 07 保持 NOT_STARTED。[建设与验收报告](reports/Phase06_完整建设与验收报告.md) · [逐项追踪](reports/Phase06_验收追踪矩阵.md)
