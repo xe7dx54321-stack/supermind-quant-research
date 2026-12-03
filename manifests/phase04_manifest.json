@@ -317,5 +317,6 @@
       "sha256": "dab2f50675a4d7e85a89c385d3e1e1db528944e428caa3451b3e12ba59b9fa3e"
     }
   ],
-  "evidence_note": "原生产物仅在本机，通过单独路径和摘要复核。交付清单本身不计入文件摘要。"
+  "evidence_note": "原生产物仅在本机，通过单独路径和摘要复核。交付清单本身不计入文件摘要。",
+  "implementation_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333"
 }
