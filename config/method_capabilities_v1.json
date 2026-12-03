@@ -778,5 +778,32 @@
       "walk_forward": "closed-label-maturity-v1",
       "native_nav": "separate-wealth-conventions-v1"
     }
+  },
+  "candidate_methods": {
+    "phase06-iid-mean-t": {
+      "method_id": "phase06-iid-mean-t",
+      "algorithm_version": "iid-gaussian-period-mean-v1",
+      "policy_version": "1.1",
+      "parameter_configuration_version": "phase06-mean-lock-01",
+      "implementation_files": {
+        "audit/statistics/phase06_mean.py": "08e5afbceaed46240e8539597c769860939528b7aac33116c52d5f2529d0ae34",
+        "config/phase06_iid_mean_candidate.json": "3428f12d12f7999b6baff58a4d9f45fd12a9b08d39020005d7a0ba01b65a9413"
+      },
+      "dependencies": {
+        "numpy": "1.26.4",
+        "scipy": "1.14.1",
+        "statsmodels": "0.14.4"
+      },
+      "numeric_validation": "DIAGNOSTIC_VERIFIED",
+      "applicability_validation": "LIMITED",
+      "uses": [
+        "DIAGNOSTIC"
+      ],
+      "data_types": [
+        "synthetic_iid_gaussian_period_returns"
+      ],
+      "approvals": [],
+      "implementation_version": "sha256:b03a221a5b1a9c329ba907626eab24b7b65acf18ff4cd6f8fd96e8ef82e82f39"
+    }
   }
 }

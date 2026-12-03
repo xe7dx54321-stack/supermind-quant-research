@@ -1,0 +1,29 @@
+{
+  "method_id": "phase06-iid-mean-t",
+  "algorithm_version": "iid-gaussian-period-mean-v1",
+  "configuration_version": "phase06-mean-lock-01",
+  "estimand": "arithmetic mean of periodic net strategy returns minus aligned net benchmark returns",
+  "unit": "decimal per nonoverlapping period",
+  "claim_type": "SUPERIORITY",
+  "reference_boundary": 0.002,
+  "reference_positive_mean": 0.01,
+  "reference_volatility": 0.02,
+  "family_error_rate": 0.05,
+  "pass_alpha": 0.025,
+  "fail_alpha": 0.025,
+  "maximum_family_size": 3,
+  "minimum_n": 128,
+  "maximum_n": 256,
+  "window_requirement": "one prespecified complete ordered window, nonoverlapping periods, no repeated looks",
+  "assumptions": "independent across dates, stationary Gaussian marginal returns, positive unknown variance, verified independently for the target data source",
+  "development_seed": 403605,
+  "development_repetitions": 1500,
+  "acceptance_repetitions": 8192,
+  "acceptance_criteria": {
+    "fwer_max_wilson_upper": 0.06,
+    "simultaneous_coverage_min_wilson_lower": 0.94,
+    "positive_effect_power_min_wilson_lower": 0.8,
+    "confidence_level_for_monte_carlo_intervals": 0.95
+  },
+  "production_approval": "NONE"
+}
