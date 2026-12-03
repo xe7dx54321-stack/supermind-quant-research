@@ -11,9 +11,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from control.admission import load_matrix
+from control.admission import load_matrix, verified_implementation
 from control.canonical import digest
 from audit.adapters.evidence import EvidenceError, candidate_matrix, day_index, file_hash, native_evidence, verify_files
+from audit.adapters.native_reconciliation import reconcile_native
 from audit.statistics import base, factors, performance, resampling, selection, temporal
 from scripts.validate_research_contract import FORMAT, read_record, validate as validate_research
 from jsonschema import Draft202012Validator
@@ -112,43 +113,6 @@ def args_for(method, path):
             raise EvidenceError("prospective power requires planned parameters, not observed rows")
         return [], {}
     raise EvidenceError("method requires dedicated evidence input")
-
-
-def reconcile_native(data):
-    """Reconcile official callbacks with authoritative simulated fill export."""
-    trades = data["trades"]
-    callback_trades = data["callbacks"]["trade"]
-    orders = data["callbacks"]["order"]
-    submits = data["callbacks"]["submit"]
-    if trades.empty or callback_trades.empty or orders.empty or submits.empty:
-        raise EvidenceError("native fill and order event evidence is incomplete")
-    if len(trades) != len(callback_trades) or callback_trades["trade_id"].duplicated().any():
-        raise EvidenceError("native callback and fill exports disagree on count")
-    filled = orders.loc[orders["native_status"].str.endswith(".FILLED")]
-    if not set(callback_trades["order_id"]) <= set(filled["order_id"]) <= set(submits["order_id"]):
-        raise EvidenceError("native fill does not map to a filled and submitted order")
-    for column, tolerance in (("quantity", 0), ("price", 0.000050001), ("trading_cost", 0.00000051)):
-        if not np.allclose(trades[column].astype(float), callback_trades[column].astype(float), rtol=0, atol=tolerance):
-            raise EvidenceError(f"fill export and callbacks disagree: {column}")
-    for column in ("security_id", "execution_at"):
-        if trades[column].tolist() != callback_trades[column].tolist():
-            raise EvidenceError(f"fill export and callbacks disagree: {column}")
-    account = data["callbacks"]["account"]
-    nav = data["series"]
-    if account.empty:
-        raise EvidenceError("native account callbacks are unavailable")
-    dates = pd.to_datetime(account["observed_at"]).dt.strftime("%Y-%m-%d")
-    if dates.tolist() != nav.loc[~nav["is_anchor"], "date"].tolist():
-        raise EvidenceError("native account snapshots and active NAV dates differ")
-    vals = account[["cash_available", "cash_frozen", "market_value", "portfolio_value"]].astype(float)
-    actual = nav.loc[~nav["is_anchor"], "equity"]
-    if not np.allclose(vals["portfolio_value"], actual, rtol=0, atol=0.005):
-        raise EvidenceError("native account snapshot and NAV equity differ")
-    if not np.allclose(vals.iloc[:, :3].sum(axis=1), vals["portfolio_value"], rtol=0, atol=0.01):
-        raise EvidenceError("account positions and cash do not reconcile")
-    return {"fills": len(trades), "orders": int(submits["order_id"].nunique()), "order_events": len(orders),
-            "account_rows": len(account), "fees_cny": float(trades["trading_cost"].sum()),
-            "price_csv_tolerance_cny": 0.000050001}
 
 
 def _validate_phase03(request, files, job_path):
@@ -323,16 +287,18 @@ def run(root, request, settings):
             if len({file.parent for file in paths}) != 1:
                 raise EvidenceError("native report package must be a single hashed directory")
             native = native_evidence(paths[0].parent, registration)
-            if {path.name for path in paths} != {item["name"] for item in native["files"].values()}:
-                raise EvidenceError("native adapter read an unregistered file")
+            expected_native = {
+                files[key].name: result["input_sha256"][key] for key in native_keys
+            }
+            if expected_native != {item["name"]: item["sha256"] for item in native["files"].values()}:
+                raise EvidenceError("SHA256 mismatch: native adapter files differ from the registered package")
             result["native"] = {
                 "run_id": request["native_backtest_id"], "availability": native["availability"],
-                "source_files": native["files"], "reconciliation": reconcile_native(native),
+                "source_files": native["files"], "reconciliation": reconcile_native(
+                    native, expected_run_id=request["native_backtest_id"]
+                ),
                 "nav_records": len(native["series"]), "final_equity_cny": float(native["series"]["equity"].iloc[-1]),
             }
-            report_text = files["native_report"].read_text(encoding="utf-8-sig")
-            if "回测 ID：" + request["native_backtest_id"] not in report_text:
-                raise EvidenceError("native backtest report ID differs from evidence package")
         elif request["mode"] == "FORMAL_TOOLS":
             if settings != read_record(ROOT / "config/audit_tools.yaml"):
                 raise EvidenceError("formal tools require the versioned repository tool policy")
@@ -359,7 +325,16 @@ def run(root, request, settings):
             try:
                 if support == "NOT_VERIFIED" or method not in MEASURES:
                     raise EvidenceError("method not verified for use")
-                dependencies = matrix["methods"][method]["dependencies"]
+                entry = matrix["methods"][method]
+                row["algorithm_version"] = entry.get("algorithm_version")
+                row["implementation_version"] = entry.get("implementation_version")
+                row["parameter_configuration_version"] = entry.get("parameter_configuration_version")
+                if (
+                    entry["parameter_configuration_version"] != settings.get("tool_config_version")
+                    or not verified_implementation(entry)
+                ):
+                    raise EvidenceError("method implementation or parameter configuration differs from the capability matrix")
+                dependencies = entry["dependencies"]
                 if any(result["software_versions"].get(pkg) != expected for pkg, expected in dependencies.items()):
                     raise EvidenceError("installed dependency version differs from the capability matrix")
 

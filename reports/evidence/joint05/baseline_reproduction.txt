@@ -1,0 +1,5 @@
+T03 reproduced: opposite CSV trade side accepted
+T05 reproduced: inconsistent cumulative quantity accepted
+T06 reproduced: filled order without corresponding trades accepted
+J05-003 reproduced: DSR advertises Phase 04 while running the J03 algorithm
+J05-004 reproduced: later search blocks legacy complete_history without separate evidence

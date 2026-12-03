@@ -3,7 +3,7 @@
 from pathlib import Path
 import json
 
-from control.canonical import ControlError, digest
+from control.canonical import ControlError, digest, file_digest
 
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCTION_RELEASED = False  # Phase 06 separately authorizes activation.
@@ -30,12 +30,41 @@ def load_matrix():
     )
 
 
+def implementation_identity(entry):
+    """Identify calculation bytes, dependency versions and the parameter contract."""
+    return "sha256:" + digest({
+        key: entry.get(key)
+        for key in (
+            "method_id", "algorithm_version", "implementation_files",
+            "dependencies", "parameter_configuration_version",
+        )
+    })
+
+
+def verified_implementation(entry):
+    files = entry.get("implementation_files")
+    if not isinstance(files, dict) or not files or not entry.get("algorithm_version"):
+        return False
+    if entry.get("implementation_version") != implementation_identity(entry):
+        return False
+    try:
+        return all(
+            not Path(name).is_absolute()
+            and (path := (ROOT / name).resolve()).is_relative_to(ROOT)
+            and file_digest(path) == expected
+            for name, expected in files.items()
+        )
+    except (OSError, ValueError, TypeError):
+        return False
+
+
 def method_confirmatory(receipt, matrix, namespace, policy_version=POLICY):
     """Bind an executed method and exact parameters to an independent approval."""
     method_id = receipt.get("method_id")
     if method_id in NUMERIC_ONLY:
         return False
     entry = matrix.get("methods", {}).get(method_id, {})
+    bound = namespace != "test" or "implementation_files" in entry
     if (
         matrix.get("policy_version") != policy_version
         or entry.get("method_id") != method_id
@@ -49,6 +78,7 @@ def method_confirmatory(receipt, matrix, namespace, policy_version=POLICY):
         or receipt.get("data_type") not in entry.get("data_types", [])
         or receipt.get("provenance") != "BROKER_RUN"
         or receipt.get("execution_status") != "SUCCEEDED"
+        or (bound and not verified_implementation(entry))
     ):
         return False
     for approval in entry.get("approvals", []):
@@ -56,6 +86,7 @@ def method_confirmatory(receipt, matrix, namespace, policy_version=POLICY):
             approval.get("namespace") == namespace
             and approval.get("policy_version") == policy_version
             and approval.get("config_sha256") == digest(receipt.get("parameters"))
+            and (not bound or approval.get("implementation_version") == entry["implementation_version"])
             and approval.get("commander_approval_ref")
             and approval.get("independent_verification_ref")
             and approval.get("calibration_ref")
@@ -121,6 +152,8 @@ def decide(snapshot, matrix):
         is True,
     }
     blocked.extend(name for name, valid in prerequisites.items() if not valid)
+    if snapshot.get("continuing_search_review_required"):
+        blocked.append("continuing_search_requires_review")
 
     outcomes = {key: [] for key in DIMENSIONS}
     seen = set()

@@ -117,10 +117,14 @@ LOG_COLUMNS = {
     "ACCOUNT": ("session", "observed_at", "cash_available", "cash_frozen", "market_value", "portfolio_value"),
 }
 TOKENS = re.compile(r"PH04_(SUBMIT|ORDER|TRADE|ACCOUNT)\|(.+)$")
+EVENT_TIME = re.compile(r"\[(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(?:\.\d+)?)\]")
 
 
 def read_native_csv(path, mapping):
-    source = pd.read_csv(path, encoding="utf-8-sig", keep_default_na=False, na_values=[""])
+    text_columns = {key: "string" for key, field in mapping.items() if field == "security_id"}
+    source = pd.read_csv(
+        path, encoding="utf-8-sig", keep_default_na=False, na_values=[""], dtype=text_columns
+    )
     if not set(mapping) <= set(source):
         raise EvidenceError(f"unrecognized SuperMind {Path(path).name} columns")
     return source.rename(columns=mapping)
@@ -135,8 +139,17 @@ def read_callbacks(path):
             values = content.strip().split("|")
             if len(values) != len(LOG_COLUMNS[tag]):
                 raise EvidenceError(f"invalid native {tag} callback record")
-            rows[tag].append(dict(zip(LOG_COLUMNS[tag], values)))
-    return {tag.lower(): pd.DataFrame(items, columns=LOG_COLUMNS[tag]) for tag, items in rows.items()}
+            row = dict(zip(LOG_COLUMNS[tag], values))
+            if tag == "ORDER":
+                stamp = EVENT_TIME.search(line[:match.start()])
+                row["event_at"] = stamp[1] if stamp else None
+            rows[tag].append(row)
+    return {
+        tag.lower(): pd.DataFrame(
+            items, columns=LOG_COLUMNS[tag] + (("event_at",) if tag == "ORDER" else ())
+        )
+        for tag, items in rows.items()
+    }
 
 
 def native_evidence(folder, registration):
@@ -149,6 +162,11 @@ def native_evidence(folder, registration):
     required = {role for role in ("nav", "trades", "log", "report") if not paths[role].is_file()}
     if required:
         raise EvidenceError("missing native files: " + ", ".join(sorted(required)))
+    report_ids = set(re.findall(
+        r"回测 ID：([0-9a-f]+)\b", paths["report"].read_text(encoding="utf-8-sig")
+    ))
+    if len(report_ids) != 1:
+        raise EvidenceError("native report must identify exactly one backtest")
     nav = read_native_csv(paths["nav"], NAV_COLUMNS)
     days = day_index(nav["date"])
     for column in ("equity", "nav", "benchmark_nav"):
@@ -208,6 +226,7 @@ def native_evidence(folder, registration):
         "calendar": "observed native dates; no independent expected trading calendar supplied",
     }
     return {
+        "run_id": report_ids.pop(), "capital_base": cap,
         "series": nav, "trades": trades, "callbacks": callbacks, "availability": availability,
         "files": {role: {"name": path.name, "sha256": file_hash(path), "bytes": path.stat().st_size}
                   for role, path in paths.items() if path.is_file()},

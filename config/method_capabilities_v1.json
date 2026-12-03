@@ -1,13 +1,15 @@
 {
-  "matrix_version": "1.0",
+  "matrix_version": "1.1",
   "policy_version": "1.0",
   "methods": {
     "native_nav": {
       "method_id": "native_nav",
-      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "implementation_version": "sha256:aada0c08003852cdf0175964a9798770b3415a43c9ddaa7a4864496a4d681b3e",
       "dependencies": {
         "empyrical-reloaded": "0.7.3",
-        "numpy": "1.26.4"
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "scipy": "1.14.1"
       },
       "numeric_validation": "DESCRIPTIVE_VERIFIED",
       "applicability_validation": "CONDITIONAL_ONLY",
@@ -20,15 +22,43 @@
       "conditions": "Requires documented cash flows; risk-free input before Sharpe.",
       "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
       "card": "knowledge/audit_methods/Performance_Metrics.md",
-      "evidence": "manifests/phase04_manifest.json",
+      "evidence": "reports/Joint03_统计算法修订报告.md",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "Requires documented cash flows; risk-free input before Sharpe."
+      "open_limits": "Requires documented cash flows; risk-free input before Sharpe.",
+      "historical_implementations": [
+        {
+          "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "reference_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "manifests/phase04_manifest.json",
+          "approvals": [],
+          "tool_config_sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+        },
+        {
+          "implementation_version": "joint03-native-performance-v1",
+          "reference_commit": "942e6c611a03a18de123241f4e3280380d7ef3bd",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "reports/Joint03_统计算法修订报告.md",
+          "approvals": [],
+          "tool_config_sha256": "7d0efede6db22624d19cdfbcf07090c28f32a7c68ecb728313f35e1a9c6c283c"
+        }
+      ],
+      "algorithm_version": "joint03-native-performance-v1",
+      "implementation_files": {
+        "audit/adapters/evidence.py": "5d26694c31aba1ac0fc8d37b22d59097abaabe16ed2b22e39d51cacbb4c10016",
+        "audit/adapters/native_reconciliation.py": "9c4795372a97d588851143fa2781dc2a54571a852854ccd65f004cd55c50cfd9",
+        "audit/runner.py": "7117e1d36c4a3267aa5fc5e49f1aaa4d75147ceb39a7fd554dfb8c49078e2e72",
+        "audit/statistics/performance.py": "032fde2e385f07ea3fd1aec39c94958eebfc6d14555838fe2fd5047823cb4bc5"
+      },
+      "parameter_configuration_version": "1.0"
     },
     "describe": {
       "method_id": "describe",
-      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "implementation_version": "sha256:b01e00b4f0e465d916c573f67eab99f09e3fe17709e3b7b60dddb45a2444be86",
       "dependencies": {
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
         "scipy": "1.14.1"
       },
       "numeric_validation": "DESCRIPTIVE_VERIFIED",
@@ -46,12 +76,32 @@
       "evidence": "manifests/phase04_manifest.json",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "Observed order and units required."
+      "open_limits": "Observed order and units required.",
+      "historical_implementations": [
+        {
+          "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "reference_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "manifests/phase04_manifest.json",
+          "approvals": [],
+          "tool_config_sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+        }
+      ],
+      "algorithm_version": "descriptive-moments-v1",
+      "implementation_files": {
+        "audit/adapters/evidence.py": "5d26694c31aba1ac0fc8d37b22d59097abaabe16ed2b22e39d51cacbb4c10016",
+        "audit/runner.py": "7117e1d36c4a3267aa5fc5e49f1aaa4d75147ceb39a7fd554dfb8c49078e2e72",
+        "audit/statistics/base.py": "02417eff9aebcaa295c676f284dd6e4947feb4780acfbcf381c0b59e176d66b0"
+      },
+      "parameter_configuration_version": "1.0"
     },
     "hac": {
       "method_id": "hac",
-      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "implementation_version": "sha256:52cc88aa6c5680bbb187f2d224c8421e157e7a66a33c151f804f7c19d1da3ac7",
       "dependencies": {
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "scipy": "1.14.1",
         "statsmodels": "0.14.4"
       },
       "numeric_validation": "NUMERIC_ONLY",
@@ -66,15 +116,43 @@
       "conditions": "AR(1) undercoverage; no admission use.",
       "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
       "card": "knowledge/audit_methods/HAC.md",
-      "evidence": "manifests/phase04_manifest.json",
+      "evidence": "reports/Joint03_统计算法修订报告.md",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "AR(1) undercoverage; no admission use."
+      "open_limits": "AR(1) undercoverage; no admission use.",
+      "historical_implementations": [
+        {
+          "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "reference_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "manifests/phase04_manifest.json",
+          "approvals": [],
+          "tool_config_sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+        },
+        {
+          "implementation_version": "joint03-ordered-hac-v1",
+          "reference_commit": "942e6c611a03a18de123241f4e3280380d7ef3bd",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "reports/Joint03_统计算法修订报告.md",
+          "approvals": [],
+          "tool_config_sha256": "7d0efede6db22624d19cdfbcf07090c28f32a7c68ecb728313f35e1a9c6c283c"
+        }
+      ],
+      "algorithm_version": "joint03-ordered-hac-v1",
+      "implementation_files": {
+        "audit/adapters/evidence.py": "5d26694c31aba1ac0fc8d37b22d59097abaabe16ed2b22e39d51cacbb4c10016",
+        "audit/runner.py": "7117e1d36c4a3267aa5fc5e49f1aaa4d75147ceb39a7fd554dfb8c49078e2e72",
+        "audit/statistics/base.py": "02417eff9aebcaa295c676f284dd6e4947feb4780acfbcf381c0b59e176d66b0"
+      },
+      "parameter_configuration_version": "1.0"
     },
     "ic_hac": {
       "method_id": "ic_hac",
-      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "implementation_version": "sha256:4042384a6119998a38854028fb7082f5398253837e2a53106bcb236cbf515b5f",
       "dependencies": {
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "scipy": "1.14.1",
         "statsmodels": "0.14.4"
       },
       "numeric_validation": "NUMERIC_ONLY",
@@ -88,16 +166,43 @@
       "conditions": "HAC finite-sample applicability unresolved.",
       "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
       "card": "knowledge/audit_methods/HAC.md",
-      "evidence": "manifests/phase04_manifest.json",
+      "evidence": "reports/Joint03_统计算法修订报告.md",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "HAC finite-sample applicability unresolved."
+      "open_limits": "HAC finite-sample applicability unresolved.",
+      "historical_implementations": [
+        {
+          "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "reference_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "manifests/phase04_manifest.json",
+          "approvals": [],
+          "tool_config_sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+        },
+        {
+          "implementation_version": "joint03-ordered-ic-hac-v1",
+          "reference_commit": "942e6c611a03a18de123241f4e3280380d7ef3bd",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "reports/Joint03_统计算法修订报告.md",
+          "approvals": [],
+          "tool_config_sha256": "7d0efede6db22624d19cdfbcf07090c28f32a7c68ecb728313f35e1a9c6c283c"
+        }
+      ],
+      "algorithm_version": "joint03-ordered-ic-hac-v1",
+      "implementation_files": {
+        "audit/adapters/evidence.py": "5d26694c31aba1ac0fc8d37b22d59097abaabe16ed2b22e39d51cacbb4c10016",
+        "audit/runner.py": "7117e1d36c4a3267aa5fc5e49f1aaa4d75147ceb39a7fd554dfb8c49078e2e72",
+        "audit/statistics/base.py": "02417eff9aebcaa295c676f284dd6e4947feb4780acfbcf381c0b59e176d66b0"
+      },
+      "parameter_configuration_version": "1.0"
     },
     "bootstrap": {
       "method_id": "bootstrap",
-      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "implementation_version": "sha256:78fe2cedecc69d498354f891a4e9078948a5c942ee6123fe04934e5b802e16c5",
       "dependencies": {
-        "arch": "7.2.0"
+        "arch": "7.2.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3"
       },
       "numeric_validation": "NUMERIC_ONLY",
       "applicability_validation": "LIMITED",
@@ -113,12 +218,31 @@
       "evidence": "manifests/phase04_manifest.json",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "Percentile block interval undercoverage; retain synchronized blocks."
+      "open_limits": "Percentile block interval undercoverage; retain synchronized blocks.",
+      "historical_implementations": [
+        {
+          "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "reference_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "manifests/phase04_manifest.json",
+          "approvals": [],
+          "tool_config_sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+        }
+      ],
+      "algorithm_version": "synchronous-block-returns-v1",
+      "implementation_files": {
+        "audit/adapters/evidence.py": "5d26694c31aba1ac0fc8d37b22d59097abaabe16ed2b22e39d51cacbb4c10016",
+        "audit/runner.py": "7117e1d36c4a3267aa5fc5e49f1aaa4d75147ceb39a7fd554dfb8c49078e2e72",
+        "audit/statistics/base.py": "02417eff9aebcaa295c676f284dd6e4947feb4780acfbcf381c0b59e176d66b0",
+        "audit/statistics/resampling.py": "52c92f4b003b8a58a409adc6b680dd786fa62734417f2dfab3bc5c1403afc0f8"
+      },
+      "parameter_configuration_version": "1.0"
     },
     "holm": {
       "method_id": "holm",
-      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "implementation_version": "sha256:3fa85e2c2c9e68aff32c25ace3a4de19d61602ca9df23cfd4f46526657dc1e8b",
       "dependencies": {
+        "numpy": "1.26.4",
         "statsmodels": "0.14.4"
       },
       "numeric_validation": "REFERENCE_VERIFIED",
@@ -135,13 +259,33 @@
       "evidence": "manifests/phase04_manifest.json",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "Valid marginal p and complete preregistered family required; no exact configuration approval yet."
+      "open_limits": "Valid marginal p and complete preregistered family required; no exact configuration approval yet.",
+      "historical_implementations": [
+        {
+          "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "reference_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "manifests/phase04_manifest.json",
+          "approvals": [],
+          "tool_config_sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+        }
+      ],
+      "algorithm_version": "statsmodels-holm-v1",
+      "implementation_files": {
+        "audit/adapters/evidence.py": "5d26694c31aba1ac0fc8d37b22d59097abaabe16ed2b22e39d51cacbb4c10016",
+        "audit/holm_family.py": "5da92a32611cff53c81b7c8e9360f7ce5e62e09ed77fbb8dd605279c877b489f",
+        "audit/runner.py": "7117e1d36c4a3267aa5fc5e49f1aaa4d75147ceb39a7fd554dfb8c49078e2e72",
+        "audit/statistics/base.py": "02417eff9aebcaa295c676f284dd6e4947feb4780acfbcf381c0b59e176d66b0"
+      },
+      "parameter_configuration_version": "1.0"
     },
     "spa_stepm": {
       "method_id": "spa_stepm",
-      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "implementation_version": "sha256:bcaf16ac28e2be2fc9e40fded572479b49530c97c23a75dc60ed10a284d9e518",
       "dependencies": {
-        "arch": "7.2.0"
+        "arch": "7.2.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3"
       },
       "numeric_validation": "REFERENCE_VERIFIED",
       "applicability_validation": "CONDITIONAL_ONLY",
@@ -154,15 +298,43 @@
       "conditions": "Aligned complete family and prespecified primary p; no exact configuration approval yet.",
       "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
       "card": "knowledge/audit_methods/SPA_StepM.md",
-      "evidence": "manifests/phase04_manifest.json",
+      "evidence": "reports/Joint03_统计算法修订报告.md",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "Aligned complete family and prespecified primary p; no exact configuration approval yet."
+      "open_limits": "Aligned complete family and prespecified primary p; no exact configuration approval yet.",
+      "historical_implementations": [
+        {
+          "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "reference_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "manifests/phase04_manifest.json",
+          "approvals": [],
+          "tool_config_sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+        },
+        {
+          "implementation_version": "joint03-economic-loss-spa-stepm-v1",
+          "reference_commit": "942e6c611a03a18de123241f4e3280380d7ef3bd",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "reports/Joint03_统计算法修订报告.md",
+          "approvals": [],
+          "tool_config_sha256": "7d0efede6db22624d19cdfbcf07090c28f32a7c68ecb728313f35e1a9c6c283c"
+        }
+      ],
+      "algorithm_version": "joint03-economic-loss-spa-stepm-v1",
+      "implementation_files": {
+        "audit/adapters/evidence.py": "5d26694c31aba1ac0fc8d37b22d59097abaabe16ed2b22e39d51cacbb4c10016",
+        "audit/runner.py": "7117e1d36c4a3267aa5fc5e49f1aaa4d75147ceb39a7fd554dfb8c49078e2e72",
+        "audit/statistics/base.py": "02417eff9aebcaa295c676f284dd6e4947feb4780acfbcf381c0b59e176d66b0",
+        "audit/statistics/resampling.py": "52c92f4b003b8a58a409adc6b680dd786fa62734417f2dfab3bc5c1403afc0f8"
+      },
+      "parameter_configuration_version": "1.0"
     },
     "psr_dsr": {
       "method_id": "psr_dsr",
-      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "implementation_version": "sha256:929f08f91dfc597fd3184561864589da43a0443c11d04aba6789533eeee7d9b3",
       "dependencies": {
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
         "scipy": "1.14.1"
       },
       "numeric_validation": "DIAGNOSTIC_VERIFIED",
@@ -176,15 +348,43 @@
       "conditions": "Per-period excess and candidate count sensitivity.",
       "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
       "card": "knowledge/audit_methods/PSR_DSR.md",
-      "evidence": "manifests/phase04_manifest.json",
+      "evidence": "reports/Joint03_统计算法修订报告.md",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "Per-period excess and candidate count sensitivity."
+      "open_limits": "Per-period excess and candidate count sensitivity.",
+      "historical_implementations": [
+        {
+          "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "reference_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "manifests/phase04_manifest.json",
+          "approvals": [],
+          "tool_config_sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+        },
+        {
+          "implementation_version": "normal-maximum-survival-v1",
+          "reference_commit": "942e6c611a03a18de123241f4e3280380d7ef3bd",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "reports/Joint03_统计算法修订报告.md",
+          "approvals": [],
+          "tool_config_sha256": "7d0efede6db22624d19cdfbcf07090c28f32a7c68ecb728313f35e1a9c6c283c"
+        }
+      ],
+      "algorithm_version": "normal-maximum-survival-v1",
+      "implementation_files": {
+        "audit/adapters/evidence.py": "5d26694c31aba1ac0fc8d37b22d59097abaabe16ed2b22e39d51cacbb4c10016",
+        "audit/runner.py": "7117e1d36c4a3267aa5fc5e49f1aaa4d75147ceb39a7fd554dfb8c49078e2e72",
+        "audit/statistics/base.py": "02417eff9aebcaa295c676f284dd6e4947feb4780acfbcf381c0b59e176d66b0",
+        "audit/statistics/selection.py": "edc3eceb290ee46b486e10ab824d025fe3a5b2c0458922e4b5bd0486671d5057"
+      },
+      "parameter_configuration_version": "1.0"
     },
     "pbo": {
       "method_id": "pbo",
-      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "implementation_version": "sha256:0eed546cf30e97477ba2790615dd07ca265f62c4df10cc3c83c9ee3862d7017d",
       "dependencies": {
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
         "scipy": "1.14.1"
       },
       "numeric_validation": "DIAGNOSTIC_VERIFIED",
@@ -198,15 +398,43 @@
       "conditions": "Upstream exposure and complete family.",
       "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
       "card": "knowledge/audit_methods/PBO_CSCV.md",
-      "evidence": "manifests/phase04_manifest.json",
+      "evidence": "reports/Joint03_统计算法修订报告.md",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "Upstream exposure and complete family."
+      "open_limits": "Upstream exposure and complete family.",
+      "historical_implementations": [
+        {
+          "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "reference_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "manifests/phase04_manifest.json",
+          "approvals": [],
+          "tool_config_sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+        },
+        {
+          "implementation_version": "joint03-cscv-midrank-v1",
+          "reference_commit": "942e6c611a03a18de123241f4e3280380d7ef3bd",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "reports/Joint03_统计算法修订报告.md",
+          "approvals": [],
+          "tool_config_sha256": "7d0efede6db22624d19cdfbcf07090c28f32a7c68ecb728313f35e1a9c6c283c"
+        }
+      ],
+      "algorithm_version": "joint03-cscv-midrank-v1",
+      "implementation_files": {
+        "audit/adapters/evidence.py": "5d26694c31aba1ac0fc8d37b22d59097abaabe16ed2b22e39d51cacbb4c10016",
+        "audit/runner.py": "7117e1d36c4a3267aa5fc5e49f1aaa4d75147ceb39a7fd554dfb8c49078e2e72",
+        "audit/statistics/base.py": "02417eff9aebcaa295c676f284dd6e4947feb4780acfbcf381c0b59e176d66b0",
+        "audit/statistics/selection.py": "edc3eceb290ee46b486e10ab824d025fe3a5b2c0458922e4b5bd0486671d5057"
+      },
+      "parameter_configuration_version": "1.0"
     },
     "power": {
       "method_id": "power",
-      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "implementation_version": "sha256:14a8e7e25e47453b12ac303c7b7b2f2ea2687798ff0fb0c648abb1be185bcf4a",
       "dependencies": {
+        "numpy": "1.26.4",
+        "scipy": "1.14.1",
         "statsmodels": "0.14.4"
       },
       "numeric_validation": "PLANNING_ONLY",
@@ -223,13 +451,32 @@
       "evidence": "manifests/phase04_manifest.json",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "Prospective design only."
+      "open_limits": "Prospective design only.",
+      "historical_implementations": [
+        {
+          "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "reference_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "manifests/phase04_manifest.json",
+          "approvals": [],
+          "tool_config_sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+        }
+      ],
+      "algorithm_version": "prospective-t-power-v1",
+      "implementation_files": {
+        "audit/adapters/evidence.py": "5d26694c31aba1ac0fc8d37b22d59097abaabe16ed2b22e39d51cacbb4c10016",
+        "audit/runner.py": "7117e1d36c4a3267aa5fc5e49f1aaa4d75147ceb39a7fd554dfb8c49078e2e72",
+        "audit/statistics/base.py": "02417eff9aebcaa295c676f284dd6e4947feb4780acfbcf381c0b59e176d66b0"
+      },
+      "parameter_configuration_version": "1.0"
     },
     "blocks": {
       "method_id": "blocks",
-      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "implementation_version": "sha256:9bfa6e0b8fa41dd9f2138068d11740649d86693ef68a11999f521b4716392c50",
       "dependencies": {
-        "arch": "7.2.0"
+        "arch": "7.2.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3"
       },
       "numeric_validation": "DESCRIPTIVE_VERIFIED",
       "applicability_validation": "CONDITIONAL_ONLY",
@@ -245,13 +492,34 @@
       "evidence": "manifests/phase04_manifest.json",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "Block-size guidance only."
+      "open_limits": "Block-size guidance only.",
+      "historical_implementations": [
+        {
+          "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "reference_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "manifests/phase04_manifest.json",
+          "approvals": [],
+          "tool_config_sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+        }
+      ],
+      "algorithm_version": "block-length-recommendation-v1",
+      "implementation_files": {
+        "audit/adapters/evidence.py": "5d26694c31aba1ac0fc8d37b22d59097abaabe16ed2b22e39d51cacbb4c10016",
+        "audit/runner.py": "7117e1d36c4a3267aa5fc5e49f1aaa4d75147ceb39a7fd554dfb8c49078e2e72",
+        "audit/statistics/base.py": "02417eff9aebcaa295c676f284dd6e4947feb4780acfbcf381c0b59e176d66b0",
+        "audit/statistics/resampling.py": "52c92f4b003b8a58a409adc6b680dd786fa62734417f2dfab3bc5c1403afc0f8"
+      },
+      "parameter_configuration_version": "1.0"
     },
     "factor": {
       "method_id": "factor",
-      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "implementation_version": "sha256:b2316583d4bd85988e462b30d69358cd59925739aabec0e3a5fce3077d52244c",
       "dependencies": {
-        "alphalens-reloaded": "0.4.6"
+        "alphalens-reloaded": "0.4.6",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "scipy": "1.14.1"
       },
       "numeric_validation": "DESCRIPTIVE_VERIFIED",
       "applicability_validation": "CONDITIONAL_ONLY",
@@ -264,16 +532,43 @@
       "conditions": "Point-in-time evidence and filter_zscore=None.",
       "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
       "card": "knowledge/audit_methods/Factor_Validation.md",
-      "evidence": "manifests/phase04_manifest.json",
+      "evidence": "reports/Joint03_统计算法修订报告.md",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "Point-in-time evidence and filter_zscore=None."
+      "open_limits": "Point-in-time evidence and filter_zscore=None.",
+      "historical_implementations": [
+        {
+          "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "reference_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "manifests/phase04_manifest.json",
+          "approvals": [],
+          "tool_config_sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+        },
+        {
+          "implementation_version": "joint03-observable-forward-labels-v1",
+          "reference_commit": "942e6c611a03a18de123241f4e3280380d7ef3bd",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "reports/Joint03_统计算法修订报告.md",
+          "approvals": [],
+          "tool_config_sha256": "7d0efede6db22624d19cdfbcf07090c28f32a7c68ecb728313f35e1a9c6c283c"
+        }
+      ],
+      "algorithm_version": "joint03-observable-forward-labels-v1",
+      "implementation_files": {
+        "audit/adapters/evidence.py": "5d26694c31aba1ac0fc8d37b22d59097abaabe16ed2b22e39d51cacbb4c10016",
+        "audit/runner.py": "7117e1d36c4a3267aa5fc5e49f1aaa4d75147ceb39a7fd554dfb8c49078e2e72",
+        "audit/statistics/base.py": "02417eff9aebcaa295c676f284dd6e4947feb4780acfbcf381c0b59e176d66b0",
+        "audit/statistics/factors.py": "a28ee5a7ef24de33a5c3c8cbe6a92af7a621f4e5f9f2759180f4ee5363f2ce71"
+      },
+      "parameter_configuration_version": "1.0"
     },
     "portfolio": {
       "method_id": "portfolio",
-      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "implementation_version": "sha256:f58113516134a210e8a020cdd01475125e7de8ccd0883e6532529882571ef1c0",
       "dependencies": {
-        "numpy": "1.26.4"
+        "numpy": "1.26.4",
+        "pandas": "2.2.3"
       },
       "numeric_validation": "DESCRIPTIVE_VERIFIED",
       "applicability_validation": "CONDITIONAL_ONLY",
@@ -286,15 +581,42 @@
       "conditions": "Static weights and covariance, independent portfolio run required.",
       "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
       "card": "knowledge/audit_methods/Portfolio_Audit.md",
-      "evidence": "manifests/phase04_manifest.json",
+      "evidence": "reports/Joint03_统计算法修订报告.md",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "Static weights and covariance, independent portfolio run required."
+      "open_limits": "Static weights and covariance, independent portfolio run required.",
+      "historical_implementations": [
+        {
+          "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "reference_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "manifests/phase04_manifest.json",
+          "approvals": [],
+          "tool_config_sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+        },
+        {
+          "implementation_version": "joint03-portfolio-attribution-v1",
+          "reference_commit": "942e6c611a03a18de123241f4e3280380d7ef3bd",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "reports/Joint03_统计算法修订报告.md",
+          "approvals": [],
+          "tool_config_sha256": "7d0efede6db22624d19cdfbcf07090c28f32a7c68ecb728313f35e1a9c6c283c"
+        }
+      ],
+      "algorithm_version": "joint03-portfolio-attribution-v1",
+      "implementation_files": {
+        "audit/adapters/evidence.py": "5d26694c31aba1ac0fc8d37b22d59097abaabe16ed2b22e39d51cacbb4c10016",
+        "audit/runner.py": "7117e1d36c4a3267aa5fc5e49f1aaa4d75147ceb39a7fd554dfb8c49078e2e72",
+        "audit/statistics/base.py": "02417eff9aebcaa295c676f284dd6e4947feb4780acfbcf381c0b59e176d66b0",
+        "audit/statistics/performance.py": "032fde2e385f07ea3fd1aec39c94958eebfc6d14555838fe2fd5047823cb4bc5"
+      },
+      "parameter_configuration_version": "1.0"
     },
     "robustness": {
       "method_id": "robustness",
-      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "implementation_version": "sha256:e886df32a37bbb91a348a5b494dccab372f952864eb5e8ae928029daf7cadfa2",
       "dependencies": {
+        "numpy": "1.26.4",
         "pandas": "2.2.3"
       },
       "numeric_validation": "DESCRIPTIVE_VERIFIED",
@@ -308,14 +630,41 @@
       "conditions": "Predeclared scenarios and common periods.",
       "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
       "card": "knowledge/audit_methods/Out_of_Sample.md",
-      "evidence": "manifests/phase04_manifest.json",
+      "evidence": "reports/Joint03_统计算法修订报告.md",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "Predeclared scenarios and common periods."
+      "open_limits": "Predeclared scenarios and common periods.",
+      "historical_implementations": [
+        {
+          "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "reference_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "manifests/phase04_manifest.json",
+          "approvals": [],
+          "tool_config_sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+        },
+        {
+          "implementation_version": "joint03-timed-regime-scenarios-v1",
+          "reference_commit": "942e6c611a03a18de123241f4e3280380d7ef3bd",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "reports/Joint03_统计算法修订报告.md",
+          "approvals": [],
+          "tool_config_sha256": "7d0efede6db22624d19cdfbcf07090c28f32a7c68ecb728313f35e1a9c6c283c"
+        }
+      ],
+      "algorithm_version": "joint03-timed-regime-scenarios-v1",
+      "implementation_files": {
+        "audit/adapters/evidence.py": "5d26694c31aba1ac0fc8d37b22d59097abaabe16ed2b22e39d51cacbb4c10016",
+        "audit/runner.py": "7117e1d36c4a3267aa5fc5e49f1aaa4d75147ceb39a7fd554dfb8c49078e2e72",
+        "audit/statistics/base.py": "02417eff9aebcaa295c676f284dd6e4947feb4780acfbcf381c0b59e176d66b0",
+        "audit/statistics/performance.py": "032fde2e385f07ea3fd1aec39c94958eebfc6d14555838fe2fd5047823cb4bc5",
+        "audit/statistics/temporal.py": "b56c53b2a9df880b7325b08ae54b75418d5164f460d356af9ab0146776c0543b"
+      },
+      "parameter_configuration_version": "1.0"
     },
     "romanowolf_general": {
       "method_id": "romanowolf_general",
-      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "implementation_version": null,
       "dependencies": {},
       "numeric_validation": "NOT_VERIFIED",
       "applicability_validation": "NOT_VERIFIED",
@@ -329,11 +678,24 @@
       "evidence": "manifests/phase04_manifest.json",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "General implementation not integrated."
+      "open_limits": "General implementation not integrated.",
+      "historical_implementations": [
+        {
+          "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "reference_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "manifests/phase04_manifest.json",
+          "approvals": [],
+          "tool_config_sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+        }
+      ],
+      "algorithm_version": null,
+      "implementation_files": {},
+      "parameter_configuration_version": "1.0"
     },
     "official_factoranalyse_execution": {
       "method_id": "official_factoranalyse_execution",
-      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "implementation_version": null,
       "dependencies": {},
       "numeric_validation": "NOT_VERIFIED",
       "applicability_validation": "NOT_VERIFIED",
@@ -347,12 +709,26 @@
       "evidence": "manifests/phase04_manifest.json",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "Official full template still unverified."
+      "open_limits": "Official full template still unverified.",
+      "historical_implementations": [
+        {
+          "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "reference_commit": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "manifests/phase04_manifest.json",
+          "approvals": [],
+          "tool_config_sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+        }
+      ],
+      "algorithm_version": null,
+      "implementation_files": {},
+      "parameter_configuration_version": "1.0"
     },
     "walk_forward": {
       "method_id": "walk_forward",
-      "implementation_version": "joint03-closed-label-maturity-v1",
+      "implementation_version": "sha256:78bf766160f64de734761efbf0706c871c65e13a34da337fe2c6517254e4b1cf",
       "dependencies": {
+        "numpy": "1.26.4",
         "pandas": "2.2.3"
       },
       "numeric_validation": "DIAGNOSTIC_VERIFIED",
@@ -366,10 +742,27 @@
       "conditions": "Explicit calendar and label maturity; CPCV is not causal.",
       "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
       "card": "knowledge/audit_methods/Out_of_Sample.md",
-      "evidence": "reports/Joint03_独立数值对照报告.md",
+      "evidence": "reports/Joint03_统计算法修订报告.md",
       "approvals": [],
       "policy_version": "1.0",
-      "open_limits": "Predeclared scenarios and common periods."
+      "open_limits": "Predeclared scenarios and common periods.",
+      "historical_implementations": [
+        {
+          "implementation_version": "joint03-closed-label-maturity-v1",
+          "reference_commit": "942e6c611a03a18de123241f4e3280380d7ef3bd",
+          "tool_config_path": "config/audit_tools.yaml",
+          "evidence": "reports/Joint03_独立数值对照报告.md",
+          "approvals": [],
+          "tool_config_sha256": "7d0efede6db22624d19cdfbcf07090c28f32a7c68ecb728313f35e1a9c6c283c"
+        }
+      ],
+      "algorithm_version": "joint03-closed-label-maturity-v1",
+      "implementation_files": {
+        "audit/adapters/evidence.py": "5d26694c31aba1ac0fc8d37b22d59097abaabe16ed2b22e39d51cacbb4c10016",
+        "audit/runner.py": "7117e1d36c4a3267aa5fc5e49f1aaa4d75147ceb39a7fd554dfb8c49078e2e72",
+        "audit/statistics/temporal.py": "b56c53b2a9df880b7325b08ae54b75418d5164f460d356af9ab0146776c0543b"
+      },
+      "parameter_configuration_version": "1.0"
     }
   },
   "joint03": {

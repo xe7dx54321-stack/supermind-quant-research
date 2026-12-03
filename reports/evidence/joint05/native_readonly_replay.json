@@ -1,0 +1,97 @@
+{
+  "scope": "LOCAL_IMPLEMENTER_READ_ONLY_REPLAY",
+  "external_independent_authentication": "OPEN",
+  "original_files_sha256_before_and_after_match": true,
+  "run_id": "6b10bf32c3900100c38604ec",
+  "original_files": [
+    {
+      "path": "artifacts/backtests/phase04/phase04_native_smoke_回测结果_20261203_090029/净值曲线.csv",
+      "sha256": "4b6dac9e2c8a3c75cdf0356c34604d35549f4dc03a7cb41db71cd43470e06454"
+    },
+    {
+      "path": "artifacts/backtests/phase04/phase04_native_smoke_回测结果_20261203_090029/交易记录.csv",
+      "sha256": "c7837a9181d4d9a0a32786d7a4127a5e71bd97287eecca3f6e9a23ba87f68529"
+    },
+    {
+      "path": "artifacts/backtests/phase04/phase04_native_smoke_回测结果_20261203_090029/日志.log",
+      "sha256": "c70ed1b1bd76c6e094ab5fb0980076375b5e1ef66d0291494cbe554931106241"
+    },
+    {
+      "path": "artifacts/backtests/phase04/phase04_native_smoke_回测结果_20261203_090029/回测报告.md",
+      "sha256": "890303ea01715d63835f04b80f5f877174a37a17f8c84adf2a67cc0d4fa71cb2"
+    },
+    {
+      "path": "artifacts/backtests/phase04/phase04_native_smoke_回测结果_20261203_090029/回测报告.html",
+      "sha256": "8eefdecc89217e3b9e531f83b3dc378dcf67d499e5fae624cc412ed94a347101"
+    }
+  ],
+  "registered_source_sha256": "0a72c5633b565c7bf90d3a1860d729f0e7257ea14909a5eeac25f15848faf7dd",
+  "registered_config_sha256": "6f03ba120a9ae4d766dcafe29ab39afd12859b3b3f60d50bd3a98f009400a44f",
+  "jobs_config_sha256": "94402696573e84bc8bf18f0e21db6a6f01251ca35b5701f9bc5715c3560ea127",
+  "original_and_current_performance": {
+    "cumulative_return": {
+      "phase04": 0.000597403999999857,
+      "joint05": 0.000597403999999857
+    },
+    "max_drawdown": {
+      "phase04": -0.0004284462898573017,
+      "joint05": -0.0004284462898573017
+    },
+    "annual_volatility": {
+      "phase04": 0.002329121933381606,
+      "joint05": 0.002329121933381606
+    },
+    "cagr_calendar": {
+      "phase04": 0.005207133584361534,
+      "joint05": 0.005207133584361534
+    }
+  },
+  "nav_records": 25,
+  "final_equity_cny": 100059.7404,
+  "execution_status": "COMPLETED",
+  "disposition": "PENDING_EVIDENCE",
+  "reconciliation": {
+    "account_rows": 24,
+    "cash_flow_status": "RECONCILED_OBSERVED",
+    "commission_cny": 10.0,
+    "fees_cny": 11.443555,
+    "fills": 2,
+    "full_correctness": "INCONCLUSIVE",
+    "gaps": [],
+    "max_unexplained_cash_cny": 1.2050804798491299e-11,
+    "order_events": 6,
+    "order_status_counts": {
+      "FILLED": 2
+    },
+    "orders": 2,
+    "positions": "UNKNOWN: no opening/closing position or corporate-action ledger",
+    "price_csv_tolerance_cny": 5.0001e-05,
+    "run_id": "6b10bf32c3900100c38604ec",
+    "tax_cny": 1.443555,
+    "total_trade_notional_cny": 2815.926,
+    "trade_only_quantity_change": {
+      "000001.SZ": 0
+    },
+    "transaction_reconciliation": "RECONCILED_OBSERVED",
+    "unattributed_fees_cny": 0.0,
+    "unknown_order_statuses": []
+  },
+  "job_statuses": {
+    "native_nav": {
+      "state": "SUCCEEDED",
+      "version": "sha256:aada0c08003852cdf0175964a9798770b3415a43c9ddaa7a4864496a4d681b3e",
+      "reason": null
+    },
+    "describe": {
+      "state": "SUCCEEDED",
+      "version": "sha256:b01e00b4f0e465d916c573f67eab99f09e3fe17709e3b7b60dddb45a2444be86",
+      "reason": null
+    },
+    "hac": {
+      "state": "BLOCKED",
+      "version": "sha256:52cc88aa6c5680bbb187f2d224c8421e157e7a66a33c151f804f7c19d1da3ac7",
+      "reason": "native sample shorter than the recorded job requirement"
+    }
+  },
+  "method_matrix_sha256": "47e22f204558e517bd9377c2142014b57f408f3a3ba219186258504422666da8"
+}

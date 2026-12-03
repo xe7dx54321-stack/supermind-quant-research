@@ -1,0 +1,6 @@
+Python 3.12.15
+No broken requirements found.
+PASS: 15 research record(s) with bundle checks
+PASS: 13 audit record(s) with bundle checks
+PASS: 6 V1.1 record(s); no admission evaluated
+PASS: 48 pinned package versions and all executable method bindings

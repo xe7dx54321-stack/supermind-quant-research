@@ -2669,6 +2669,30 @@ class Service:
                 return "MISMATCH" if "hash mismatch" in str(exc) else "MISSING"
         return "VERIFIED"
 
+    @staticmethod
+    def admission_history(db, task, frozen):
+        experiments, results, _ = Service.task_history(db, task)
+        frozen_experiments = set(frozen["experiment_ids"])
+        frozen_results = set(frozen["result_ids"])
+        original_results = [
+            ledger.record(db, key, "experiment_result", task_id=task)[1]["experiment_id"]
+            for key in sorted(frozen_results & results)
+        ]
+        later = sorted(experiments - frozen_experiments)
+        return {
+            "frozen_records_complete": (
+                bool(frozen_experiments)
+                and frozen_experiments <= experiments
+                and len(original_results) == len(frozen_results) == len(frozen_experiments)
+                and set(original_results) == frozen_experiments
+            ),
+            "later_same_task_experiment_ids": later,
+            "status": (
+                "REVIEW_REQUIRED" if later or results - frozen_results else "NO_ADDITIONAL_WITHIN_TASK"
+            ),
+            "cross_task_search": "INCONCLUSIVE",
+        }
+
     def admit(self, db, actor, plan_id):
         self.role(actor, "COMMANDER")
         plan = db.execute(
@@ -2713,12 +2737,9 @@ class Service:
                 snapshot["release_authorized"] = True
             except ControlError:
                 pass
-        experiments, results, complete = self.task_history(db, task)
-        snapshot["history_complete"] = (
-            complete
-            and experiments == set(frozen["experiment_ids"])
-            and results == set(frozen["result_ids"])
-        )
+        history = self.admission_history(db, task, frozen)
+        snapshot["history_complete"] = history["frozen_records_complete"]
+        snapshot["continuing_search_review_required"] = history["status"] == "REVIEW_REQUIRED"
         final_event = db.execute(
             "SELECT seq FROM sample_events WHERE plan_id=? AND actor=? AND candidate_id=? AND action='FINAL_EXECUTED'",
             (plan_id, auditor["id"], cand),
@@ -2800,6 +2821,8 @@ class Service:
         outcome["matrix_sha256"] = digest(matrix)
         outcome["candidate_id"] = cand
         outcome["plan_id"] = plan_id
+        outcome["freeze_integrity"] = snapshot["integrity"]
+        outcome["research_history"] = history
         approval = db.execute(
             "INSERT INTO admissions(candidate_id,plan_id,actor,body,at) VALUES(?,?,?,?,?)",
             (cand, plan_id, actor["id"], canonical(outcome), now()),
