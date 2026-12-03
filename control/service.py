@@ -11,7 +11,7 @@ from pathlib import Path
 import sqlite3
 
 from audit.contracts_v11 import check_record
-from control import admission, confirmation_executor, confirmation_registry, dynamic, ledger, qualification, store
+from control import admission, confirmation_executor, confirmation_registry, dynamic, ledger, qualification, store, supermind_development as development
 from control.canonical import (
     ControlError,
     canonical,
@@ -33,6 +33,7 @@ ACTIONS = {
     "EXECUTE_REVIEWED_NATIVE": "RESEARCH",
     "ADMIT_TEST": "COMMANDER",
     dynamic.ACTION: "RESEARCH",
+    development.ACTION: "RESEARCH",
 }
 RESOURCE_COLUMNS = (
     "hypotheses",
@@ -67,6 +68,7 @@ READ_ONLY = {"checkpoint", "status", "qualification_status", "mean_confirmation_
 SCOPES = {
     "SIMULATED": "synthetic",
     dynamic.RECIPE: dynamic.SCOPE,
+    development.RECIPE: development.SCOPE,
     "NATIVE_SMOKE_FIXED": "stock:000001.SZ:2023-01-03:2023-02-10",
 }
 
@@ -92,7 +94,7 @@ def new_id(prefix):
 class Service:
     """Kernel-authenticated callers are mapped to a distinct configured role by UID."""
 
-    def __init__(self, state_root):
+    def __init__(self, state_root, *, supermind_development_workspace=None):
         self.root = Path(state_root).resolve()
         self.db = self.root / "ledger.sqlite3"
         self.objects = self.root / "objects"
@@ -101,6 +103,9 @@ class Service:
                 "SELECT value FROM metadata WHERE key='namespace'"
             ).fetchone()[0]
             actors = db.execute("SELECT uid,role FROM actors").fetchall()
+        self.supermind_development_workspace = self.development_profile(
+            supermind_development_workspace
+        )
         self.control_boundary_ready = (
             self.namespace == "production"
             and all(a["uid"] != os.getuid() and a["uid"] != 0 for a in actors)
@@ -114,6 +119,31 @@ class Service:
             raise ControlError(
                 "production requires distinct non-root peer UIDs and broker-private custody"
             )
+
+    def development_profile(self, workspace):
+        if workspace is not None:
+            workspace = development.workspace_name(workspace)
+            if self.namespace != "test" or self.root.stat().st_mode & 0o077:
+                raise ControlError("real development requires a private technical test ledger")
+        with ledger.transaction(self.db, write=workspace is not None) as db:
+            profile = db.execute(
+                "SELECT value FROM metadata WHERE key='supermind_development_workspace'"
+            ).fetchone()
+            if profile:
+                if workspace is not None and workspace != profile["value"]:
+                    raise ControlError("registered development workspace cannot be changed")
+                self.real_development_ledger = True
+                return workspace
+            self.real_development_ledger = workspace is not None
+            if workspace is not None:
+                ledger.require_active(db, self.db)
+                if db.execute("SELECT 1 FROM tasks LIMIT 1").fetchone():
+                    raise ControlError("enable real development only on a fresh test ledger")
+                db.execute(
+                    "INSERT INTO metadata VALUES ('supermind_development_workspace', ?)",
+                    (workspace,),
+                )
+            return workspace
 
     def call(self, uid, operation, arguments):
         if operation == "dispatch":
@@ -317,12 +347,21 @@ class Service:
                 "EXECUTE_REVIEWED_NATIVE",
                 "ADMIT_TEST",
                 dynamic.ACTION,
+                development.ACTION,
             }
             and scope == "*"
         ):
             raise ControlError("sensitive permissions require an exact scope")
         if action in {"ADMIT_TEST", dynamic.ACTION} and self.namespace != "test":
             raise ControlError("test release cannot apply to production")
+        if action == development.ACTION and (
+            self.supermind_development_workspace is None or scope != development.SCOPE
+        ):
+            raise ControlError("real development grant requires the explicit test broker")
+        if self.real_development_ledger and action in {
+            "ADMIT_TEST", "FINAL_EXECUTION", "FINAL_DISCLOSE", dynamic.ACTION,
+        }:
+            raise ControlError("real development has no sample release or admission authorization")
         end = timestamp(expires_at)
         if end <= timestamp(now()):
             raise ControlError("authorization expires before use")
@@ -1007,7 +1046,12 @@ class Service:
             raise ControlError("unknown recipe or unauthorized data scope")
         if recipe == "SIMULATED" and self.namespace != "test":
             raise ControlError("mock execution is restricted to the test namespace")
-        if recipe == dynamic.RECIPE:
+        if self.real_development_ledger and recipe != development.RECIPE:
+            raise ControlError("real technical ledger accepts only SuperMind development runs")
+        if recipe == development.RECIPE:
+            self.permitted(db, actor, task_id, development.ACTION, scope)
+            identifier(sample_id)
+        elif recipe == dynamic.RECIPE:
             if self.namespace != "test":
                 raise ControlError("dynamic provider execution awaits verified independent permissions")
             self.permitted(db, actor, task_id, dynamic.ACTION, scope)
@@ -1164,10 +1208,11 @@ class Service:
             hold = ledger.resource_state(db, task_id, key)
             if value > hold["remaining"]:
                 return self.stop_if_exhausted(db, actor, task_id, key, hold)
-        manifest = (
-            dynamic.manifest(self, db, actor, task_id, sample_id, experiment_ids, amounts)
-            if recipe == dynamic.RECIPE else None
-        )
+        locked = None
+        if recipe == dynamic.RECIPE:
+            locked = dynamic.manifest(self, db, actor, task_id, sample_id, experiment_ids, amounts)
+        elif recipe == development.RECIPE:
+            locked = development.manifest(self, db, actor, task_id, sample_id, experiment_ids, amounts)
         attempt = new_id("exec")
         db.execute(
             "INSERT INTO attempts VALUES(?,?,?,?,?,?,?,?)",
@@ -1205,8 +1250,9 @@ class Service:
                 scope=scope,
             ),
         )
-        if manifest is not None:
-            ledger.event(db, actor["id"], "DYNAMIC_MANIFEST", attempt, manifest)
+        if locked is not None:
+            action = "DYNAMIC_MANIFEST" if recipe == dynamic.RECIPE else "SUPERMIND_DEVELOPMENT_MANIFEST"
+            ledger.event(db, actor["id"], action, attempt, locked)
         return {"attempt_id": attempt, "state": "RESERVED", "duplicate": False}
 
     @staticmethod
@@ -1236,7 +1282,7 @@ class Service:
                     "INSERT INTO remote_runs VALUES(?,?,?,?)",
                     (
                         attempt["id"],
-                        "SIMULATED" if self.namespace == "test" else "SUPERMIND",
+                        "SIMULATED" if attempt["recipe"] == "SIMULATED" else "SUPERMIND",
                         remote_id,
                         now(),
                     ),
@@ -1311,7 +1357,22 @@ class Service:
             raise ControlError(
                 "remote reconciliation needs commander-custodied evidence"
             )
-        if status not in TERMINAL or status == "SUCCEEDED" and not remote_id:
+        if attempt["recipe"] == development.RECIPE and status == "SUCCEEDED":
+            capture = db.execute(
+                "SELECT json_extract(payload,'$.artifact_id') FROM events "
+                "WHERE action='RUN_FILE' AND entity=? AND json_extract(payload,'$.file')='capture.json'",
+                (attempt_id,),
+            ).fetchone()
+            if not capture:
+                raise ControlError("successful real development needs broker-captured completion")
+            receipt = self.artifact(db, capture[0], attempt["task_id"])
+            declared = json.loads(store.path_for(self.objects, receipt["sha256"]).read_bytes())
+            if (declared["observed_execution"] != "COMPLETED"
+                or declared["provider_run_id"] != remote_id):
+                raise ControlError("reconciliation conflicts with the broker's observed completion")
+        elif status == "SUCCEEDED" and not remote_id:
+            raise ControlError("successful reconciliation requires a provider ID")
+        if status not in TERMINAL:
             raise ControlError(
                 "terminal state and actual provider ID required for successful reconciliation"
             )
@@ -1487,9 +1548,10 @@ class Service:
                     )
                 ],
             }
-            if item["recipe"] == dynamic.RECIPE:
+            if item["recipe"] in {dynamic.RECIPE, development.RECIPE}:
                 manifest = db.execute(
-                    "SELECT payload FROM events WHERE entity=? AND action='DYNAMIC_MANIFEST'", (key,)
+                    "SELECT payload FROM events WHERE entity=? "
+                    "AND action IN ('DYNAMIC_MANIFEST','SUPERMIND_DEVELOPMENT_MANIFEST')", (key,)
                 ).fetchone()
                 attempts[key]["locked_inputs"] = json.loads(manifest["payload"]) if manifest else None
         artifacts = [
@@ -1659,7 +1721,7 @@ class Service:
             if item["role"] == "NATIVE_BACKTEST":
                 purpose = (
                     "native-export"
-                    if self.namespace == "production"
+                    if self.namespace == "production" or self.real_development_ledger
                     else "synthetic-run"
                 )
                 if artifact["purpose"] != purpose or not artifact["attempt_id"]:
@@ -2136,6 +2198,8 @@ class Service:
         ):
             raise ControlError("invalid calendar sample range")
         item = self.artifact(db, artifact_id, task_id)
+        if self.real_development_ledger and kind != "DEVELOPMENT":
+            raise ControlError("real development ledger only accepts development samples")
         if kind == "FINAL_TEST" and item["visibility"] != "HOLDOUT":
             raise ControlError("final sample bytes must be commander-custodied holdout")
         task = json.loads(ledger.row(db, "tasks", task_id)["payload"])
@@ -2759,6 +2823,8 @@ class Service:
         }
 
     def admit(self, db, actor, plan_id):
+        if self.real_development_ledger:
+            raise ControlError("real technical development candidates have no admission path")
         self.role(actor, "COMMANDER")
         plan = db.execute(
             "SELECT * FROM audit_plans WHERE plan_id=?", (plan_id,)
@@ -3030,6 +3096,15 @@ class Service:
             elif self.namespace != "test":
                 raise ControlError("synthetic execution prohibited in production")
             reserved = self.reservation(db, attempt_id)
+            if attempt["recipe"] == development.RECIPE:
+                if scenario is not None:
+                    raise ControlError("synthetic outcomes cannot drive real provider execution")
+                job = development.load_job(self, db, actor, attempt, reserved)
+                locked = job[0]
+                self.sample_event(
+                    db, actor, locked["sample_id"], "RESEARCH_READ", f"development {attempt_id}",
+                    auth=locked["authorization_id"],
+                )
             if attempt["recipe"] == dynamic.RECIPE:
                 if scenario is not None:
                     raise ControlError("dynamic outcomes are produced by the worker")
@@ -3067,9 +3142,8 @@ class Service:
             from control.remote import run_native
 
             try:
-                execution, remote_id, raw, actual = run_native(
-                    self.root, attempt_id, reserved
-                )
+                runner = partial(development.run, job=job) if attempt["recipe"] == development.RECIPE else run_native
+                execution, remote_id, raw, actual = runner(self.root, attempt_id, reserved)
             except (ControlError, ValueError, OSError) as exc:
                 # A failure might occur after a provider request; only a separately grounded reconciliation releases holds.
                 execution, remote_id, actual = "UNKNOWN", None, reserved
@@ -3130,7 +3204,7 @@ class Service:
             for name, data in raw.items():
                 purpose = (
                     ("native-export" if name in EXPORTS else "native-receipt")
-                    if attempt["recipe"] == "NATIVE_SMOKE_FIXED"
+                    if attempt["recipe"] in {"NATIVE_SMOKE_FIXED", development.RECIPE}
                     else "dynamic-synthetic-result" if attempt["recipe"] == dynamic.RECIPE
                     else "synthetic-run"
                 )

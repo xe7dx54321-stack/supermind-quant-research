@@ -1,0 +1,8 @@
+{
+  "kind": "research",
+  "outputs": [],
+  "parameters": {
+    "high_move_threshold": 0.01,
+    "minimum_dates_per_group": 10
+  }
+}

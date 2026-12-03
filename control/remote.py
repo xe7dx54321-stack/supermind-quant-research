@@ -38,17 +38,16 @@ def recipe_pin():
     return code, plan, registration
 
 
-def run_native(state_root, attempt_id, reserved):
-    """Return uncertainty with receipts when the official provider meter is incomplete."""
-    code, _, registration = recipe_pin()
+def pinned_environment(workspace):
+    """Load the pinned official tools and the worker process credential."""
     entry = SKILL / "scripts/run.py"
     skill_manifest = read_json(ROOT / "manifests/supermind_skill_manifest.json")
-    if file_digest(entry) != skill_manifest["files_sha256"]["scripts/run.py"]:
+    if not entry.is_file() or file_digest(entry) != skill_manifest["files_sha256"]["scripts/run.py"]:
         raise ControlError(
             "installed SuperMind entry differs from the pinned official Skill"
         )
     for name, expected in skill_manifest["files_sha256"].items():
-        if file_digest(SKILL / name) != expected:
+        if not (SKILL / name).is_file() or file_digest(SKILL / name) != expected:
             raise ControlError(
                 "official Skill custody differs from the distribution hashes"
             )
@@ -69,20 +68,28 @@ def run_native(state_root, attempt_id, reserved):
     secret = os.environ.get("MGLLM_API_KEY")
     if not secret or not CA.is_file():
         raise ControlError("private worker credential and trusted CA not available")
-    job = Path(state_root) / "native-spool"
-    job.mkdir(mode=0o700, exist_ok=True)
-    output = job / identifier(attempt_id)
-    output.mkdir(mode=0o700)
     env = {
         key: os.environ[key]
-        for key in ("HOME", "PATH", "LANG", "LC_ALL")
+        for key in ("HOME", "PATH", "LANG", "LC_ALL", "HTTPS_PROXY", "https_proxy",
+                    "HTTP_PROXY", "http_proxy", "WSS_PROXY", "wss_proxy", "NO_PROXY", "no_proxy")
         if key in os.environ
     }
     env.update(
         MGLLM_API_KEY=secret,
         SSL_CERT_FILE=str(CA),
-        JUPYTER_WORKDIR=f"mcp/supermind_autonomous_research_phase05/{attempt_id}",
+        JUPYTER_WORKDIR=workspace,
     )
+    return entry, env
+
+
+def run_native(state_root, attempt_id, reserved):
+    """Return uncertainty with receipts when the official provider meter is incomplete."""
+    code, _, registration = recipe_pin()
+    entry, env = pinned_environment(f"mcp/supermind_autonomous_research_phase05/{attempt_id}")
+    job = Path(state_root) / "native-spool"
+    job.mkdir(mode=0o700, exist_ok=True)
+    output = job / identifier(attempt_id)
+    output.mkdir(mode=0o700)
     params = registration["parameters"]
     snippet = (
         "from mindgo_api import get_shared_api\n"

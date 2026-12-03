@@ -94,6 +94,7 @@ def main():
     serve = modes.add_parser("serve")
     serve.add_argument("state", type=Path)
     serve.add_argument("socket", type=Path)
+    serve.add_argument("--supermind-development-workspace")
     call = modes.add_parser("call")
     call.add_argument("socket", type=Path)
     call.add_argument("operation")
@@ -129,7 +130,7 @@ def main():
             fd = os.open(state / ".broker.lock", os.O_RDWR | os.O_CREAT, 0o600)
             try:
                 fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                service = Service(state)
+                service = Service(state, supermind_development_workspace=args.supermind_development_workspace)
                 if service.namespace == "production":
                     trusted_code()
                 with Broker(args.socket, service) as server:
