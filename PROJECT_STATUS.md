@@ -6,7 +6,7 @@
 | 02 | 自主研究方法论 | ACCEPTED |
 | 03 | 独立审计方法论 | ACCEPTED |
 | 04 | 研究及审计工具集成 | ACCEPTED |
-| 05 | 实验管理与Agent协作 | READY_FOR_REVIEW |
+| 05 | 实验管理与Agent协作 | ACCEPTED |
 | 06 | 全流程验收及红队测试 | NOT_STARTED |
 | 07 | 首轮自主策略研究 | NOT_STARTED |
 | 08 | 多策略组合研究 | NOT_STARTED |
@@ -14,10 +14,12 @@
 
 阶段 01：报告级验收通过，ENV11及ENV13保留PARTIAL状态。详见[阶段 01 项目指挥官验收意见](reports/Phase01_项目指挥官验收意见.md)。
 
-阶段 02 已通过报告级验收，准许进入阶段 03。代码、Research Skill、协议和契约的文件级独立审核延期至阶段 05 后的联合验收，固定审核基准为 `6b8afd1851f1c4439764d27da5643f768aae544e`，当前文件级审核待执行。[Research Skill](skills/research/SKILL.md) · [阶段 02 验收报告](reports/Phase02_自主研究方法论建设验收报告.md)
+阶段 02 先通过报告级验收并获准进入阶段 03。代码、Research Skill、协议和契约已纳入最终文件级联合独立验收。阶段固定基准为 `6b8afd1851f1c4439764d27da5643f768aae544e`。[Research Skill](skills/research/SKILL.md) · [阶段 02 验收报告](reports/Phase02_自主研究方法论建设验收报告.md)
 
-阶段 03 已通过报告级验收，批准进入阶段 04。固定审核基准为 `8589d1870bd8af94e0525cd635235b5d91258252`，实现版本为 `37536d954bff1a7608fb9437311305a8bcfdcd1b`。阶段 02、03 的实际协议、Skill、代码与契约的文件级独立审核均延期至阶段 05 后联合验收。确认性设计默认 FWER 0.05、设计功效 0.80 获批。[阶段 03 验收报告](reports/Phase03_独立审计方法论建设验收报告.md)
+阶段 03 先通过报告级验收并获准进入阶段 04。协议、Skill、代码及契约已纳入最终文件级联合独立验收。固定审核基准为 `8589d1870bd8af94e0525cd635235b5d91258252`，实现版本为 `37536d954bff1a7608fb9437311305a8bcfdcd1b`。确认性设计默认 FWER 0.05、设计功效 0.80 获批。[阶段 03 验收报告](reports/Phase03_独立审计方法论建设验收报告.md)
 
-阶段 04 已通过报告级验收并获准进入阶段 05。报告基准为 `ba3a20173c59569feff110c3becd319d9a37372e`，实现基准为 `08d3205d45a535d9ae619fb33e723554e6ceb333`。阶段 02、03、04 的文件、协议、契约、算法及代码待阶段 05 后联合验收。报告级认可工具集成、数值对照及原生证据链。统计用途限制及遗留项另见[指挥官意见](reports/Phase04_项目指挥官验收意见.md)。[阶段 04 验收报告](reports/Phase04_研究及审计工具集成验收报告.md)
+阶段 04 先通过报告级验收并获准进入阶段 05。工具集成、算法、契约及代码已纳入最终文件级联合独立验收。报告基准为 `ba3a20173c59569feff110c3becd319d9a37372e`，实现基准为 `08d3205d45a535d9ae619fb33e723554e6ceb333`。统计用途限制及原生证据遗留项见[阶段 04 指挥官意见](reports/Phase04_项目指挥官验收意见.md)及[验收报告](reports/Phase04_研究及审计工具集成验收报告.md)。
 
-阶段 05 本地控制实现及合成验证已提交验收。当前主机的跨账号生产隔离、真实受控原生执行、生产最终样本及确认性方法回执待独立复验。生产正式准入关闭，阶段 06 维持 NOT_STARTED，等待项目指挥官授权。[阶段 05 验收报告](reports/Phase05_实验管理与Agent协作验收报告.md) · [运行手册](protocols/Research_Control.md)
+阶段 02–05 文件级联合独立验收已完成并正式通过，阶段 05 基础建设结项。最终验收基准为 `7a79be65ec37ec8d2161a67644cc3b8807bdf08c`，Git Tree 为 `f78eef494282c6b43041a10eeeaa58923bc810a5`。[最终验收意见](reports/Phase02-05_项目指挥官最终联合验收意见.md) · [联合验收追踪](reports/Joint_Review_Final_Traceability.md)
+
+真实动态研究执行、生产隔离及统计适用性保留在联合验收遗留事项总表。生产正式策略准入和生产最终样本释放继续关闭，生产统计回执及 S1 真实预测快照保持 OPEN。HAC、IC HAC 及当前区块 Bootstrap 保持 NUMERIC_ONLY。阶段 06 为 NOT_STARTED，等待 06A 正式开发指令。[遗留事项总表](reports/Joint_Review_Open_Items.md) · [阶段 06 建设与验收方案](protocols/Phase06_Implementation_and_Acceptance_Plan.md)
