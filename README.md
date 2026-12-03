@@ -8,9 +8,11 @@
 
 初始化：`python3.12 -m venv .venv`；`.venv/bin/pip install -r requirements.lock`。本地 Python 与远端 Python 是两个独立环境。运行 `.venv/bin/python scripts/doctor.py --json`；测试 `.venv/bin/python -m pytest`。远端诊断需安全注入 MGLLM_API_KEY，执行 `JUPYTER_WORKDIR=mcp/supermind_autonomous_research_phase01 .venv/bin/python scripts/doctor.py --remote --json`。远端诊断只在已存在客户端时调用官方 doctor，不自动安装；普通诊断默认不调用远端。
 
-目录：config 配置；skills 官方、研究、审计入口；knowledge 平台知识、来源及问题；protocols/schemas 研究协议与契约；tasks 任务及模板；research/experiments 研究与实验；registry/strategies/portfolios 版本与组合；audit 审计；artifacts 结果；tests/scripts 验证与入口；reports/manifests 交付及证据；logs 临时日志。空目录以 .gitkeep 保留。大结果及官方文件不进 Git；不删除失败实验，后续需建立独立留存机制。
+目录：config 配置；skills 官方、研究、审计入口；knowledge 平台知识、来源及问题；protocols/schemas 研究协议与契约；tasks 任务及模板；research/experiments 研究与实验；registry/strategies/portfolios 版本与组合；audit 审计；control 台账与访问控制；artifacts 结果；tests/scripts 验证与入口；reports/manifests 交付及证据；logs 临时日志。空目录以 .gitkeep 保留。官方文件、运行台账、大结果与保留样本由授权身份独立托管。
 
 官方 Skill 使用 `.venv/bin/python scripts/supermind.py --help`，实际子命令见官方 SKILL.md。仅同步必需文件，先确认远端映射；禁止关闭 SSL 或把密钥写入文件。GitHub 推送与资料公开须有明确授权。阶段完成须项目指挥官独立验收。
+
+阶段 05 提供研究预算、冻结交接、样本授权、准入判定和托管备份的本地入口。合成复现、异常处置及当前部署边界见[研究控制运行手册](protocols/Research_Control.md)和[阶段 05 验收报告](reports/Phase05_实验管理与Agent协作验收报告.md)。正式准入关闭。
 
 ## Research Agent
 

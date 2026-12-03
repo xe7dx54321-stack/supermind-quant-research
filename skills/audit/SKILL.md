@@ -22,3 +22,5 @@ description: 依据预先锁定的政策，独立审核 SuperMind 冻结候选�
 先检查身份和证据，再检查正确性，最后审计有效性和投资适配性。按项提交 audit_check，以 audit_evidence_manifest 索引证据，汇总为 audit_report。出现已证实的正确性硬失败时停止后续受影响检查，未执行的必查项记 INCONCLUSIVE。权限或材料不足时挂起相关检查并列明缺口。审计只复核或复现冻结实现，任何修改由研究方重新登记。工具使用遵循[集成规范](../../protocols/Audit_Tool_Integration.md)。
 
 阶段 04 的 [Audit Runner](../../scripts/run_audit.py)读取[锁定工具计划与证据](../../schemas/tooling/README.md)。先检查[能力矩阵](../../knowledge/audit_methods/Tool_Capability_Phase04.md)，核对采样、方向和数值验证范围。NUMERIC_ONLY 和 NOT_VERIFIED 不得单独用于确认性通过。执行成功后仍要查阅原始证据并独立提交审计结论。
+
+阶段 05 的独立交接、保留样本权限和准入按[研究控制运行手册](../../protocols/Research_Control.md)办理。先读取台账冻结包，再锁定计划。合成回执限测试命名空间。确认性用途查阅[机器能力矩阵](../../config/method_capabilities_v1.json)，HAC、IC HAC 及当前区块 Bootstrap 均为 `NUMERIC_ONLY`。

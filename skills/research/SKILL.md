@@ -21,3 +21,5 @@ description: 根据投资任务与限定预算提出假设、登记并运行 Sup
 | R7 Candidate Freeze | 实现版本、完整谱系、回测和证据 → 冻结候选、审计提交 | 核对并校验产物，冻结候选、组装审计包，任何改动另作新版本 | DRAFT → FROZEN，提交 DRAFT → SUBMITTED。缺项暂缓 | candidate、audit_submission；[交接](../../protocols/Research_Audit_Interface.md) |
 
 执行状态与研究结论分开。预算耗尽且无可冻结候选时，交付已登记记录、失败原因和停止决定。Research Agent 只能冻结及提交候选，审计方独立给出审计结论。
+
+阶段 05 的预算、执行、冻结及交接按[研究控制运行手册](../../protocols/Research_Control.md)办理。有授权的任务通过受控入口登记所有候选、预占预算和派发。远端状态不明时保留预占，交指挥官核对。研究结束时保留失败与未运行的记录，允许零候选结项。

@@ -1,0 +1,353 @@
+{
+  "matrix_version": "1.0",
+  "policy_version": "1.0",
+  "methods": {
+    "native_nav": {
+      "method_id": "native_nav",
+      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "dependencies": {
+        "empyrical-reloaded": "0.7.3",
+        "numpy": "1.26.4"
+      },
+      "numeric_validation": "DESCRIPTIVE_VERIFIED",
+      "applicability_validation": "CONDITIONAL_ONLY",
+      "data_types": [
+        "native_nav"
+      ],
+      "uses": [
+        "DESCRIPTIVE"
+      ],
+      "conditions": "Requires documented cash flows; risk-free input before Sharpe.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/Performance_Metrics.md",
+      "evidence": "manifests/phase04_manifest.json",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "Requires documented cash flows; risk-free input before Sharpe."
+    },
+    "describe": {
+      "method_id": "describe",
+      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "dependencies": {
+        "scipy": "1.14.1"
+      },
+      "numeric_validation": "DESCRIPTIVE_VERIFIED",
+      "applicability_validation": "CONDITIONAL_ONLY",
+      "data_types": [
+        "strategy_return",
+        "period_ic"
+      ],
+      "uses": [
+        "DESCRIPTIVE"
+      ],
+      "conditions": "Observed order and units required.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/Performance_Metrics.md",
+      "evidence": "manifests/phase04_manifest.json",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "Observed order and units required."
+    },
+    "hac": {
+      "method_id": "hac",
+      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "dependencies": {
+        "statsmodels": "0.14.4"
+      },
+      "numeric_validation": "NUMERIC_ONLY",
+      "applicability_validation": "LIMITED",
+      "data_types": [
+        "strategy_return",
+        "factor_regression"
+      ],
+      "uses": [
+        "DIAGNOSTIC"
+      ],
+      "conditions": "AR(1) undercoverage; no admission use.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/HAC.md",
+      "evidence": "manifests/phase04_manifest.json",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "AR(1) undercoverage; no admission use."
+    },
+    "ic_hac": {
+      "method_id": "ic_hac",
+      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "dependencies": {
+        "statsmodels": "0.14.4"
+      },
+      "numeric_validation": "NUMERIC_ONLY",
+      "applicability_validation": "LIMITED",
+      "data_types": [
+        "period_ic"
+      ],
+      "uses": [
+        "DIAGNOSTIC"
+      ],
+      "conditions": "HAC finite-sample applicability unresolved.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/HAC.md",
+      "evidence": "manifests/phase04_manifest.json",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "HAC finite-sample applicability unresolved."
+    },
+    "bootstrap": {
+      "method_id": "bootstrap",
+      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "dependencies": {
+        "arch": "7.2.0"
+      },
+      "numeric_validation": "NUMERIC_ONLY",
+      "applicability_validation": "LIMITED",
+      "data_types": [
+        "paired_return"
+      ],
+      "uses": [
+        "DIAGNOSTIC"
+      ],
+      "conditions": "Percentile block interval undercoverage; retain synchronized blocks.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/Bootstrap.md",
+      "evidence": "manifests/phase04_manifest.json",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "Percentile block interval undercoverage; retain synchronized blocks."
+    },
+    "holm": {
+      "method_id": "holm",
+      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "dependencies": {
+        "statsmodels": "0.14.4"
+      },
+      "numeric_validation": "REFERENCE_VERIFIED",
+      "applicability_validation": "CONDITIONAL_ONLY",
+      "data_types": [
+        "hypothesis_family"
+      ],
+      "uses": [
+        "DIAGNOSTIC"
+      ],
+      "conditions": "Valid marginal p and complete preregistered family required; no exact configuration approval yet.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/Multiple_Testing.md",
+      "evidence": "manifests/phase04_manifest.json",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "Valid marginal p and complete preregistered family required; no exact configuration approval yet."
+    },
+    "spa_stepm": {
+      "method_id": "spa_stepm",
+      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "dependencies": {
+        "arch": "7.2.0"
+      },
+      "numeric_validation": "REFERENCE_VERIFIED",
+      "applicability_validation": "CONDITIONAL_ONLY",
+      "data_types": [
+        "aligned_loss_matrix"
+      ],
+      "uses": [
+        "DIAGNOSTIC"
+      ],
+      "conditions": "Aligned complete family and prespecified primary p; no exact configuration approval yet.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/SPA_StepM.md",
+      "evidence": "manifests/phase04_manifest.json",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "Aligned complete family and prespecified primary p; no exact configuration approval yet."
+    },
+    "psr_dsr": {
+      "method_id": "psr_dsr",
+      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "dependencies": {
+        "scipy": "1.14.1"
+      },
+      "numeric_validation": "DIAGNOSTIC_VERIFIED",
+      "applicability_validation": "CONDITIONAL_ONLY",
+      "data_types": [
+        "aligned_return_matrix"
+      ],
+      "uses": [
+        "DIAGNOSTIC"
+      ],
+      "conditions": "Per-period excess and candidate count sensitivity.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/PSR_DSR.md",
+      "evidence": "manifests/phase04_manifest.json",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "Per-period excess and candidate count sensitivity."
+    },
+    "pbo": {
+      "method_id": "pbo",
+      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "dependencies": {
+        "scipy": "1.14.1"
+      },
+      "numeric_validation": "DIAGNOSTIC_VERIFIED",
+      "applicability_validation": "CONDITIONAL_ONLY",
+      "data_types": [
+        "aligned_return_matrix"
+      ],
+      "uses": [
+        "DIAGNOSTIC"
+      ],
+      "conditions": "Upstream exposure and complete family.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/PBO_CSCV.md",
+      "evidence": "manifests/phase04_manifest.json",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "Upstream exposure and complete family."
+    },
+    "power": {
+      "method_id": "power",
+      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "dependencies": {
+        "statsmodels": "0.14.4"
+      },
+      "numeric_validation": "PLANNING_ONLY",
+      "applicability_validation": "CONDITIONAL_ONLY",
+      "data_types": [
+        "prospective_design"
+      ],
+      "uses": [
+        "DIAGNOSTIC"
+      ],
+      "conditions": "Prospective design only.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/Statistical_Power.md",
+      "evidence": "manifests/phase04_manifest.json",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "Prospective design only."
+    },
+    "blocks": {
+      "method_id": "blocks",
+      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "dependencies": {
+        "arch": "7.2.0"
+      },
+      "numeric_validation": "DESCRIPTIVE_VERIFIED",
+      "applicability_validation": "CONDITIONAL_ONLY",
+      "data_types": [
+        "ordered_series"
+      ],
+      "uses": [
+        "DIAGNOSTIC"
+      ],
+      "conditions": "Block-size guidance only.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/Bootstrap.md",
+      "evidence": "manifests/phase04_manifest.json",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "Block-size guidance only."
+    },
+    "factor": {
+      "method_id": "factor",
+      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "dependencies": {
+        "alphalens-reloaded": "0.4.6"
+      },
+      "numeric_validation": "DESCRIPTIVE_VERIFIED",
+      "applicability_validation": "CONDITIONAL_ONLY",
+      "data_types": [
+        "pit_factor_labels"
+      ],
+      "uses": [
+        "DESCRIPTIVE"
+      ],
+      "conditions": "Point-in-time evidence and filter_zscore=None.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/Factor_Validation.md",
+      "evidence": "manifests/phase04_manifest.json",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "Point-in-time evidence and filter_zscore=None."
+    },
+    "portfolio": {
+      "method_id": "portfolio",
+      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "dependencies": {
+        "numpy": "1.26.4"
+      },
+      "numeric_validation": "DESCRIPTIVE_VERIFIED",
+      "applicability_validation": "CONDITIONAL_ONLY",
+      "data_types": [
+        "portfolio_snapshot"
+      ],
+      "uses": [
+        "DESCRIPTIVE"
+      ],
+      "conditions": "Static weights and covariance, independent portfolio run required.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/Portfolio_Audit.md",
+      "evidence": "manifests/phase04_manifest.json",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "Static weights and covariance, independent portfolio run required."
+    },
+    "robustness": {
+      "method_id": "robustness",
+      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "dependencies": {
+        "pandas": "2.2.3"
+      },
+      "numeric_validation": "DESCRIPTIVE_VERIFIED",
+      "applicability_validation": "CONDITIONAL_ONLY",
+      "data_types": [
+        "aligned_scenarios"
+      ],
+      "uses": [
+        "DIAGNOSTIC"
+      ],
+      "conditions": "Predeclared scenarios and common periods.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/Out_of_Sample.md",
+      "evidence": "manifests/phase04_manifest.json",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "Predeclared scenarios and common periods."
+    },
+    "romanowolf_general": {
+      "method_id": "romanowolf_general",
+      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "dependencies": {},
+      "numeric_validation": "NOT_VERIFIED",
+      "applicability_validation": "NOT_VERIFIED",
+      "data_types": [
+        "hypothesis_family"
+      ],
+      "uses": [],
+      "conditions": "General implementation not integrated.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/Multiple_Testing.md",
+      "evidence": "manifests/phase04_manifest.json",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "General implementation not integrated."
+    },
+    "official_factoranalyse_execution": {
+      "method_id": "official_factoranalyse_execution",
+      "implementation_version": "08d3205d45a535d9ae619fb33e723554e6ceb333",
+      "dependencies": {},
+      "numeric_validation": "NOT_VERIFIED",
+      "applicability_validation": "NOT_VERIFIED",
+      "data_types": [
+        "native_factor_report"
+      ],
+      "uses": [],
+      "conditions": "Official full template still unverified.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/Factor_Validation.md",
+      "evidence": "manifests/phase04_manifest.json",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "Official full template still unverified."
+    }
+  }
+}

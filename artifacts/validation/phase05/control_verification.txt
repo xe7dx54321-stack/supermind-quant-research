@@ -1,0 +1,24 @@
+阶段 05 控制验证记录
+日期 2026-12-03（Asia/Shanghai）
+
+P0 首轮闸门
+.venv/bin/python -m pytest -q tests/unit/test_phase05_admission.py
+其他控制工程接入前 13 passed
+
+交付验证
+.venv/bin/python -m pytest -q
+89 passed
+.venv/bin/python -m pytest -q tests/unit/test_phase05_admission.py tests/unit/test_phase05_control.py
+33 passed，其中准入 15 项，控制流程 18 项
+.venv/bin/python -m pip check
+No broken requirements found.
+ruff check --select F control scripts/research_control.py tests/unit/test_phase05_admission.py tests/unit/test_phase05_control.py
+All checks passed!
+git diff --check
+无差异格式问题
+
+本机 CLI 冒烟
+test 初始化、启动、套接字身份检查点、备份、校验及新目录恢复成功。
+多角色端到端使用合成 UID。实际套接字测试校验本机 UID 识别以及角色伪装请求拒绝。
+产物和账本采用临时目录，验证用策略、保留样本和回执均为合成。
+真实远端调用次数 0。生产正式准入和生产保留样本读出关闭。
