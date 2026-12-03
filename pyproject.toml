@@ -13,6 +13,7 @@ dependencies = [
     "arch==7.2.0",
     "alphalens-reloaded==0.4.6",
     "empyrical-reloaded==0.7.3",
+    "quickjs==1.19.4",
 ]
 [project.optional-dependencies]
 test = ["pytest==8.4.2"]

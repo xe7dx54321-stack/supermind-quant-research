@@ -282,6 +282,8 @@ def check_submission(record, index, task):
     for field in ("experiment_ids", "result_ids", "native_backtest_ids"):
         if set(record[field]) != set(candidate[field]):
             yield f"{field} differs from the frozen candidate"
+    if record.get("evidence_scope") != candidate.get("evidence_scope"):
+        yield "submission evidence scope differs from the frozen candidate"
     if any(record[field] != candidate[field] for field in ("code_version", "config_version")):
         yield "submission versions differ from those of the frozen candidate"
     if record["final_test_definition_ref"] != task["sample_policy"]["final_test"]["definition_ref"]:

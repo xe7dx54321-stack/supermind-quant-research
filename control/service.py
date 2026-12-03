@@ -10,7 +10,7 @@ from pathlib import Path
 import sqlite3
 
 from audit.contracts_v11 import check_record
-from control import admission, confirmation_registry, ledger, qualification, store
+from control import admission, confirmation_registry, dynamic, ledger, qualification, store
 from control.canonical import (
     ControlError,
     canonical,
@@ -31,6 +31,7 @@ ACTIONS = {
     "FINAL_DISCLOSE": "AUDIT",
     "EXECUTE_REVIEWED_NATIVE": "RESEARCH",
     "ADMIT_TEST": "COMMANDER",
+    dynamic.ACTION: "RESEARCH",
 }
 RESOURCE_COLUMNS = (
     "hypotheses",
@@ -64,6 +65,7 @@ TERMINAL = {"SUCCEEDED", "FAILED", "CANCELLED"}
 READ_ONLY = {"checkpoint", "status", "qualification_status"}
 SCOPES = {
     "SIMULATED": "synthetic",
+    dynamic.RECIPE: dynamic.SCOPE,
     "NATIVE_SMOKE_FIXED": "stock:000001.SZ:2023-01-03:2023-02-10",
 }
 
@@ -310,11 +312,12 @@ class Service:
                 "FINAL_DISCLOSE",
                 "EXECUTE_REVIEWED_NATIVE",
                 "ADMIT_TEST",
+                dynamic.ACTION,
             }
             and scope == "*"
         ):
             raise ControlError("sensitive permissions require an exact scope")
-        if action == "ADMIT_TEST" and self.namespace != "test":
+        if action in {"ADMIT_TEST", dynamic.ACTION} and self.namespace != "test":
             raise ControlError("test release cannot apply to production")
         end = timestamp(expires_at)
         if end <= timestamp(now()):
@@ -690,6 +693,13 @@ class Service:
         status = ledger.state(db, "attempt", attempt_id)
         if status not in TERMINAL:
             raise ControlError("experiment outcome needs a settled execution")
+        specific = db.execute(
+            "SELECT payload FROM events WHERE action='DYNAMIC_EVALUATION' AND entity=? "
+            "AND json_extract(payload,'$.attempt_id')=?",
+            (experiment, attempt_id),
+        ).fetchone()
+        if specific:
+            status = json.loads(specific["payload"])["status"]
         run = db.execute(
             "SELECT run_id FROM remote_runs WHERE attempt_id=?", (attempt_id,)
         ).fetchone()
@@ -984,7 +994,8 @@ class Service:
         ]
 
     def reserve(
-        self, db, actor, task_id, request_id, experiment_ids, recipe, scope, resources
+        self, db, actor, task_id, request_id, experiment_ids, recipe, scope, resources,
+        sample_id=None,
     ):
         self.permitted(db, actor, task_id, "RESEARCH")
         identifier(request_id)
@@ -992,6 +1003,13 @@ class Service:
             raise ControlError("unknown recipe or unauthorized data scope")
         if recipe == "SIMULATED" and self.namespace != "test":
             raise ControlError("mock execution is restricted to the test namespace")
+        if recipe == dynamic.RECIPE:
+            if self.namespace != "test":
+                raise ControlError("dynamic provider execution awaits verified independent permissions")
+            self.permitted(db, actor, task_id, dynamic.ACTION, scope)
+            identifier(sample_id)
+        elif sample_id is not None:
+            raise ControlError("only dynamic research binds an input sample here")
         if recipe == "NATIVE_SMOKE_FIXED":
             if self.namespace != "production" or len(experiment_ids) != 1:
                 raise ControlError(
@@ -1000,6 +1018,8 @@ class Service:
             self.permitted(db, actor, task_id, "EXECUTE_REVIEWED_NATIVE", scope)
         amounts = quantities(resources, REMOTE_RESOURCES)
         minima = {"remote_runs": 1, "backtests": 0, "compute_seconds": 1}
+        if recipe == dynamic.RECIPE:
+            minima["remote_runs"] = 0
         if recipe == "NATIVE_SMOKE_FIXED":
             minima.update(
                 remote_runs=2,
@@ -1025,6 +1045,7 @@ class Service:
                 scope=scope,
                 resources=resources,
                 actor=actor["id"],
+                **({"sample_id": sample_id} if sample_id is not None else {}),
             )
         )
         previous = db.execute(
@@ -1139,6 +1160,10 @@ class Service:
             hold = ledger.resource_state(db, task_id, key)
             if value > hold["remaining"]:
                 return self.stop_if_exhausted(db, actor, task_id, key, hold)
+        manifest = (
+            dynamic.manifest(self, db, actor, task_id, sample_id, experiment_ids, amounts)
+            if recipe == dynamic.RECIPE else None
+        )
         attempt = new_id("exec")
         db.execute(
             "INSERT INTO attempts VALUES(?,?,?,?,?,?,?,?)",
@@ -1176,6 +1201,8 @@ class Service:
                 scope=scope,
             ),
         )
+        if manifest is not None:
+            ledger.event(db, actor["id"], "DYNAMIC_MANIFEST", attempt, manifest)
         return {"attempt_id": attempt, "state": "RESERVED", "duplicate": False}
 
     @staticmethod
@@ -1456,6 +1483,11 @@ class Service:
                     )
                 ],
             }
+            if item["recipe"] == dynamic.RECIPE:
+                manifest = db.execute(
+                    "SELECT payload FROM events WHERE entity=? AND action='DYNAMIC_MANIFEST'", (key,)
+                ).fetchone()
+                attempts[key]["locked_inputs"] = json.loads(manifest["payload"]) if manifest else None
         artifacts = [
             dict(item)
             for item in db.execute(
@@ -1579,6 +1611,12 @@ class Service:
             "EXPERIMENT_INDEX",
             "NATIVE_BACKTEST",
         }
+        local = payload.get("evidence_scope") == "LOCAL_TECHNICAL"
+        if local:
+            if self.namespace != "test" or payload["native_backtest_ids"]:
+                raise ControlError("local research evidence cannot claim a native or production run")
+            needed.remove("NATIVE_BACKTEST")
+            needed.add("OTHER")
         if task_record["schema_version"] == "1.1":
             needed.remove("EXPERIMENT_INDEX")
         if any(
@@ -1589,6 +1627,7 @@ class Service:
             raise ControlError("freeze is missing required evidence roles")
         file_manifest = []
         native_files = set()
+        local_proof = False
         for item in files:
             artifact = self.artifact(db, item["artifact_id"], task)
             if artifact["visibility"] != "RESEARCH":
@@ -1619,10 +1658,25 @@ class Service:
                 if artifact["purpose"] != purpose or not artifact["attempt_id"]:
                     raise ControlError("native evidence must be captured by the broker")
                 native_files.add(artifact["attempt_id"])
+            if local and item["role"] == "OTHER" and artifact["purpose"] == "dynamic-synthetic-result":
+                verified = db.execute(
+                    "SELECT 1 FROM events e JOIN records r ON r.id=e.entity "
+                    "JOIN attempts a ON a.id=json_extract(e.payload,'$.attempt_id') "
+                    "WHERE e.action='DYNAMIC_EVALUATION' AND r.task_id=? AND a.recipe=? "
+                    "AND json_extract(e.payload,'$.artifact_id')=? "
+                    "AND json_extract(e.payload,'$.status')='SUCCEEDED' "
+                    "AND json_extract(r.body,'$.subject_id')=? AND json_extract(r.body,'$.code_version')=? "
+                    "AND json_extract(r.body,'$.config_version')=?",
+                    (task, dynamic.RECIPE, artifact["id"], payload["subject_id"],
+                     payload["code_version"], payload["config_version"]),
+                ).fetchone()
+                local_proof |= bool(verified)
             file_manifest.append(
                 {"role": item["role"], "path": str(path), "sha256": artifact["sha256"]}
             )
         experiments, results, complete = self.task_history(db, task)
+        if local and not local_proof:
+            raise ControlError("local technical freeze requires successful broker evaluation evidence")
         if (
             not complete
             or set(payload["experiment_ids"]) != experiments
@@ -1775,6 +1829,8 @@ class Service:
         self.permitted(db, actor, task, "RESEARCH")
         candidate = payload["candidate_id"]
         _, frozen = ledger.record(db, candidate, "candidate", task_id=task)
+        if payload.get("evidence_scope") != frozen.get("evidence_scope"):
+            raise ControlError("submission evidence scope differs from the freeze")
         if (
             payload["status"] != "SUBMITTED"
             or ledger.state(db, "candidate", candidate) != "FROZEN"
@@ -2270,6 +2326,8 @@ class Service:
         process = self.permitted(db, actor, task, "AUDIT")
         cand = snap["candidate_id"]
         row, frozen = ledger.record(db, cand, "candidate", task_id=task)
+        if frozen.get("evidence_scope") == "LOCAL_TECHNICAL":
+            raise ControlError("local technical candidates use the V1.1 technical review path")
         sub, submitted = ledger.record(
             db, snap["submission_id"], "audit_submission", task_id=task
         )
@@ -2931,6 +2989,7 @@ class Service:
         """Commit the single claim before execution; uncertainty leaves all holds in place."""
         if scenario is not None and scenario not in {"SUCCEEDED", "FAILED", "UNKNOWN"}:
             raise ControlError("unknown synthetic scenario")
+        evaluation_status = {}
         with ledger.transaction(self.db) as db:
             ledger.require_active(db, self.db)
             actor = self.actor(db, uid)
@@ -2963,6 +3022,15 @@ class Service:
                     )
             elif self.namespace != "test":
                 raise ControlError("synthetic execution prohibited in production")
+            reserved = self.reservation(db, attempt_id)
+            if attempt["recipe"] == dynamic.RECIPE:
+                if scenario is not None:
+                    raise ControlError("dynamic outcomes are produced by the worker")
+                sample, locked, job = dynamic.load_job(self, db, actor, attempt, reserved)
+                self.sample_event(
+                    db, actor, sample["id"], "RESEARCH_READ", f"dynamic {attempt_id}",
+                    auth=locked["authorization_id"],
+                )
             ledger.transition(
                 db,
                 actor["id"],
@@ -2972,7 +3040,6 @@ class Service:
                 "STARTED",
                 "dispatch claimed once",
             )
-            reserved = self.reservation(db, attempt_id)
         if attempt["recipe"] == "SIMULATED":
             execution = scenario or "SUCCEEDED"
             raw = {
@@ -2986,6 +3053,9 @@ class Service:
                 "data_units": 0,
             }
             remote_id = new_id("simrun") if execution == "SUCCEEDED" else None
+        elif attempt["recipe"] == dynamic.RECIPE:
+            execution, raw, actual, evaluation_status = dynamic.execute(job, locked, reserved)
+            remote_id = None
         else:
             from control.remote import run_native
 
@@ -3054,6 +3124,7 @@ class Service:
                 purpose = (
                     ("native-export" if name in EXPORTS else "native-receipt")
                     if attempt["recipe"] == "NATIVE_SMOKE_FIXED"
+                    else "dynamic-synthetic-result" if attempt["recipe"] == dynamic.RECIPE
                     else "synthetic-run"
                 )
                 item = self.store_artifact(
@@ -3095,6 +3166,13 @@ class Service:
                     "artifacts": artifacts,
                     "remote_id": remote_id,
                 }
+            for experiment, status in evaluation_status.items():
+                ledger.event(
+                    db, actor["id"], "DYNAMIC_EVALUATION", experiment, {
+                        "attempt_id": attempt_id, "status": status,
+                        "artifact_id": artifacts[f"{experiment}.json"],
+                    },
+                )
             verdict = self.settle(
                 db,
                 actor,
@@ -3105,4 +3183,7 @@ class Service:
                 "bounded worker finished",
                 remote_id,
             )
-            return {**verdict, "artifacts": artifacts, "remote_id": remote_id}
+            return {
+                **verdict, "artifacts": artifacts, "remote_id": remote_id,
+                **({"evaluations": evaluation_status} if evaluation_status else {}),
+            }

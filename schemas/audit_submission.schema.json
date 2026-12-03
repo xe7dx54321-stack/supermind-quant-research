@@ -175,6 +175,9 @@
     },
     "independent_review_required": {
       "const": true
+    },
+    "evidence_scope": {
+      "const": "LOCAL_TECHNICAL"
     }
   },
   "required": [
@@ -261,17 +264,42 @@
             },
             "minItems": 1,
             "uniqueItems": true
-          },
-          "native_backtest_ids": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "\\S"
-            },
-            "minItems": 1,
-            "uniqueItems": true
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "evidence_scope"
+              ],
+              "properties": {
+                "evidence_scope": {
+                  "const": "LOCAL_TECHNICAL"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "native_backtest_ids": {
+                  "maxItems": 0
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "native_backtest_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              }
+            }
+          }
+        ]
       }
     }
   ]

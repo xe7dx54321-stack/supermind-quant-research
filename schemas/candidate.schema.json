@@ -162,6 +162,9 @@
       },
       "minItems": 0,
       "uniqueItems": true
+    },
+    "evidence_scope": {
+      "const": "LOCAL_TECHNICAL"
     }
   },
   "required": [
@@ -246,15 +249,6 @@
             "minItems": 1,
             "uniqueItems": true
           },
-          "native_backtest_ids": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "\\S"
-            },
-            "minItems": 1,
-            "uniqueItems": true
-          },
           "file_manifest": {
             "type": "array",
             "items": {
@@ -310,22 +304,68 @@
                     "role"
                   ]
                 }
-              },
-              {
-                "contains": {
-                  "properties": {
-                    "role": {
-                      "const": "NATIVE_BACKTEST"
-                    }
-                  },
-                  "required": [
-                    "role"
-                  ]
-                }
               }
             ]
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "evidence_scope"
+              ],
+              "properties": {
+                "evidence_scope": {
+                  "const": "LOCAL_TECHNICAL"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "native_backtest_ids": {
+                  "maxItems": 0
+                },
+                "file_manifest": {
+                  "contains": {
+                    "properties": {
+                      "role": {
+                        "const": "OTHER"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "native_backtest_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "file_manifest": {
+                  "contains": {
+                    "properties": {
+                      "role": {
+                        "const": "NATIVE_BACKTEST"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
       }
     }
   ]

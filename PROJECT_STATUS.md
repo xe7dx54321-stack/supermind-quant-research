@@ -7,7 +7,7 @@
 | 03 | 独立审计方法论 | ACCEPTED |
 | 04 | 研究及审计工具集成 | ACCEPTED |
 | 05 | 实验管理与Agent协作 | ACCEPTED |
-| 06 | 全流程验收及红队测试 | NOT_STARTED |
+| 06 | 全流程验收及红队测试 | IN_PROGRESS |
 | 07 | 首轮自主策略研究 | NOT_STARTED |
 | 08 | 多策略组合研究 | NOT_STARTED |
 | 09 | 控制台及长期运营 | NOT_STARTED |
@@ -22,4 +22,4 @@
 
 阶段 02–05 文件级联合独立验收已完成并正式通过，阶段 05 基础建设结项。最终验收基准为 `7a79be65ec37ec8d2161a67644cc3b8807bdf08c`，Git Tree 为 `f78eef494282c6b43041a10eeeaa58923bc810a5`。[最终验收意见](reports/Phase02-05_项目指挥官最终联合验收意见.md) · [联合验收追踪](reports/Joint_Review_Final_Traceability.md)
 
-真实动态研究执行、生产隔离及统计适用性保留在联合验收遗留事项总表。生产正式策略准入和生产最终样本释放继续关闭，生产统计回执及 S1 真实预测快照保持 OPEN。HAC、IC HAC 及当前区块 Bootstrap 保持 NUMERIC_ONLY。阶段 06 为 NOT_STARTED，等待 06A 正式开发指令。[遗留事项总表](reports/Joint_Review_Open_Items.md) · [阶段 06 建设与验收方案](protocols/Phase06_Implementation_and_Acceptance_Plan.md)
+真实动态研究执行、生产隔离及统计适用性保留在联合验收遗留事项总表。生产正式策略准入和生产最终样本释放继续关闭，生产统计回执及 S1 真实预测快照保持 OPEN。HAC、IC HAC 及当前区块 Bootstrap 保持 NUMERIC_ONLY。指挥官已授权阶段 06 全部四个专项，当前为 IN_PROGRESS。[遗留事项总表](reports/Joint_Review_Open_Items.md) · [阶段 06 建设与验收方案](protocols/Phase06_Implementation_and_Acceptance_Plan.md)
