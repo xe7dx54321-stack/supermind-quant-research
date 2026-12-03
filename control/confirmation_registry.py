@@ -121,3 +121,29 @@ def reserve_family(db, actor_id, family, sample, sample_sha):
         raise ControlError("campaign error budget exhausted")
     ledger.event(db, actor_id, "CONFIRMATION_FAMILY_RESERVED", identity, family)
     return {"family_sha256": digest(family), "duplicate": False}
+
+
+def register_holm(db, actor_id, family_id, claims, direction, raw_members):
+    from audit.holm_family import recompute_holm
+
+    row = db.execute("SELECT payload FROM events WHERE action='CONFIRMATION_FAMILY_RESERVED' AND entity=?",
+                     (family_id,)).fetchone()
+    if not row:
+        raise ControlError("authoritative family reservation required before Holm recomputation")
+    family = json.loads(row["payload"])
+    claim_map = {}
+    for claim in claims:
+        check_record(claim, "statistical_claim_v11")
+        claim_map[claim["claim_id"]] = claim
+    if len(claim_map) != len(claims) or set(claim_map) != {m["claim_id"] for m in family["family_members"]}:
+        raise ControlError("claim records must match all reserved Holm members")
+    result = recompute_holm(family, claim_map, direction, raw_members)
+    sealed = {"result":result,"trusted_sha256":digest(result)}
+    key = f"{family_id}/{direction}"
+    previous = db.execute("SELECT payload FROM events WHERE action='CONFIRMATION_HOLM' AND entity=?",(key,)).fetchone()
+    if previous:
+        if json.loads(previous["payload"]) != sealed:
+            raise ControlError("Holm direction already has a different authoritative family result")
+        return sealed
+    ledger.event(db,actor_id,"CONFIRMATION_HOLM",key,sealed)
+    return sealed

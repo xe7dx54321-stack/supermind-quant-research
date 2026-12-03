@@ -147,6 +147,7 @@ class Service:
             "invalidate_qualification": self.invalidate_qualification,
             "register_confirmation_campaign": self.register_confirmation_campaign,
             "reserve_confirmation_family": self.reserve_confirmation_family,
+            "register_confirmation_holm": self.register_confirmation_holm,
         }
         if operation not in methods or not isinstance(arguments, dict):
             raise ControlError("unknown broker operation")
@@ -1361,6 +1362,12 @@ class Service:
             sample,
             artifact["sha256"],
         )
+
+    def register_confirmation_holm(self, db, actor, family_id, claims, direction, raw_members):
+        self.role(actor, "COMMANDER")
+        if self.namespace != "test":
+            raise ControlError("Holm family recomputation is limited to synthetic verification")
+        return confirmation_registry.register_holm(db, actor["id"], family_id, claims, direction, raw_members)
 
     def register_sample(
         self,

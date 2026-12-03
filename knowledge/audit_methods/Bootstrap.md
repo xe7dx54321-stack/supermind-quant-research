@@ -47,3 +47,5 @@ arch.bootstrap.StationaryBootstrap、CircularBlockBootstrap、MovingBlockBootstr
 ## 阶段 04 实测
 
 三类块及同步配对的数值对照通过。240 期 AR(1) 百分位区间 undercoverage 在独立种子敏感性中仍可见。当前区块区间为 NUMERIC_ONLY，仅供描述或诊断。多个块长或其他诊断一致也不能支持正式确认。 [能力矩阵](Tool_Capability_Phase04.md) · [验收报告](../../reports/Phase04_研究及审计工具集成验收报告.md)
+
+联审 03 保留 三类时间区块的同步抽样与不利覆盖证据。区间本身仍为 NUMERIC_ONLY。Fixed-b、studentized 块等仅列为[后续校准](../../protocols/Statistical_Calibration_Plan.md)候选。

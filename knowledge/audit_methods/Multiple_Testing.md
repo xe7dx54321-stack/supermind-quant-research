@@ -45,3 +45,5 @@ statsmodels.stats.multitest.multipletests 支持 holm、fdr_bh、fdr_by。Romano
 A5 确认性路径依 [政策](../../protocols/Audit_Policy.md)，探索 FDR 结果只支持进一步研究。族或统计输入不足时按独立预注册备选或 INCONCLUSIVE。
 
 V1.1 按预登记确认性候选、假设和终点确定 Holm 族。开发搜索史单独保留，独立最终样本的单一锁定假设可作为单成员族。同一研究活动按批次预占总错误率。缺失、错经济边界或未经验证的边际 p 值不能通过 Holm 获得有效确认性证据。[V1.1 政策](../../protocols/Audit_Policy_V1.1.md)
+
+联审 03 的完整 Holm 复算按确认性家族、端点和 PASS/FAIL 方向核对所有边际 p、经济边界、原始回执摘要和错误预算。合成台账每个家族方向只允许一个结果。同一成员报告的 p 必须匹配该结果。真实 p 值验真继续 OPEN。

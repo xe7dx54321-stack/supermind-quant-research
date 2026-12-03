@@ -3,6 +3,8 @@ policy_version: "1.0"
 design_defaults:
   fwer: 0.05
   target_power: 0.80
+
+# Local execution support only. Formal use permissions come from method_capabilities_v1.json.
 methods:
   native_nav: DESCRIPTIVE_VERIFIED
   describe: DESCRIPTIVE_VERIFIED
@@ -18,5 +20,6 @@ methods:
   factor: DESCRIPTIVE_VERIFIED
   portfolio: DESCRIPTIVE_VERIFIED
   robustness: DESCRIPTIVE_VERIFIED
+  walk_forward: DIAGNOSTIC_VERIFIED
   romanowolf_general: NOT_VERIFIED
   official_factoranalyse_execution: NOT_VERIFIED

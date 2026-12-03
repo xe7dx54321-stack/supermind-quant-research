@@ -17,3 +17,7 @@ JSON/YAML 运行请求的 files 列出证据 ID、相对路径及 SHA256。jobs_
 FORMAL_TOOLS 模式要求 plan_id 和完整 research_ids，检查审计计划的 tool_plan 等于 `sha256:<jobs 文件摘要>`，冻结候选、任务、提交及原始文件须通过旧契约和字节校验。统计方法须与已锁定计划一致。可选 review_ids 是阶段 03 独立签发的检查、证据与报告。只有该组经旧契约及证据核对后才采用三维结果。未核实方法禁止正式确认性通过，NUMERIC_ONLY 允许求数但不足以独立形成确认性 PASS。
 
 TECHNICAL_SMOKE 使用预登记的单策略、代码及原生导出，保留真实模拟成交和净值。执行完成且样本不足时输出 PENDING_EVIDENCE。所有接口只读原始证据，报告路径须新建。账户与交易由 SuperMind 原生回测提供。
+
+联审 03 的 V1.0 Runner 历史入口检查矩阵与工具配置的共同用途，正式工具任务要求 job 绑定数据摘要、适用的最低观察数，输出独立摘要和方法用途。V1.0 独立审阅历史可以保留正确性否决。统计 PASS 或 FAIL 需要另行获得可信 V1.1 实际回执。V1.1 合成 Holm 使用族、方向及完整原始成员向量独立复算。[V1.1 执行边界](../AUDIT_V1.1.md)
+
+逐期净超额优势可在 SPA job 的 economic_claim 中提交估计量 MEAN_PERIOD_NET_EXCESS、period_return 单位、SUPERIORITY、有来源的基准及经济下界。可用兼容 V1.1 主张结构，Runner 仍只输出技术或诊断结果。因子标签合同随已哈希输入附日历版本、开/收盘相位、价格口径与价格/日历摘要。Walk-forward 可附完整事件时间和冻结时点作为诊断。历史无验证来源的标签继续标为外部未验证。

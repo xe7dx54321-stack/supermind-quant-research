@@ -47,3 +47,5 @@ statsmodels OLS 加 cov_hac 或 cov_type=HAC。先对齐再复核 Bartlett 部�
 ## 阶段 04 实测
 
 Bartlett 截距手算及回归系数对照通过。240 期 AR(1) 测试发现若干指定带宽对应实际拒绝率高于 5%。当前 HAC 与 IC HAC 为 NUMERIC_ONLY，仅供描述或诊断。联合其他诊断结果仍不能作为确认性证据。 [能力矩阵](Tool_Capability_Phase04.md) · [验收报告](../../reports/Phase04_研究及审计工具集成验收报告.md)
+
+联审 03 确认带标签回归行序必须一致，禁止直接混合有标签与无标签输入。纯数组结果仅作数值对照。独立 2000 次 AR(1) 复现标准误偏低及覆盖不足，保持 NUMERIC_ONLY。见[数值对照](../../reports/Joint03_独立数值对照报告.md)。

@@ -11,6 +11,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from control.admission import load_matrix
+from control.canonical import digest
 from audit.adapters.evidence import EvidenceError, candidate_matrix, day_index, file_hash, native_evidence, verify_files
 from audit.statistics import base, factors, performance, resampling, selection, temporal
 from scripts.validate_research_contract import FORMAT, read_record, validate as validate_research
@@ -29,7 +31,7 @@ MEASURES = {
     "blocks": resampling.recommended_blocks, "bootstrap": resampling.bootstrap_returns,
     "spa_stepm": resampling.family_comparison, "psr_dsr": selection.sharpe_selection,
     "pbo": selection.cscv, "factor": factors.evaluate_factor, "portfolio": performance.portfolio_risk,
-    "robustness": temporal.robustness,
+    "robustness": temporal.robustness, "walk_forward": temporal.validate_walk_forward,
 }
 
 
@@ -66,7 +68,12 @@ def args_for(method, path):
             if len(rf) != len(returns) or not meta.get("risk_free_source"):
                 raise EvidenceError("DSR requires registered risk-free return units and provenance")
             returns = returns.sub(rf, axis=0)
-        return ([returns, benchmark] if method == "spa_stepm" else [returns]), {"family": family, "family_ref": meta["family_ref"]}
+        options = {"family":family,"family_ref":meta["family_ref"]}
+        if method == "psr_dsr":
+            options["family_experiments"] = experiments
+        if method == "spa_stepm":
+            options["benchmark_id"] = meta.get("benchmark_id")
+        return ([returns, benchmark] if method == "spa_stepm" else [returns]), options
     if method in {"describe", "hac", "ic_hac", "bootstrap"}:
         index = day_index([row["date"] for row in frame], meta["expected_dates"])
         x = pd.DataFrame(frame, index=index)
@@ -77,7 +84,9 @@ def args_for(method, path):
             return [y, x[meta["regressors"]]], {}
         return [y], {}
     if method == "factor":
-        return [pd.DataFrame(frame)], {}
+        return [pd.DataFrame(frame)], {"label_contract":meta.get("label_contract")}
+    if method == "walk_forward":
+        return [data["fold"]], {key:data[key] for key in ("calendar","events","milestones")}
     if method == "native_nav":
         x = pd.DataFrame(frame)
         day_index(x["date"], meta["expected_dates"])
@@ -90,9 +99,11 @@ def args_for(method, path):
         frame = pd.DataFrame(frame, index=index)
         values = frame[meta["ordered_columns"]]
         if method == "portfolio":
-            return [values, pd.Series(meta["weights"]).reindex(values.columns)], {}
+            return [values, pd.Series(meta["weights"])], {}
         if method == "robustness":
-            return [values], {"regime_labels": frame["regime"]}
+            return [values], {"regime_labels":frame["regime"],
+                              "regime_available_at":frame.get("regime_available_at"),
+                              "regime_rule_ref":meta.get("regime_rule_ref")}
         return [values], {}
     if method == "holm":
         return [frame], {}
@@ -219,19 +230,60 @@ def _apply_review(result, files, request, plan, root, settings):
         for entry in manifests[0][0]["entries"]
     ]
     verify_files(root, evidence_entries)
-    specs = {item["check_key"]: item for item in plan["planned_checks"]}
-    for check, _ in by_kind.get("audit_check", []):
-        if check["status"] not in {"PASS", "FAIL"}:
-            continue
-        job = next((row for row in result["jobs"] if row["check_key"] == check["check_key"]), None)
-        if job and job["execution_status"] != "SUCCEEDED":
-            raise EvidenceError("review claims definitive result for a failed or unsupported job")
-        if check["status"] == "PASS" and specs[check["check_key"]]["statistical_design"]:
-            if job is None or settings["methods"].get(job["method"]) != "REFERENCE_VERIFIED":
-                raise EvidenceError("confirmation requires a successfully executed reference-verified method")
-    result["dimensions"], result["disposition"] = review["dimensions"], review["disposition"]
-    result["checks"] = [check for check, _ in by_kind["audit_check"]]
+    accepted = legacy_review_checks(plan, [check for check, _ in by_kind["audit_check"]], result["jobs"])
+    result["checks"] = accepted
     result["review_source"] = review["id"]
+    # V1.0 may carry verified correctness rejection, but never grant eligibility.
+    if any(check["dimension"] == "CORRECTNESS" and check["status"] == "FAIL" for check in accepted):
+        result["dimensions"]["CORRECTNESS"] = "FAIL"
+        result["disposition"] = "REJECTED"
+
+
+def legacy_review_checks(plan, checks, jobs):
+    specs = {item["check_key"]: item for item in plan["planned_checks"]}
+    by_key = {row["check_key"]:row for row in jobs}
+    accepted = []
+    for check in checks:
+        spec = specs[check["check_key"]]
+        job = by_key.get(check["check_key"])
+        # Tool output, including favorable Holm/SPA values, cannot replace a V1.1 witnessed result.
+        definitive = check["status"] in {"PASS","FAIL"}
+        if definitive and (spec["statistical_design"] or job or check["dimension"] == "VALIDITY"):
+            check = {**check,"status":"INCONCLUSIVE",
+                     "reason":"V1.0 runner has no independently bound V1.1 statistical receipt"}
+        accepted.append(check)
+    return accepted
+
+
+def effective_tool_scope(method, settings, matrix):
+    configured = settings["methods"].get(method, "NOT_VERIFIED")
+    entry = matrix["methods"].get(method, {})
+    verified = entry.get("numeric_validation","NOT_VERIFIED")
+    scopes = {configured, verified}
+    if not entry.get("uses") or scopes - {
+        "NOT_VERIFIED", "NUMERIC_ONLY", "PLANNING_ONLY", "DESCRIPTIVE_VERIFIED",
+        "DIAGNOSTIC_VERIFIED", "REFERENCE_VERIFIED",
+    }:
+        return "NOT_VERIFIED"
+    if configured == verified:
+        return verified
+    if "PLANNING_ONLY" in scopes and "NUMERIC_ONLY" in scopes:
+        return "NOT_VERIFIED"
+    for restriction in ("NOT_VERIFIED","NUMERIC_ONLY","PLANNING_ONLY","DESCRIPTIVE_VERIFIED","DIAGNOSTIC_VERIFIED"):
+        if restriction in scopes:
+            return restriction
+    return "NOT_VERIFIED"
+
+
+def observation_count(method, args):
+    if method in {"holm","power","walk_forward"}:
+        return None
+    if method == "factor":
+        return args[0].loc[args[0]["eligibility"] & args[0]["forward_return"].notna()
+                           & args[0]["factor_value"].notna(),"observation_at"].nunique()
+    if method == "native_nav":
+        return len(args[0])-1
+    return len(args[0])
 
 
 def run(root, request, settings):
@@ -249,9 +301,12 @@ def run(root, request, settings):
                    for module, dimension in DIMENSIONS.items()],
     }
     try:
-        if request["policy_version"] != settings["policy_version"]:
+        matrix = load_matrix()
+        if request["policy_version"] != settings["policy_version"] or request["policy_version"] != matrix["policy_version"]:
             raise EvidenceError("policy version mismatch")
         files = verify_files(root, request["files"])
+        result["method_matrix_sha256"] = digest(matrix)
+        result["production_receipt"] = "OPEN"
         result["input_sha256"] = {entry["id"]: entry["sha256"] for entry in request["files"]}
         job_path = files[request["jobs_id"]]
         job_spec = read_record(job_path)
@@ -295,11 +350,19 @@ def run(root, request, settings):
             method = job["method"]
             row = {"check_key": job["check_key"], "method": method, "parameters": job.get("parameters", {}),
                    "evidence_id": job.get("evidence_id")}
-            support = settings["methods"].get(method, "NOT_VERIFIED")
+            support = effective_tool_scope(method, settings, matrix)
             row["verification_scope"] = support
+            row["declared_method_scope"] = settings["methods"].get(method,"NOT_VERIFIED")
+            row["matrix_method_scope"] = matrix["methods"].get(method,{}).get("numeric_validation","NOT_VERIFIED")
+            row["policy_conflict"] = row["declared_method_scope"] != row["matrix_method_scope"]
+            row["confirmation_status"] = "NOT_AUTHORIZED_BY_RUNNER"
             try:
                 if support == "NOT_VERIFIED" or method not in MEASURES:
                     raise EvidenceError("method not verified for use")
+                dependencies = matrix["methods"][method]["dependencies"]
+                if any(result["software_versions"].get(pkg) != expected for pkg, expected in dependencies.items()):
+                    raise EvidenceError("installed dependency version differs from the capability matrix")
+
                 if method == "native_nav" and native is not None:
                     nav = native["series"]
                     args = [nav["date"], nav["nav"]]
@@ -313,10 +376,30 @@ def run(root, request, settings):
                     args, options = [active], {}
                 else:
                     source_file = files[job["evidence_id"]]
+                    if plan and not job.get("evidence_sha256"):
+                        raise EvidenceError("locked statistical input SHA256 is required")
                     if job.get("evidence_sha256") and job["evidence_sha256"] != file_hash(source_file):
                         raise EvidenceError("method input differs from the locked evidence digest")
                     args, options = args_for(method, source_file)
+                n = observation_count(method, args)
+                minimum = job.get("min_observations")
+                if n is not None:
+                    row["observations"] = n
+                    if (plan and minimum is None or minimum is not None and
+                            (type(minimum) is not int or minimum < 1 or n < minimum)):
+                        raise EvidenceError("sample shorter than the locked observation requirement, or requirement missing")
+                if plan and method in {"describe","hac","ic_hac","bootstrap","spa_stepm","psr_dsr","pbo","factor","native_nav","portfolio","robustness","blocks"}:
+                    meta = read_payload(source_file).get("metadata", {})
+                    if any(meta.get(key) is not None and meta[key] != row["parameters"].get(key)
+                           for key in ("frequency","overlap")):
+                        raise EvidenceError("locked frequency or overlap does not match recorded observations")
+                    row["sample_conventions"] = {key:meta.get(key,"UNATTESTED") for key in ("frequency","overlap")}
+                if method == "spa_stepm" and row["parameters"].get("economic_claim") is not None and not options["benchmark_id"]:
+                    raise EvidenceError("economic SPA claim requires bound benchmark identity")
                 stats = MEASURES[method](*args, **{**row["parameters"], **options})
+                if minimum is not None and method == "factor" and stats["n"] < minimum:
+                    raise EvidenceError("usable factor IC observations below locked sample requirement")
+                row["output_sha256"] = digest(json_safe(stats))
                 row.update(execution_status="SUCCEEDED", result=stats)
             except EvidenceError as exc:
                 row.update(execution_status="BLOCKED", audit_status="INCONCLUSIVE", reason=str(exc))

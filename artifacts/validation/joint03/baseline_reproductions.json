@@ -1,0 +1,33 @@
+{
+  "dsr_threshold": -0.03176188048566599,
+  "zero_sharpe_dsr": 0.6882962382377327,
+  "months_long_one_period_reaches_alphalens": true,
+  "forecast_cross_year": {
+    "value": null,
+    "target_fiscal_year": null,
+    "missing_reason": "DIFFERENT_FISCAL_YEAR"
+  },
+  "date_only_window": {
+    "train": [
+      "2023-01-02",
+      "2023-01-03",
+      "2023-01-04",
+      "2023-01-05"
+    ],
+    "selection": [
+      "2023-01-06",
+      "2023-01-09"
+    ],
+    "test": [
+      "2023-01-10",
+      "2023-01-11"
+    ]
+  },
+  "selection_label_end_not_checked": "2023-01-12",
+  "holms_inconsistent_claimed_pass": "PASS",
+  "holm_independent_adjusted": [
+    0.04,
+    0.04
+  ],
+  "mixed_regression_without_date_witness": 20
+}

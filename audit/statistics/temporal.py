@@ -1,6 +1,5 @@
 """Chronological window construction and comparable robustness evidence."""
 
-import numpy as np
 import pandas as pd
 
 from audit.adapters.evidence import EvidenceError, day_index, finite
@@ -73,7 +72,7 @@ def purge_and_embargo(train_events, test_events, *, calendar, embargo_sessions):
                                             for row in train_events if row["id"] in kept)}
 
 
-def robustness(returns, benchmark_id, *, frequency, scenario_registry, regime_labels):
+def robustness(returns, benchmark_id, *, frequency, scenario_registry, regime_labels, regime_available_at=None, regime_rule_ref=None):
     """Summarize pre-registered sensitivity, ablation and cost-stress results, without refitting."""
     if not isinstance(returns, pd.DataFrame) or benchmark_id not in returns:
         raise EvidenceError("labelled aligned return data and reference scenario required")
@@ -85,6 +84,15 @@ def robustness(returns, benchmark_id, *, frequency, scenario_registry, regime_la
         raise EvidenceError("complete pre-registered scenario mapping required")
     if not returns.index.equals(regime_labels.index) or regime_labels.isna().any():
         raise EvidenceError("regime labels must be pre-declared and aligned")
+    if regime_available_at is not None:
+        from audit.statistics.factors import parse_time
+        available = parse_time(regime_available_at,"regime available")
+        if len(available) != len(returns) or not regime_rule_ref:
+            raise EvidenceError("regime provenance and availability must align")
+        # Daily row labels represent decision sessions; same-session intraday derivation is not established.
+        decisions = returns.index.tz_localize("Asia/Shanghai") if returns.index.tz is None else returns.index
+        if (available > decisions).any():
+            raise EvidenceError("regime classification uses information after the observation")
     values = finite(returns, "robustness returns")
     if (values <= -1).any():
         raise EvidenceError("wealth requires simple returns greater than -100%")
@@ -99,6 +107,69 @@ def robustness(returns, benchmark_id, *, frequency, scenario_registry, regime_la
         "method": "registered paired robustness summaries", "frequency": frequency, "n": len(returns),
         "applicability": "DESCRIPTIVE", "dependence": "regime partitions are observed, not independent replicates",
         "scenario_types": scenario_registry,
+        "regime_evidence": "TIMING_CHECKED_DIAGNOSTIC" if regime_available_at is not None else "EX_POST_DESCRIPTIVE_ONLY",
         "full": summarize(returns), "annual": {int(year): summarize(frame) for year, frame in returns.groupby(returns.index.year)},
         "regimes": {name: summarize(frame) for name, frame in returns.groupby(regime_labels)},
     }
+
+
+def validate_walk_forward(fold, *, calendar, events, milestones, min_kept, overlap_action, scheme="WALK_FORWARD",
+                          timezone="Asia/Shanghai"):
+    """Validate closed label intervals and actual timestamps against one planned fold."""
+    from audit.statistics.factors import parse_time
+
+    if scheme == "CPCV":
+        return {"status": "INCONCLUSIVE", "causal": False, "reason": "CPCV_IS_NOT_STRICT_WALK_FORWARD"}
+    roles = ("train", "selection", "test")
+    if (scheme != "WALK_FORWARD" or overlap_action not in {"REJECT", "PURGE"}
+            or set(events) != set(roles) or set(min_kept) != set(roles)
+            or any(type(n) is not int or n < 1 for n in min_kept.values())):
+        raise EvidenceError("declare the split scheme, label handling and per-stage sample minima")
+    registered = day_index(calendar)
+    windows = {role: day_index(fold[role]) for role in roles}
+    if (any(not windows[role].isin(registered).all() for role in roles)
+            or not windows["train"][-1] < windows["selection"][0] <= windows["selection"][-1] < windows["test"][0]):
+        raise EvidenceError("walk-forward windows must be ordered and inside the verified calendar")
+    train_done, selection_done, frozen, tested = parse_time(
+        [milestones[name] for name in ("train_completed_at","selection_completed_at","frozen_at","test_started_at")],
+        "walk-forward milestones",
+    )
+    day = lambda ts: ts.tz_convert(timezone).tz_localize(None).normalize()
+    if not train_done <= selection_done <= frozen < tested or day(tested) != windows["test"][0]:
+        raise EvidenceError("model or strategy must freeze before the actual test start")
+    # Every closed label must mature before the first decision of the following phase.
+    identifiers = [row["id"] for role in roles for row in events[role]]
+    if len(set(identifiers)) != len(identifiers):
+        raise EvidenceError("walk-forward event IDs must be unique")
+    first_selection = min(parse_time([row["decision_at"] for row in events["selection"]], "selection decisions"), default=selection_done)
+    if train_done >= first_selection:
+        raise EvidenceError("training must finish before selection")
+    cuts = {"train": (train_done, first_selection), "selection": (selection_done, tested)}
+    kept = {role: [] for role in roles}
+    removed = []
+    for role in roles:
+        for row in events[role]:
+            decision, available, start, end, matured = parse_time(
+                [row[key] for key in ("decision_at","available_at","label_start","label_end","label_available_at")],
+                "walk-forward event",
+            )
+            if (day(decision) not in windows[role] or day(start) not in registered
+                    or day(end) not in registered or not available <= decision <= start <= end <= matured):
+                raise EvidenceError("event date, data availability or label chronology is invalid")
+            if role == "test":
+                if decision < tested:
+                    raise EvidenceError("test decision precedes actual test start")
+            else:
+                cutoff, next_stage = cuts[role]
+                if decision > cutoff:
+                    raise EvidenceError("phase decision occurred after completion")
+                if matured > cutoff or end >= next_stage:
+                    if overlap_action == "REJECT":
+                        raise EvidenceError(f"{role} label crosses its decision or the next phase")
+                    removed.append({"id": row["id"], "phase": role, "reason": "UNMATURED_OR_OVERLAPPING_LABEL"})
+                    continue
+            kept[role].append(row["id"])
+    sufficient = all(len(kept[role]) >= min_kept[role] for role in roles)
+    return {"status": "VALIDATED" if sufficient else "INCONCLUSIVE", "causal": sufficient,
+            "interval": "CLOSED", "kept": kept, "removed": removed,
+            "reason": None if sufficient else "INSUFFICIENT_AFTER_PURGE"}

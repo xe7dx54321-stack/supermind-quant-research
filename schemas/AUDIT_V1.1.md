@@ -23,3 +23,5 @@ V1.0 的 JSON Schema 和既有字段继续使用。V1.1 扩展以 `policy_versio
 控制入口 `register_confirmation_campaign` 和 `reserve_confirmation_family` 仅允许指挥官在测试命名空间调用。实际事件及配额按 SQLite 写事务登记供核对；保留样本一经预占，旧版合成读出也被拦截。既有活动按范围摘要、候选谱系及同代码/配置绑定。对语义等价但所有元数据均已改写的研究，仍需独立核验。每家族只支持一次预登记观察，预算已预占即持续占用。
 
 `audit.confirmation_rules.evaluate_plan` 是合成判定接口。样本实际输入、授权、执行事件、统计输出、匹配区间及全族 p 值可用性由可信执行见证输入。该见证在本轮由测试构造。CLI 只校验合同。任何新的生产回执解析、见证铸造及资格写入都须独立建设和验收。[J01 与 J02 回执边界](../reports/Joint02_方法论修订报告.md)
+
+联审 03 为 Holm 加入完整、按决策方向的原始成员束。成员绑定主张摘要、假设、端点、经济边界、方向、原始 p、原始回执摘要和适用证据。原始回执摘要不含下游校正值，避免自引用。结果绑定家族摘要、分配预算、校正值与拒绝集合。合成台账以 family/direction 固定一次结果，校验器复算并比对该结果，生产签发待建设。[统一实施清单](../protocols/Production_Statistical_Receipt_Implementation_Plan.md)

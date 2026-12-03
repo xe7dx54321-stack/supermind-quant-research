@@ -15,6 +15,7 @@ from audit.contracts_v11 import (
     check_record,
     inside,
 )
+from audit.holm_family import check_recomputed
 from control.admission import DIMENSIONS, method_confirmatory
 from control.canonical import ControlError, digest, timestamp
 
@@ -74,7 +75,16 @@ def validate_receipt(plan, item, family, claim, receipt, witness):
 
 
 def evaluate_endpoint(
-    plan, item, family, claim, receipt, witness, matrix, *, namespace
+    plan,
+    item,
+    family,
+    claim,
+    receipt,
+    witness,
+    matrix,
+    *,
+    namespace,
+    family_claims=None,
 ):
     """Return a check verdict for synthetic inputs. Production never advances here."""
     if namespace != "test" or not receipt or not witness:
@@ -118,6 +128,18 @@ def evaluate_endpoint(
         raise ControlError(
             "interval must have an ordered bound and contain the estimate"
         )
+    holm_rejections = {}
+    if family["multiplicity_method"] == "HOLM" and family_claims is not None:
+        sealed = witness.get("holm_adjudications", {})
+        for direction in ("pass", "fail"):
+            if measurement[f"{direction}_p"] is not None:
+                holm_rejections[direction] = check_recomputed(
+                    family,
+                    family_claims,
+                    receipt,
+                    direction,
+                    sealed.get(direction),
+                )
     within = (
         inside(estimate, boundary)
         and (boundary["lower"] is None or lo is not None and lo > boundary["lower"])
@@ -126,7 +148,9 @@ def evaluate_endpoint(
     outside = (
         boundary["lower"] is not None and hi is not None and hi < boundary["lower"]
     ) or (boundary["upper"] is not None and lo is not None and lo > boundary["upper"])
-    if within and supports_decision("pass", claim, family, measurement, witness):
+    if within and supports_decision(
+        "pass", claim, family, receipt, witness, holm_rejections
+    ):
         return "PASS"
     if (
         outside
@@ -135,32 +159,33 @@ def evaluate_endpoint(
             "fail",
             claim,
             family,
-            measurement,
+            receipt,
             witness,
+            holm_rejections,
         )
     ):
         return "FAIL"
     return PENDING
 
 
-def supports_decision(direction, claim, family, measurement, witness):
-    p_value = measurement[f"{direction}_p"]
+def supports_decision(direction, claim, family, receipt, witness, holm_rejections):
+    p_value = receipt["measurements"][f"{direction}_p"]
     budget = claim["alpha"][f"{direction}_alpha"]
     validated = witness.get("inference_verification", {}).get(direction, {})
     member_ids = {member["claim_id"] for member in family["family_members"]}
-    return (
-        bool(p_value)
+    if not (
+        p_value
         and budget > 0
-        and p_value["raw"] <= p_value["adjusted"] <= budget
-        and (
-            family["multiplicity_method"] != "SINGLE"
-            or p_value["raw"] == p_value["adjusted"]
-        )
+        and p_value["raw"] <= p_value["adjusted"]
         and validated.get("claim_sha256") == digest(claim)
         and validated.get("multiplicity_method") == family["multiplicity_method"]
         and validated.get("interval_alpha") == budget
         and validated.get("verified_marginals") == sorted(member_ids)
-    )
+    ):
+        return False
+    if family["multiplicity_method"] == "HOLM":
+        return holm_rejections.get(direction, False)
+    return p_value["raw"] == p_value["adjusted"] <= budget
 
 
 def evaluate_objectives(docket, actual_task_sha, evidence):
@@ -300,6 +325,7 @@ def evaluate_plan(
                 witnesses.get(key),
                 matrix,
                 namespace=namespace,
+                family_claims=by_claim,
             )
         elif kind == "OBJECTIVE_ASSESSMENT":
             results[key] = objectives["status"]

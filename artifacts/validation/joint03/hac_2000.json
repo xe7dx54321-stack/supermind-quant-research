@@ -1,0 +1,80 @@
+{
+  "seed": 20371203,
+  "time_n": 240,
+  "trials": 2000,
+  "rho": 0.65,
+  "alpha": 0.05,
+  "true_se": 0.18356081965087498,
+  "prespecified_bandwidths": [
+    4,
+    8,
+    16,
+    24
+  ],
+  "results": {
+    "known_ar1": {
+      "rejects": 107,
+      "trials": 2000,
+      "rate": 0.0535,
+      "wilson95": [
+        0.04446618753651598,
+        0.0642457356856429
+      ],
+      "mean_se_over_true": 1.0000000000000002,
+      "relative_se_bias": 2.220446049250313e-16
+    },
+    "hac_4": {
+      "rejects": 297,
+      "trials": 2000,
+      "rate": 0.1485,
+      "wilson95": [
+        0.1335898638544925,
+        0.16475782038422832
+      ],
+      "mean_se_over_true": 0.7605529966152327,
+      "relative_se_bias": -0.23944700338476732
+    },
+    "hac_8": {
+      "rejects": 227,
+      "trials": 2000,
+      "rate": 0.1135,
+      "wilson95": [
+        0.10033274067558608,
+        0.12814913687282248
+      ],
+      "mean_se_over_true": 0.8412828894960999,
+      "relative_se_bias": -0.15871711050390014
+    },
+    "hac_16": {
+      "rejects": 204,
+      "trials": 2000,
+      "rate": 0.102,
+      "wilson95": [
+        0.08948985374022952,
+        0.11603611589564783
+      ],
+      "mean_se_over_true": 0.8819302346663088,
+      "relative_se_bias": -0.11806976533369118
+    },
+    "hac_24": {
+      "rejects": 205,
+      "trials": 2000,
+      "rate": 0.1025,
+      "wilson95": [
+        0.08996025752458311,
+        0.11656379506401299
+      ],
+      "mean_se_over_true": 0.8843696134178045,
+      "relative_se_bias": -0.11563038658219549
+    }
+  },
+  "status": "NUMERIC_ONLY",
+  "environment": {
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "statsmodels": "0.14.4",
+    "pandas": "2.2.3"
+  }
+}

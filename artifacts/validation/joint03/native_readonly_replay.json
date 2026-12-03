@@ -1,0 +1,31 @@
+{
+  "source": "archived Phase04 local raw artifacts; no new native run",
+  "run_id": "6b10bf32c3900100c38604ec",
+  "reconciliation": {
+    "account_rows": 24,
+    "fees_cny": 11.443555,
+    "fills": 2,
+    "order_events": 6,
+    "orders": 2,
+    "price_csv_tolerance_cny": 5.0001e-05
+  },
+  "execution_status": "COMPLETED",
+  "disposition": "PENDING_EVIDENCE",
+  "jobs": [
+    {
+      "method": "native_nav",
+      "execution_status": "SUCCEEDED",
+      "reason": null
+    },
+    {
+      "method": "describe",
+      "execution_status": "SUCCEEDED",
+      "reason": null
+    },
+    {
+      "method": "hac",
+      "execution_status": "BLOCKED",
+      "reason": "native sample shorter than the recorded job requirement"
+    }
+  ]
+}

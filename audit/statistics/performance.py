@@ -1,7 +1,5 @@
 """Check native NAV metrics using Empyrical and independent return conventions."""
 
-from datetime import date
-
 import empyrical
 import numpy as np
 import pandas as pd
@@ -56,6 +54,11 @@ def review_nav(dates, nav, *, periods_per_year, frequency, benchmark_return=None
     if not cash_flows_absent:
         raise EvidenceError("cash-flow treatment must be documented before NAV ratios are computed")
     returns = levels[1:] / levels[:-1] - 1
+    if not np.isfinite(returns).all() or (returns <= -1).any():
+        raise EvidenceError("NAV ratios are outside finite representable simple returns")
+    for series in (benchmark_return,risk_free_return,observed_returns):
+        if isinstance(series,pd.Series) and isinstance(series.index,pd.DatetimeIndex) and not series.index.equals(index[1:]):
+            raise EvidenceError("dated return series do not match the NAV observation window")
     if observed_returns is not None:
         supplied = vector(observed_returns, "supplied period returns", len(returns))
         if len(supplied) != len(returns) or not np.allclose(supplied, returns, rtol=1e-8, atol=1e-10):
@@ -71,7 +74,11 @@ def review_nav(dates, nav, *, periods_per_year, frequency, benchmark_return=None
     independent_dd = float((levels / np.maximum.accumulate(levels) - 1).min())
     if not np.isclose(dd, independent_dd, atol=1e-12):
         raise EvidenceError("reference drawdown implementations disagree")
+    if benchmark is not None and (benchmark <= -1).any():
+        raise EvidenceError("benchmark wealth requires valid simple returns")
     active = None if benchmark is None else returns - benchmark
+    strategy_wealth = levels[-1]/levels[0]
+    benchmark_wealth = np.prod(1+benchmark) if benchmark is not None else None
     excess = None if risk_free is None else returns - risk_free
     sharpe = float(empyrical.sharpe_ratio(excess, annualization=periods_per_year))         if excess is not None and excess.std(ddof=1) > 0 else None
     lo_value = lo_sharpe(excess, periods=periods_per_year, lags=lo_lags)         if sharpe is not None and lo_lags is not None else None
@@ -81,7 +88,13 @@ def review_nav(dates, nav, *, periods_per_year, frequency, benchmark_return=None
         "dependence": "conventional Sharpe/IR use square-root scaling; Lo result is separate",
         "lo_lags": lo_lags, "start": index[0].date().isoformat(), "end": index[-1].date().isoformat(),
         "elapsed_years_act_3652425": years, "cumulative_return": float(empyrical.cum_returns_final(returns)),
-        "cagr_calendar": float((levels[-1] / levels[0]) ** (1 / years) - 1),
+        "cagr_calendar": float(strategy_wealth ** (1 / years) - 1),
+        "periods_based_annual_return": float(empyrical.annual_return(returns, annualization=periods_per_year)),
+        "nav_anchor": {"date": index[0].date().isoformat(), "value": float(levels[0])},
+        "return_basis": "reported NAV; gross return not inferred from net NAV",
+        "cumulative_return_difference": float(strategy_wealth-benchmark_wealth) if benchmark is not None else None,
+        "relative_wealth_return": float(strategy_wealth/benchmark_wealth-1) if benchmark is not None else None,
+        "compounded_active_period_returns": float(np.prod(1+active)-1) if active is not None and (active>-1).all() else None,
         "annual_volatility": float(empyrical.annual_volatility(returns, annualization=periods_per_year)),
         "sharpe_conventional": sharpe, "sharpe_lo": lo_value, "max_drawdown": dd,
         "drawdown_duration": max_drawdown_duration(levels, index),
@@ -113,6 +126,7 @@ def portfolio_risk(returns, weights, *, frequency, estimator_source):
     return {
         "method": "sample covariance Euler volatility contribution", "frequency": frequency, "n": len(values),
         "applicability": "DESCRIPTIVE", "source": estimator_source,
+        "evidence_scope": "STATIC_WEIGHTS_NOT_NATIVE_PORTFOLIO_PERFORMANCE",
         "dependence": "observed contemporaneous covariance; no annualizing assumption applied",
         "weights": weights.to_dict(), "weight_gross": float(absolute.sum()), "weight_net": float(w.sum()),
         "concentration_hhi_abs": float(np.square(absolute / absolute.sum()).sum()),

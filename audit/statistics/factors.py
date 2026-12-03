@@ -1,6 +1,8 @@
 """Alphalens adapter for point-in-time, pre-labelled factor evidence."""
 
-import math
+from datetime import date
+from numbers import Real
+from control.canonical import digest
 
 import alphalens
 import numpy as np
@@ -10,34 +12,81 @@ from scipy.stats import pearsonr, spearmanr
 from audit.adapters.evidence import EvidenceError
 
 
-def earnings_revision(old, new, *, min_abs_baseline, policy_ref):
-    """Compare firm/year, even when the same fiscal year changed from FY2 to FY1."""
+def earnings_revision(old, new, *, min_abs_baseline, policy_ref, decision_at=None,
+                      fiscal_mapping=None, max_age_days=None, sign_rule="POSITIVE_ONLY"):
+    """Separate provider target year, snapshot date, and decision-time availability."""
     if not policy_ref or not np.isfinite(min_abs_baseline) or min_abs_baseline <= 0:
         raise EvidenceError("a positive pre-registered denominator guard is required")
+    if sign_rule not in {"POSITIVE_ONLY", "SIGNED_CHANGE_OVER_ABS_BASE"}:
+        raise EvidenceError("unknown preregistered forecast sign rule")
+    if max_age_days is not None and (type(max_age_days) is not int or max_age_days < 0):
+        raise EvidenceError("forecast max age must be a nonnegative day count")
+    for key in ("security_id", "metric_id", "currency", "unit"):
+        if not old.get(key) or old[key] != new.get(key):
+            raise EvidenceError("forecasts require the same security, indicator, currency and unit")
+    previous, following = parse_time([old["available_at"], new["available_at"]], "forecast availability")
+    chronology = [date.fromisoformat(row["snapshot_date"]) if row.get("snapshot_date") else None for row in (old,new)]
+    if previous >= following or all(chronology) and chronology[0] >= chronology[1]:
+        raise EvidenceError("forecast snapshots and publication must be chronological")
+    for row, day, published in zip((old,new), chronology, (previous,following)):
+        if day and day > published.tz_convert("Asia/Shanghai").date():
+            raise EvidenceError("forecast availability precedes its snapshot")
+        captured = row.get("captured_at")
+        if captured is not None and parse_time([captured], "capture time")[0] < published:
+            raise EvidenceError("forecast capture precedes publication")
+    mapping_ref = None
+    if fiscal_mapping is not None:
+        if (fiscal_mapping.get("basis") != "SNAPSHOT_DATE" or not fiscal_mapping.get("dictionary_ref")
+                or not fiscal_mapping.get("version") or set(fiscal_mapping.get("offsets", {})) != {"FY1","FY2"}
+                or any(type(offset) is not int for offset in fiscal_mapping["offsets"].values())):
+            raise EvidenceError("fiscal mapping requires a versioned provider snapshot rule")
+        mapping_ref = {"dictionary_ref": fiscal_mapping["dictionary_ref"], "version": fiscal_mapping["version"],
+                       "basis": "SNAPSHOT_DATE"}
 
-    def target(row):
-        if row["slot"] not in {"FY1", "FY2"}:
-            raise EvidenceError("unrecognized official expectation slot")
-        timestamp = pd.Timestamp(row["available_at"])
-        if timestamp.tzinfo is None or pd.isna(timestamp):
-            raise EvidenceError("forecast publication must have an explicit time zone")
-        fiscal_year = timestamp.tz_convert("Asia/Shanghai").year + int(row["slot"] == "FY2")
-        if row.get("target_fiscal_year", fiscal_year) != fiscal_year:
-            raise EvidenceError("target fiscal year does not match the registered dictionary mapping")
-        return timestamp, fiscal_year
+    def answer(reason, year=None, value=None, provenance=None):
+        return {"value": value, "target_fiscal_year": year, "missing_reason": reason,
+                "target_year_provenance": provenance or mapping_ref, "sign_rule": sign_rule}
 
-    prev_time, old_year = target(old)
-    next_time, new_year = target(new)
-    if old["security_id"] != new["security_id"] or prev_time >= next_time or old["unit"] != new["unit"]:
-        raise EvidenceError("earnings revision requires one security, unit and chronological snapshots")
+    if decision_at is None:
+        return answer("UNKNOWN_DECISION_TIME")
+    decision = parse_time([decision_at], "strategy decision")[0]
+    if following > decision:
+        return answer("FORECAST_NOT_YET_AVAILABLE")
+    if max_age_days is None:
+        return answer("UNKNOWN_FRESHNESS_RULE")
+    asof = decision.tz_convert("Asia/Shanghai").date()
+    if all(chronology) and any((asof-day).days > max_age_days for day in chronology):
+        return answer("STALE_FORECAST")
+    if not all(chronology):
+        return answer("UNKNOWN_SNAPSHOT_DATE")
+
+    def target(row, snapshot):
+        explicit = row.get("target_fiscal_year")
+        reference = row.get("target_year_ref")
+        if explicit is not None:
+            version = row.get("target_year_version")
+            if type(explicit) is int and 1900 <= explicit <= 2200 and reference and version:
+                return explicit, {"basis": "EXPLICIT_PROVIDER_FIELD", "dictionary_ref": reference, "version": version}
+            return None, None
+        if mapping_ref is None or row.get("slot") not in fiscal_mapping["offsets"]:
+            return None, None
+        return snapshot.year + fiscal_mapping["offsets"][row["slot"]], mapping_ref
+
+    old_year, old_ref = target(old, chronology[0])
+    new_year, new_ref = target(new, chronology[1])
+    if old_year is None or new_year is None:
+        return answer("UNKNOWN_TARGET_FISCAL_YEAR")
+    provenance = {"old": old_ref, "new": new_ref}
     if old_year != new_year:
-        return {"value": None, "target_fiscal_year": None, "missing_reason": "DIFFERENT_FISCAL_YEAR"}
+        return answer("DIFFERENT_FISCAL_YEAR", provenance=provenance)
     first, last = old["value"], new["value"]
-    if first is None or last is None or not np.isfinite([first, last]).all():
-        return {"value": None, "target_fiscal_year": old_year, "missing_reason": "MISSING_FORECAST"}
+    if any(isinstance(value, bool) or not isinstance(value, Real) or not np.isfinite(value) for value in (first,last)):
+        return answer("MISSING_FORECAST", old_year, provenance=provenance)
     if abs(first) < min_abs_baseline:
-        return {"value": None, "target_fiscal_year": old_year, "missing_reason": "NEAR_ZERO_BASELINE"}
-    return {"value": (last - first) / abs(first), "target_fiscal_year": old_year, "missing_reason": None}
+        return answer("NEAR_ZERO_BASELINE", old_year, provenance=provenance)
+    if sign_rule == "POSITIVE_ONLY" and (first < 0 or last <= 0):
+        return answer("NON_POSITIVE_FORECAST", old_year, provenance=provenance)
+    return answer(None, old_year, (last-first)/abs(first), provenance)
 
 
 def parse_time(values, name):
@@ -72,6 +121,63 @@ NEEDED = set(TIME_COLUMNS) | {
 }
 
 
+def verify_forward_labels(panel, holding_period, contract):
+    """Check exact sessions and prices without deriving a trading calendar from label dates."""
+    if contract is None:
+        return {"status": "EXTERNAL_LABELS_UNVERIFIED", "formal_factor_evidence": False}
+    basis = contract["basis"]
+    templates = {"OPEN_TO_CLOSE": ("open", "close"), "OPEN_TO_OPEN": ("open", "open"),
+                 "CLOSE_TO_CLOSE": ("close", "close")}
+    if basis not in templates or (basis == "OPEN_TO_CLOSE" and holding_period != 1):
+        raise EvidenceError("unsupported or inconsistent factor holding-period definition")
+    sessions = contract["sessions"]
+    prices = contract["prices"]
+    if (not contract.get("calendar_version") or not contract.get("price_basis")
+            or not contract.get("price_source_ref") or not contract.get("label_source_ref")
+            or contract.get("calendar_sha256") != digest(sessions)
+            or contract.get("prices_sha256") != digest(prices)):
+        raise EvidenceError("factor calendar, price basis and source digests are required")
+    opens = parse_time([row["open"] for row in sessions], "session open")
+    closes = parse_time([row["close"] for row in sessions], "session close")
+    if (not opens.is_unique or not closes.is_unique or not opens.is_monotonic_increasing
+            or not closes.is_monotonic_increasing or (opens >= closes).any()
+            or (closes[:-1] >= opens[1:]).any()):
+        raise EvidenceError("factor calendar sessions overlap or are not ordered")
+    maps = {"open":opens, "close":closes}
+    start_phase, end_phase = templates[basis]
+    left = maps[start_phase].get_indexer(panel["forward_return_start"])
+    right = maps[end_phase].get_indexer(panel["forward_return_end"])
+    expected_gap = 0 if basis == "OPEN_TO_CLOSE" else holding_period
+    if (left < 0).any() or (right < 0).any() or not np.all(right-left == expected_gap):
+        raise EvidenceError("factor label endpoints violate the registered holding periods or phases")
+    price_map = {}
+    for row, stamp in zip(prices, parse_time([row["timestamp"] for row in prices], "price")):
+        key = (row["security_id"], stamp)
+        value = row["price"]
+        if key in price_map or stamp not in opens and stamp not in closes:
+            raise EvidenceError("duplicate factor price or price outside an identified phase")
+        if not isinstance(value, Real) or isinstance(value,bool) or not np.isfinite(value) or value <= 0:
+            raise EvidenceError("invalid factor price; implicit filling is prohibited")
+        price_map[key] = value
+    source_labels = []
+    for row in panel.itertuples(index=False):
+        start, end = row.forward_return_start, row.forward_return_end
+        first, final = price_map.get((row.security_id,start)), price_map.get((row.security_id,end))
+        supplied = row.forward_return
+        if pd.notna(supplied) and (first is None or final is None or not np.isclose(
+            supplied, final/first-1, rtol=1e-10, atol=1e-12,
+        )):
+            raise EvidenceError("precomputed return differs from exact independent prices or lacks an endpoint")
+        source_labels.append([row.security_id,row.factor_id,start.isoformat(),end.isoformat(),
+                              None if pd.isna(supplied) else float(supplied)])
+    return {"status": "RECOMPUTED_WITH_DECLARED_PRICES", "formal_factor_evidence": False,
+            "basis": basis, "holding_period": holding_period, "calendar_version": contract["calendar_version"],
+            "calendar_sha256": contract["calendar_sha256"], "prices_sha256": contract["prices_sha256"],
+            "labels_sha256":digest(sorted(source_labels,key=lambda row: (row[0],row[1],row[2]))),
+            "price_basis":contract["price_basis"],"price_source_ref":contract["price_source_ref"],
+            "label_source_ref":contract["label_source_ref"]}
+
+
 def _frame_as_records(frame):
     return frame.astype(object).where(frame.notna(), None).reset_index().to_dict(orient="records")
 
@@ -87,7 +193,7 @@ def _ic_by_group(frame):
 
 
 def evaluate_factor(table, *, holding_period, quantiles, frequency, neutralization,
-                    dictionary_ref, label_basis, redundancy_columns=()):
+                    dictionary_ref, label_basis, redundancy_columns=(), label_contract=None):
     if not NEEDED <= set(table) or table.empty or not dictionary_ref or not label_basis:
         raise EvidenceError("factor evidence, dictionary and exact label definition are required")
     if type(holding_period) is not int or holding_period < 1 or type(quantiles) is not int or quantiles < 2:
@@ -110,6 +216,7 @@ def evaluate_factor(table, *, holding_period, quantiles, frequency, neutralizati
     missing = panel["factor_value"].isna() | panel["forward_return"].isna() | ~panel["eligibility"]
     if panel.loc[missing, "missing_reason"].fillna("").str.strip().eq("").any():
         raise EvidenceError("missing/ineligible factor records require reasons")
+    label_verification = verify_forward_labels(panel, holding_period, label_contract)
     eligible = panel.loc[panel["eligibility"] & panel["factor_value"].notna()].copy()
     if eligible.empty:
         raise EvidenceError("no point-in-time eligible factor observations")
@@ -122,8 +229,16 @@ def evaluate_factor(table, *, holding_period, quantiles, frequency, neutralizati
     group = eligible.groupby("observation_at")["factor"]
     eligible["factor_quantile"] = np.ceil(quantiles * group.rank(method="average") / group.transform("size")).astype(int)
     valid = eligible.loc[eligible["forward_return"].notna()].copy()
+    coverage = {"universe_rows":len(panel),"initial_eligible_rows":int(panel["eligibility"].sum()),
+                "valid_factor_rows":int(panel["factor_value"].notna().sum()),"eligible_factor_rows":len(eligible),
+                "grouped_rows":len(eligible),"missing_group_returns":len(eligible)-len(valid),"evaluation_rows":len(valid),
+                "factor_fraction":len(eligible)/len(panel),"evaluation_fraction":len(valid)/len(panel),
+                "reasons":panel.loc[missing,"missing_reason"].value_counts().to_dict()}
+    membership = eligible[["observation_at","security_id","factor_quantile"]].to_dict(orient="records")
     if valid.empty:
-        raise EvidenceError("no tradable forward returns for factor evaluation")
+        return {"method":"point-in-time factor grouping","applicability":"DIAGNOSTIC","n":0,
+                "status":"INCONCLUSIVE","reason":"NO_VALID_FORWARD_LABELS","coverage":coverage,
+                "membership":membership,"label_verification":label_verification,"group_returns":[]}
     valid["label"] = valid["forward_return"]
     panel_for_alf = valid.rename(columns={"observation_at": "date", "security_id": "asset", "industry": "group"})
     panel_for_alf = panel_for_alf.set_index(["date", "asset"]).sort_index()
@@ -186,10 +301,9 @@ def evaluate_factor(table, *, holding_period, quantiles, frequency, neutralizati
         "parameters": {"quantiles": quantiles, "ties": "ceil(Q * cross-sectional average rank / N), preserving ties",
                        "neutralization": neutralization, "filter_zscore": None, "label_basis": label_basis,
                        "dictionary_ref": dictionary_ref},
-        "coverage": {"universe_rows": len(panel), "eligible_factor_rows": len(eligible), "evaluation_rows": len(valid),
-                     "factor_fraction": len(eligible) / len(panel), "evaluation_fraction": len(valid) / len(panel),
-                     "reasons": panel.loc[missing, "missing_reason"].value_counts().to_dict()},
-        "membership": eligible[["observation_at", "security_id", "factor_quantile"]].to_dict(orient="records"),
+        "label_verification": label_verification,
+        "group_returns_scope": "theoretical complete-case evaluation; omitted realized labels are not tradable-performance evidence",
+        "coverage": coverage, "membership": membership,
         "pearson_ic": dated_pearson, "rank_ic": rank_ic.to_dict(),
         "rank_icir_per_period": float(rank_ic.mean() / ic_std) if np.isfinite(ic_std) and ic_std > 0 else None,
         "pearson_icir_per_period": float(pearson_values.mean() / pearson_std) if np.isfinite(pearson_std) and pearson_std > 0 else None,

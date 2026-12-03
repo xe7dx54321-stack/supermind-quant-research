@@ -1,0 +1,146 @@
+{
+  "seed": 20361203,
+  "reps": 399,
+  "time_n": 240,
+  "rho": 0.65,
+  "alpha": 0.05,
+  "true_se_mean": 0.183560819650875,
+  "initial_undercoverage_followup": true,
+  "size_estimates": {
+    "known_ar1": {
+      "rejects": 39,
+      "trials": 800,
+      "rate": 0.04875,
+      "wilson95": [
+        0.03586441780162572,
+        0.06594851797399691
+      ]
+    },
+    "hac_4": {
+      "rejects": 104,
+      "trials": 800,
+      "rate": 0.13,
+      "wilson95": [
+        0.10845258053217376,
+        0.15508378786002652
+      ]
+    },
+    "hac_8": {
+      "rejects": 78,
+      "trials": 800,
+      "rate": 0.0975,
+      "wilson95": [
+        0.07882711251857821,
+        0.120019882826991
+      ]
+    },
+    "hac_16": {
+      "rejects": 72,
+      "trials": 800,
+      "rate": 0.09,
+      "wilson95": [
+        0.07207897276080309,
+        0.11183970572785125
+      ]
+    },
+    "hac_24": {
+      "rejects": 86,
+      "trials": 800,
+      "rate": 0.1075,
+      "wilson95": [
+        0.08788102147694286,
+        0.1308703963445128
+      ]
+    }
+  },
+  "mean_hac_se_over_true": {
+    "4": 0.7603025767906901,
+    "8": 0.8420375102916944,
+    "16": 0.8825684696792675,
+    "24": 0.8844099450267973
+  },
+  "bootstrap_percentile_size_estimates": {
+    "StationaryBootstrap_6": {
+      "rejects": 23,
+      "trials": 160,
+      "rate": 0.14375,
+      "wilson95": [
+        0.09773668245365616,
+        0.20646873160604132
+      ]
+    },
+    "StationaryBootstrap_12": {
+      "rejects": 23,
+      "trials": 160,
+      "rate": 0.14375,
+      "wilson95": [
+        0.09773668245365616,
+        0.20646873160604132
+      ]
+    },
+    "StationaryBootstrap_24": {
+      "rejects": 23,
+      "trials": 160,
+      "rate": 0.14375,
+      "wilson95": [
+        0.09773668245365616,
+        0.20646873160604132
+      ]
+    },
+    "CircularBlockBootstrap_6": {
+      "rejects": 26,
+      "trials": 160,
+      "rate": 0.1625,
+      "wilson95": [
+        0.11337365160907037,
+        0.22745253013169564
+      ]
+    },
+    "CircularBlockBootstrap_12": {
+      "rejects": 20,
+      "trials": 160,
+      "rate": 0.125,
+      "wilson95": [
+        0.08239453584444192,
+        0.18519011053418696
+      ]
+    },
+    "CircularBlockBootstrap_24": {
+      "rejects": 18,
+      "trials": 160,
+      "rate": 0.1125,
+      "wilson95": [
+        0.07235633854421358,
+        0.17081446271370296
+      ]
+    },
+    "MovingBlockBootstrap_6": {
+      "rejects": 22,
+      "trials": 160,
+      "rate": 0.1375,
+      "wilson95": [
+        0.09258754865124481,
+        0.19941094284809646
+      ]
+    },
+    "MovingBlockBootstrap_12": {
+      "rejects": 19,
+      "trials": 160,
+      "rate": 0.11875,
+      "wilson95": [
+        0.07735486800592348,
+        0.17802285581234925
+      ]
+    },
+    "MovingBlockBootstrap_24": {
+      "rejects": 20,
+      "trials": 160,
+      "rate": 0.125,
+      "wilson95": [
+        0.08239453584444192,
+        0.18519011053418696
+      ]
+    }
+  },
+  "limitation": "fixed stress test, not a basis for choosing audit bandwidth or guessing a universal correction"
+}

@@ -53,8 +53,15 @@ def hac_regression(y, regressors=None, *, frequency, maxlags, overlap, alpha, al
                    null_effect=0.0, kernel="bartlett", small_sample=True, use_t=False,
                    dependence_justified=False):
     """OLS intercept or factor regression. Test the intercept versus the registered effect."""
-    if isinstance(y, pd.Series) and isinstance(regressors, pd.DataFrame) and not y.index.equals(regressors.index):
-        raise EvidenceError("return and regressor indices differ")
+    labelled_outcome = isinstance(y, pd.Series)
+    if labelled_outcome and (not y.index.is_unique or not y.index.is_monotonic_increasing):
+        raise EvidenceError("return indices must be ordered and unique")
+    if regressors is not None:
+        labelled_regressors = isinstance(regressors, pd.DataFrame)
+        if labelled_outcome != labelled_regressors:
+            raise EvidenceError("mixed labelled and positional regression inputs cannot establish date alignment")
+        if labelled_outcome and not y.index.equals(regressors.index):
+            raise EvidenceError("return and regressor indices differ")
     y = vector(y, "outcome", 4)
     n = len(y)
     check_probability(alpha, "alpha")
@@ -99,13 +106,15 @@ def hac_regression(y, regressors=None, *, frequency, maxlags, overlap, alpha, al
         p_value = distribution.cdf(statistic)
         interval = [None, fit.params[0] + distribution.ppf(1 - alpha) * fit.bse[0]]
     return {
-        "method": "statsmodels.OLS-HAC", "applicability": "CONDITIONAL", "frequency": frequency, "n": n,
+        "method": "statsmodels.OLS-HAC", "verification_scope": "NUMERIC_ONLY", "applicability": "CONDITIONAL", "frequency": frequency, "n": n,
         "dependence": "equal sampling intervals and weak dependence must be supported by the evidence",
         "parameters": {"maxlags": maxlags, "overlap": overlap, "kernel": kernel,
                        "small_sample": small_sample, "use_t": use_t, "alternative": direction,
                        "alpha": alpha, "null_effect": null_effect},
         "coefficients": dict(zip(names, fit.params.tolist())),
         "standard_errors": dict(zip(names, fit.bse.tolist())),
+        "input_alignment": "LABELLED" if labelled_outcome else "POSITIONAL_NUMERIC_ONLY",
+        "covariance": {name: dict(zip(names, line)) for name, line in zip(names, fit.cov_params().tolist())},
         "coefficient_p_two_sided": dict(zip(names, fit.pvalues.tolist())),
         "coefficient_intervals_two_sided": dict(zip(names, fit.conf_int(alpha=alpha).tolist())),
         "statistic": statistic, "p_value": float(p_value),

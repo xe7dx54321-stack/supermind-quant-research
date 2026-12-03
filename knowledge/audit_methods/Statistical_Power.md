@@ -45,3 +45,5 @@ statsmodels.stats.power 作 IID 手算复核，HAC/ARCH 用于依赖感知的规
 A3/A4/A7 审计记录预定样本规则和目标，缺少有效信息或效应区间未定位时 INCONCLUSIVE，观察候选不得纳入合格库。
 
 V1.1 以效应边界至设计备择的距离事前规划功效，默认目标 0.80。通过、反证与未确定均依预登记区间和匹配误差判断，观察后功效不能补足样本或改变结论。[V1.1 经济边界](../../protocols/Audit_Policy_V1.1.md)
+
+联审 03 的非零经济边界和单侧功效独立数值通过。HAC 当前覆盖不足，考虑依赖的规划不能把经验标准误修正当作审核批准。见[校准设计](../../protocols/Statistical_Calibration_Plan.md)。

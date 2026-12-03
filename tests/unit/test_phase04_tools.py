@@ -57,23 +57,29 @@ def test_t02_factor_references_and_official_layout():
 
 
 def forecasts(value=100):
-    previous = dict(security_id="X",unit="CNY",slot="FY2",available_at="2022-12-30T08:00:00+08:00",value=value)
-    current = {**previous,"slot":"FY1","available_at":"2023-01-03T08:00:00+08:00","value":120}
+    previous = dict(security_id="X",metric_id="profit",currency="CNY",unit="CNY",slot="FY2",snapshot_date="2022-12-30",available_at="2022-12-30T08:00:00+08:00",value=value)
+    current = {**previous,"slot":"FY1","snapshot_date":"2023-01-03","available_at":"2023-01-03T08:00:00+08:00","value":120}
     return previous, current
 
 
 def test_t03_fiscal_year():
     old, new = forecasts()
-    result = factors.earnings_revision(old, new, min_abs_baseline=1.0, policy_ref="test")
-    assert result == {"value": 0.2, "target_fiscal_year": 2023, "missing_reason": None}
+    result = factors.earnings_revision(old, new, min_abs_baseline=1.0, policy_ref="test",
+        decision_at="2023-01-03T09:30:00+08:00", max_age_days=30,
+        fiscal_mapping={"basis":"SNAPSHOT_DATE","offsets":{"FY1":0,"FY2":1},"version":"synthetic-1","dictionary_ref":"fixture"})
+    assert {key: result[key] for key in ("value", "target_fiscal_year", "missing_reason")} == {"value": 0.2, "target_fiscal_year": 2023, "missing_reason": None}
     new["slot"] = "FY2"
-    assert factors.earnings_revision(old, new, min_abs_baseline=1.0, policy_ref="test")["missing_reason"] == "DIFFERENT_FISCAL_YEAR"
+    assert factors.earnings_revision(old, new, min_abs_baseline=1.0, policy_ref="test",
+        decision_at="2023-01-03T09:30:00+08:00", max_age_days=30,
+        fiscal_mapping={"basis":"SNAPSHOT_DATE","offsets":{"FY1":0,"FY2":1},"version":"synthetic-1","dictionary_ref":"fixture"})["missing_reason"] == "DIFFERENT_FISCAL_YEAR"
 
 
 @pytest.mark.parametrize("value, reason", [(1e-6, "NEAR_ZERO_BASELINE"), (None, "MISSING_FORECAST")])
 def test_t04_denominator_and_missing(value, reason):
     old, new = forecasts(value)
-    result = factors.earnings_revision(old, new, min_abs_baseline=1.0, policy_ref="test")
+    result = factors.earnings_revision(old, new, min_abs_baseline=1.0, policy_ref="test",
+        decision_at="2023-01-03T09:30:00+08:00", max_age_days=30,
+        fiscal_mapping={"basis":"SNAPSHOT_DATE","offsets":{"FY1":0,"FY2":1},"version":"synthetic-1","dictionary_ref":"fixture"})
     assert result["value"] is None
     assert result["missing_reason"] == reason
 
@@ -181,7 +187,7 @@ def test_t12_psr_and_dsr_reference():
     gamma = 0.5772156649015329
     floor = math.sqrt(variance) * ((1-gamma)*normal.inv_cdf(1-1/10) + gamma*normal.inv_cdf(1-1/(10*math.e)))
     reference = normal.cdf((sr-floor)*math.sqrt(n-1)/math.sqrt(1-skew*sr+(kurtosis-1)*sr*sr/4))
-    assert selection.expected_max_sharpe(variance,10) == pytest.approx(floor, abs=1e-13)
+    assert selection.expected_max_sharpe(variance,10,version=selection.LEGACY_APPROXIMATION) == pytest.approx(floor, abs=1e-13)
     assert selection.psr_from_moments(sr,n,skew,kurtosis,floor) == pytest.approx(reference,abs=1e-13)
     assert selection.psr_from_moments(0.1,100,0.0,3.0,0.1) == 0.5
     assert selection.expected_max_sharpe(0.2,1) == 0.0
@@ -330,9 +336,10 @@ def test_formal_structure_and_numeric_jobs_do_not_self_approve(tmp_path):
     dates = day_keys(12)
     records = {"data":{"metadata":{"expected_dates":dates,"outcome_column":"return_net"},
                        "rows":[{"date":date,"return_net":float(i/1000)} for i,date in enumerate(dates)]}}
-    save("data", records)
+    data_sha = save("data", records)
     job_sha = save("jobs", {"jobs":[{"check_key":"akey-a4","method":"describe",
-                                   "evidence_id":"data","parameters":{"frequency":"DAILY"}}]})
+                                   "evidence_id":"data","evidence_sha256":data_sha,"min_observations":4,
+                                   "parameters":{"frequency":"DAILY"}}]})
     plan = read_record(ROOT/"tests/fixtures/audit/plan.yaml")
     # Exercise formal structure only; both people and all research inputs are synthetic.
     plan.update(purpose="INDEPENDENT_AUDIT",snapshot=snapshot,tool_plan=f"sha256:{job_sha}")

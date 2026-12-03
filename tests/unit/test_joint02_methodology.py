@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from audit.confirmation_rules import evaluate_objectives, evaluate_plan
+from audit.holm_family import raw_receipt_sha, recompute_holm
 from audit.contracts_v11 import check_plan, check_record
 from control import ledger
 from control.admission import load_matrix
@@ -272,6 +273,9 @@ class Review:
         receipt = self.receipt
         receipt["confirmation_family_sha256"] = digest(self.family)
         receipt["claim_sha256"] = digest(self.claims[0])
+        if self.family["multiplicity_method"] == "HOLM":
+            # At these fixtures the other endpoints have p=.50; Holm doubles the smaller p.
+            receipt["measurements"]["pass_p"]["adjusted"] = 2 * receipt["measurements"]["pass_p"]["raw"]
         receipt["output_sha256"] = digest(receipt["measurements"])
         receipt["plan_sha256"] = digest(self.plan)
         for fact in self.facts.values():
@@ -313,6 +317,21 @@ class Review:
             }
             for direction in ("pass", "fail")
         }
+
+        if self.family["multiplicity_method"] == "HOLM":
+            rows = []
+            for member, claim in zip(self.family["family_members"], self.claims):
+                first = claim["claim_id"] == self.claims[0]["claim_id"]
+                rows.append({
+                    "claim_id":claim["claim_id"], "claim_sha256":member["claim_sha256"],
+                    "hypothesis_id":claim["hypothesis_id"], "endpoint_id":claim["endpoint_id"],
+                    "effect_boundary":claim["effect_boundary"],"hypothesis_direction":claim["hypothesis_direction"],
+                    "marginal_verified":True,
+                    "raw_receipt_sha256":raw_receipt_sha(receipt,"pass") if first else digest("second synthetic raw receipt"),
+                    "raw_p":receipt["measurements"]["pass_p"]["raw"] if first else .50,
+                })
+            result = recompute_holm(self.family, {c["claim_id"]:c for c in self.claims}, "pass", rows)
+            self.witness["holm_adjudications"] = {"pass":{"result":result,"trusted_sha256":digest(result)}}
 
     def add_endpoint(self, *, same_candidate):
         candidate = (

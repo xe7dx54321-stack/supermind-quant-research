@@ -348,6 +348,42 @@
       "approvals": [],
       "policy_version": "1.0",
       "open_limits": "Official full template still unverified."
+    },
+    "walk_forward": {
+      "method_id": "walk_forward",
+      "implementation_version": "joint03-closed-label-maturity-v1",
+      "dependencies": {
+        "pandas": "2.2.3"
+      },
+      "numeric_validation": "DIAGNOSTIC_VERIFIED",
+      "applicability_validation": "CONDITIONAL_ONLY",
+      "data_types": [
+        "aligned_scenarios"
+      ],
+      "uses": [
+        "DIAGNOSTIC"
+      ],
+      "conditions": "Explicit calendar and label maturity; CPCV is not causal.",
+      "configuration_limits": "Pre-registered exact configuration; no universal admission threshold.",
+      "card": "knowledge/audit_methods/Out_of_Sample.md",
+      "evidence": "reports/Joint03_独立数值对照报告.md",
+      "approvals": [],
+      "policy_version": "1.0",
+      "open_limits": "Predeclared scenarios and common periods."
+    }
+  },
+  "joint03": {
+    "authoritative_use_permissions": true,
+    "production_confirmatory_approvals_added": 0,
+    "numeric_verified": "Independent reference agreement only",
+    "applicability_pending": "Context-specific inference still unverified",
+    "revisions": {
+      "psr_dsr": "normal-maximum-survival-v1",
+      "spa_stepm": "period-net-economic-boundary-v1",
+      "holm": "complete-family-bound-v1",
+      "factor": "exact-session-price-reconciliation-v1",
+      "walk_forward": "closed-label-maturity-v1",
+      "native_nav": "separate-wealth-conventions-v1"
     }
   }
 }

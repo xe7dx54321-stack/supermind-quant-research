@@ -1,0 +1,15 @@
+{
+  "python": "3.12.15",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "imports": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.14.1",
+    "statsmodels": "0.14.4",
+    "arch": "7.2.0",
+    "alphalens-reloaded": "0.4.6",
+    "empyrical-reloaded": "0.7.3",
+    "pytest": "8.4.2"
+  },
+  "dependencies": "Existing project .venv and requirements.lock; no upgrade or downgrade"
+}

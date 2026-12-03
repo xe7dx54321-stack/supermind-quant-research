@@ -19,3 +19,15 @@
 | 组合风险和压力，[平台](https://quant.10jqka.com.cn/view/help/8) | NumPy 1.26.4，[performance.py](../../audit/statistics/performance.py)与[temporal.py](../../audit/statistics/temporal.py) | 共模协方差、对齐权重、同一口径，使用真实原生组合日志核对共享资金和实际交易 | T17 正交矩阵及风险贡献手算一致。静态风险诊断可用，正式组合绩效须独立原生回测 |
 
 实验设计确认性默认值 FWER 0.05 和事前功效 0.80 已批准。工具根据各自适用前提、输入与预登记目标判断。[项目指挥官意见](../../reports/Phase03_项目指挥官验收意见.md) · [配置](../../config/audit_tools.yaml)
+
+## 联审 03 状态与版本
+
+| 审核维度 | 对应状态 |
+|---|---|
+| NUMERIC_VERIFIED | REFERENCE_VERIFIED 或具有明确数值对照的 NUMERIC_ONLY、DESCRIPTIVE_VERIFIED、DIAGNOSTIC_VERIFIED。仅在经验证输入范围内。 |
+| DIAGNOSTIC_ONLY | 描述、诊断或规划许可。HAC、IC HAC 和当前区块区间明确使用 NUMERIC_ONLY。 |
+| APPLICABILITY_PENDING | 精确任务配置的统计适用性尚待覆盖、功效、依赖及样本独立性校准。 |
+| NOT_VERIFIED | 证据不足，无法作为通过依据。 |
+| CONFIRMATORY_APPROVED | 需完整任务配置批准、实际回执与生产授权，本轮无新增。 |
+
+实际用途权限来自[机器能力配置](../../config/method_capabilities_v1.json)。Runner 工具配置仅描述执行支持，两方冲突采用更严格状态。新版本细节及验证见[联审报告](../../reports/Joint03_统计算法修订报告.md)。
