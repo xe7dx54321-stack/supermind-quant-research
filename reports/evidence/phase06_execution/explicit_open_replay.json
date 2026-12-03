@@ -1,0 +1,168 @@
+{
+  "scope": "IMPLEMENTER_REVIEW_DEVELOPMENT_ONLY",
+  "checkpoint": {
+    "seq": 159,
+    "sha256": "faf892440d9faaf95146313360fd97e1b79c892e910276931493bc2dc7b0e242"
+  },
+  "explicit_control": {
+    "attempt": "exec-ade69f14471a482ab16b759b805e1145",
+    "native_backtest_id": "6b119b985000724e6ecbd026",
+    "configuration_marker": {
+      "execution": "next_open",
+      "slippage": "0.0"
+    },
+    "locked_inputs": {
+      "manifest_sha256": "292c75c54aafe1930642a1301db4dea14d883fec9e1da51366b28ef14fec22f0",
+      "source_sha256": "0b1b9aab58665e8d4c781a3e97155f5e23202b070283a202b80cbf1d22c7adbb",
+      "config_sha256": "29f0fbe7d2aead6daca90594288749c19c4b961f42983aea4ae71a8cdcfaaad4",
+      "capture_artifact": {
+        "sha256": "7cd4857134feed4bf776cb6944bfd7723a063da1f95e9539ee104be0739411a8",
+        "bytes": 698
+      }
+    },
+    "clock": [
+      {
+        "session": "2023-01-12",
+        "signal_source_day": "2023-01-11",
+        "signal_at": "2023-01-12 09:00:00",
+        "intent_at": "2023-01-12 09:31:00",
+        "trade_at": "2023-01-12 09:31:00",
+        "target_shares": 100
+      },
+      {
+        "session": "2023-01-17",
+        "signal_source_day": "2023-01-16",
+        "signal_at": "2023-01-17 09:00:00",
+        "intent_at": "2023-01-17 09:31:00",
+        "trade_at": "2023-01-17 09:31:00",
+        "target_shares": 0
+      }
+    ],
+    "price_comparison": {
+      "status": "UNIQUE_OBSERVED_REFERENCE",
+      "reference": "SAME_SESSION_OPEN",
+      "proportional_slippage": "0",
+      "callback_abs_tolerance_cny": "1E-8",
+      "export_abs_tolerance_cny": "0.000050001",
+      "fills": [
+        {
+          "security_id": "000001.SZ",
+          "order_day": "2023-01-12",
+          "next_session_day": "2023-01-13",
+          "side": "BUY",
+          "checks": {
+            "SAME_SESSION_OPEN": {
+              "callback_abs_residual_cny": "0",
+              "export_abs_residual_cny": "0",
+              "match": true
+            },
+            "SAME_SESSION_CLOSE": {
+              "callback_abs_residual_cny": "0.1",
+              "export_abs_residual_cny": "0.1",
+              "match": false
+            },
+            "NEXT_SESSION_OPEN": {
+              "callback_abs_residual_cny": "0.1",
+              "export_abs_residual_cny": "0.1",
+              "match": false
+            }
+          },
+          "matching_references": [
+            "SAME_SESSION_OPEN"
+          ]
+        },
+        {
+          "security_id": "000001.SZ",
+          "order_day": "2023-01-17",
+          "next_session_day": "2023-01-18",
+          "side": "SELL",
+          "checks": {
+            "SAME_SESSION_OPEN": {
+              "callback_abs_residual_cny": "0",
+              "export_abs_residual_cny": "0",
+              "match": true
+            },
+            "SAME_SESSION_CLOSE": {
+              "callback_abs_residual_cny": "0.16",
+              "export_abs_residual_cny": "0.16",
+              "match": false
+            },
+            "NEXT_SESSION_OPEN": {
+              "callback_abs_residual_cny": "0.18",
+              "export_abs_residual_cny": "0.18",
+              "match": false
+            }
+          },
+          "matching_references": [
+            "SAME_SESSION_OPEN"
+          ]
+        }
+      ]
+    },
+    "originals": {
+      "report": {
+        "sha256": "1d79891cd0220c55262594ac4c464a583a3b06a98f5056cea40dbe4a7548e95f",
+        "bytes": 3568
+      },
+      "html_report": {
+        "sha256": "2150136fc80cd9390dce4793d31d0a0168909a7656025799a47e4451303b0592",
+        "bytes": 35401
+      },
+      "nav": {
+        "sha256": "1690decb953e4c5b2b105ea1c9580c934acb75226c69936968ccdc3d7fd968aa",
+        "bytes": 3910
+      },
+      "log": {
+        "sha256": "19b5e15c6108b3c8c646760be79df044b076d53420845e4c9c6ab5cc192fe934",
+        "bytes": 3104
+      },
+      "trades": {
+        "sha256": "6d620cc0354bc91f3fed08fc78cb9968ce2791ac8aefa0b2c7f75532d9788a67",
+        "bytes": 273
+      },
+      "price_reference": {
+        "sha256": "32fa0810fa1662a10957fc618987adae52fe7dc544c902e9e05b648fa666019b",
+        "bytes": 1734
+      }
+    }
+  },
+  "research": {
+    "attempt": "exec-ae5e381185084a4487e5cc0ce3c2bf3c",
+    "locked_inputs": {
+      "manifest_sha256": "fe268958e692d7c2d87a2cf39ff1ad44f1b91d08e0e1a2447dd21e4ceacd9d93",
+      "source_sha256": "9b8f839cdb029af2f2ee8aa729f4dd2e5274a5714928ee33f1846e65b4eea0e9",
+      "config_sha256": "bba2d488bb85406a7790612bbe9d980a2e65a0a8e7dd7becd2c2c6e8f0e0ad03",
+      "capture_artifact": {
+        "sha256": "839cad67aeadf62ee773b5b94004f0724563f28d9365202cca2047c5823adde1",
+        "bytes": 515
+      }
+    },
+    "original_execution": {
+      "sha256": "5646c0e293fb6911d8a8d352ddc98df25e8948caad314e4788555c32c6b53c69",
+      "bytes": 2122
+    },
+    "aggregate": {
+      "calendar_sessions": 78,
+      "evaluated_sessions": 67,
+      "evaluation": "prior_intraday_volatility_vs_equal_weight_open_to_open",
+      "first_evaluated_session": "2023-01-17",
+      "last_evaluated_session": "2023-04-27",
+      "mean_active_return_bp": -4.396,
+      "positive_active_return_sessions": 30,
+      "selection_counts": {
+        "000001.SZ": 14,
+        "600519.SH": 33,
+        "601318.SH": 20
+      },
+      "sessions_with_complete_labels": 77,
+      "sessions_with_complete_scores": 68,
+      "sessions_with_unique_choice": 68,
+      "status": "DESCRIPTIVE",
+      "valid_sessions_by_symbol": {
+        "000001.SZ": 78,
+        "600519.SH": 78,
+        "601318.SH": 78
+      }
+    }
+  }
+}

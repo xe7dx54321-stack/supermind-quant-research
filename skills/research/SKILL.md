@@ -7,7 +7,7 @@ description: 在授权预算和样本范围内自主发现、开发及组合因�
 
 从本文件向上两级定位项目根目录。核对 [AGENTS](../../AGENTS.md)、[项目状态](../../PROJECT_STATUS.md)、[研究协议](../../protocols/Research_Protocol.md)和[研究控制运行手册](../../protocols/Research_Control.md)。新任务可用 [V1.1 探索契约](../../schemas/README.md)。当前独立审计衔接见 [V1.1 交接](../../protocols/Research_Audit_Interface_V1.1.md)。
 
-SuperMind 官方 Skill 提供数据字典、因子研究、组合优化与原生回测的技术能力。正式平台请求走授权控制服务，先登记候选及输入，再预占并派发。当前已实现的真实入口为阶段 04 固定技术样例。动态研究执行待阶段 06 专项授权和验收。[官方安装清单](../../manifests/supermind_skill_manifest.json) · [平台知识](../../knowledge/platform_usage/) · [动态执行方案](../../protocols/Dynamic_Research_Execution_Plan.md)
+SuperMind 官方 Skill 提供数据字典、因子研究、组合优化与原生回测的技术能力。正式平台请求走授权控制服务，先登记候选及输入，再预占并派发。阶段 06 真实开发入口支持受控动态 Python 和日频原生技术回测，已有前日信号、显式撮合及开发评价证据。执行限已授权技术范围。[官方安装清单](../../manifests/supermind_skill_manifest.json) · [平台知识](../../knowledge/platform_usage/) · [动态执行方案](../../protocols/Dynamic_Research_Execution_Plan.md)
 
 ## 可选研究资源
 
@@ -34,4 +34,4 @@ R0–R7 可按任务选用。可从数据现象、组合问题、文献或已有
 
 实际执行使用 register 或 register_batch、reserve、dispatch。结束后用 record_experiment_outcome 提交研究判断，由服务写入执行事实。用 status 查额度、使用、预占和余额。未知远端状态由指挥官核查，已发生的试验、取消和失败全部保留。研究可在零合格候选时结项。研究、正式确认性审计和准入审批由约定的独立角色执行。
 
-阶段 06 的合成技术入口可凭任务授权提交自主编写的评价函数并取得实际执行事实。该入口适于验证研究方向变更、负面结果和零候选结项。真实 SuperMind 动态执行仍待供应商权限与独立身份复核。[阶段 06 操作说明](../../protocols/Phase06_Operation_Guide.md)
+阶段 06 的合成技术入口可凭任务授权提交自主编写的评价函数并取得实际执行事实。该入口适于验证研究方向变更、负面结果和零候选结项。真实开发路径的供应商权限边界与独立生产身份仍待复核。[阶段 06 操作说明](../../protocols/Phase06_Operation_Guide.md)
