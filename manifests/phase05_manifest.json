@@ -1,0 +1,148 @@
+{
+  "phase": "05",
+  "date": "2026-12-03",
+  "status": "READY_FOR_REVIEW",
+  "base_commit": "ba3a20173c59569feff110c3becd319d9a37372e",
+  "implementation_commit": "0f645654f82ed45af7888736a161cae0015ecb71",
+  "joint_review_pending": {
+    "02": {
+      "review_baseline": "6b8afd1851f1c4439764d27da5643f768aae544e"
+    },
+    "03": {
+      "review_baseline": "8589d1870bd8af94e0525cd635235b5d91258252",
+      "implementation_baseline": "37536d954bff1a7608fb9437311305a8bcfdcd1b"
+    },
+    "04": {
+      "review_baseline": "ba3a20173c59569feff110c3becd319d9a37372e",
+      "implementation_baseline": "08d3205d45a535d9ae619fb33e723554e6ceb333"
+    }
+  },
+  "verification": {
+    "p0_before_control_integration_passed": 13,
+    "phase05_admission_tests_passed": 15,
+    "phase05_control_tests_passed": 18,
+    "pytest_total_passed": 89,
+    "pip_check": "PASS",
+    "format_and_undefined_name_checks": "PASS",
+    "cli_test_namespace_smoke": "PASS",
+    "test_evidence": "artifacts/validation/phase05/control_verification.txt",
+    "os_socket_peer_uid_tested": true,
+    "actual_production_cross_uid_isolation_tested": false,
+    "phase05_real_provider_calls": 0,
+    "production_confirmatory_approvals": 0,
+    "production_final_sample_enabled": false,
+    "production_admission_enabled": false
+  },
+  "pending": [
+    "Real multi-UID, credential, outbound network and official client bypass verification.",
+    "Official fixed recipe integration, exact provider metering, unresolved-worker reconciliation and deferred artifact recovery.",
+    "Formal broker-supplied method receipts and independent production holdout execution.",
+    "Phase 04 statistical applicability and native evidence gaps; original Phase 01 ENV11 and ENV13 restrictions."
+  ],
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "609af6f08d1367d206d19afcee138467cb6fca3087f7560dc2abeda6d981c65a"
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "sha256": "6fdd50ced903deb5b57531c05cedc0f0718e05db7f43f6bc9534d9b410710f69"
+    },
+    {
+      "path": "README.md",
+      "sha256": "347db390ae069094fe42c0dbec4a19388e4cbce516008a0f1c0f0b66731c3d1d"
+    },
+    {
+      "path": "artifacts/validation/phase05/control_verification.txt",
+      "sha256": "baba9fa8b8506c63d1211d12286015f099eb4d0af7d58b017043bb0be2c4e9a0"
+    },
+    {
+      "path": "config/method_capabilities_v1.json",
+      "sha256": "9811888e9a3eb4b44a66012eb5514e4c9aa6e07ad0e242bb09ef0a876251f062"
+    },
+    {
+      "path": "config/project.yaml",
+      "sha256": "858626ed9561adb70be017817fd5a7c2dd34af7fcf099f2009ffe6fd69f66ca8"
+    },
+    {
+      "path": "control/__init__.py",
+      "sha256": "8d245915a42d6694fcb1625093e6b58c06c1aac102ac38c9b88c855a18b80d87"
+    },
+    {
+      "path": "control/admission.py",
+      "sha256": "e2bd30c35e14e9c5b7a7ed62a2b0b2063f2bd92487b8a26a1a6d3bbf441cfa19"
+    },
+    {
+      "path": "control/canonical.py",
+      "sha256": "c288130ea0d194a1ae1a28d5d17146570d5e1078d03bd0be7b01e625f66c9b8c"
+    },
+    {
+      "path": "control/contracts.py",
+      "sha256": "329aee802dc8d8c2062512a7c72ca63fea6969db4ddf8a7097cf7c607677d9f4"
+    },
+    {
+      "path": "control/custody.py",
+      "sha256": "a6932136e2350223d0c3e30524dfde47f23155895d1438da9c2c9cddf2ce963e"
+    },
+    {
+      "path": "control/ledger.py",
+      "sha256": "5af409faab606a2cc313278c6dd4e587ed80e490743f03d6f712e61811c6192f"
+    },
+    {
+      "path": "control/migrations/001.sql",
+      "sha256": "5a3f4a9fed7e1e4536bb2761d0d71b70350f044e490a6d30799b7ca8b1c4d535"
+    },
+    {
+      "path": "control/remote.py",
+      "sha256": "4863f05ae56f161a072e7e3cc5f30c57e327ab445255fc7457ba2f2eb2075dcb"
+    },
+    {
+      "path": "control/service.py",
+      "sha256": "4d34d4171c4927562e8d89a6d7c4dbcfd063b7cb0fd8aaa1c407c3037051979e"
+    },
+    {
+      "path": "control/socket_server.py",
+      "sha256": "3f6b86493cc57cb99e814efc8ad2b7dcce1787328518826a46f29136420356f2"
+    },
+    {
+      "path": "control/store.py",
+      "sha256": "1515fe165329783b8dfade3bbcef44a9cd3b100df30418eb0781c9d251a2c03b"
+    },
+    {
+      "path": "knowledge/known_issues/open_issues.md",
+      "sha256": "167d8a285cad4802caa5f1711af74fa8fe5880878111163c8b76c16a9a1dabae"
+    },
+    {
+      "path": "protocols/Research_Control.md",
+      "sha256": "8781b4d321c5fb162dabad446b116759f967a4239d87c4af815142a373a9f415"
+    },
+    {
+      "path": "reports/Phase04_项目指挥官验收意见.md",
+      "sha256": "5e7207df96fda3f84211cab120c687cd53124f098687e11fa98c0d17041cd6c9"
+    },
+    {
+      "path": "reports/Phase05_实验管理与Agent协作验收报告.md",
+      "sha256": "5b7cf15d3ca788a6f7b5554bbc24b3e54b8b781f58d8293b03ecdc9bc8daf93f"
+    },
+    {
+      "path": "scripts/research_control.py",
+      "sha256": "c9bf8d48c9205af9e1a88c18b20e802a6780c7d33e2586763fc64dccc09f6e8d"
+    },
+    {
+      "path": "skills/audit/SKILL.md",
+      "sha256": "ce45e1123644a984665016bc2da31f449555b96c62534c4b70f1b5a45fc6450c"
+    },
+    {
+      "path": "skills/research/SKILL.md",
+      "sha256": "ec9b97b334b7cf925ebf8e9fd3e7e81defd329cc64e8afa270e0701379626e3a"
+    },
+    {
+      "path": "tests/unit/test_phase05_admission.py",
+      "sha256": "75990a7aa96a0bbf0008d8acb44c4314f349abbcd9a932e566d47b322f5bfd0a"
+    },
+    {
+      "path": "tests/unit/test_phase05_control.py",
+      "sha256": "7d83079d6a608ea32fd9716735dae3723d9d366e1ce30c55023ed8e233ab8a3e"
+    }
+  ]
+}
