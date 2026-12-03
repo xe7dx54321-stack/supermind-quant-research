@@ -782,12 +782,12 @@
   "candidate_methods": {
     "phase06-iid-mean-t": {
       "method_id": "phase06-iid-mean-t",
-      "algorithm_version": "iid-gaussian-period-mean-v1",
+      "algorithm_version": "iid-gaussian-period-mean-v2",
       "policy_version": "1.1",
-      "parameter_configuration_version": "phase06-mean-lock-01",
+      "parameter_configuration_version": "phase06-mean-lock-02",
       "implementation_files": {
-        "audit/statistics/phase06_mean.py": "08e5afbceaed46240e8539597c769860939528b7aac33116c52d5f2529d0ae34",
-        "config/phase06_iid_mean_candidate.json": "3428f12d12f7999b6baff58a4d9f45fd12a9b08d39020005d7a0ba01b65a9413"
+        "audit/statistics/phase06_mean.py": "728f53eba59b51fcae5e56c1bfcf323517ac3e07d55768884b9269194859fc80",
+        "config/phase06_iid_mean_candidate.json": "7bd0ad21165bd3c0aa7fbdc6494cbc1849b3ec7c86b6e234bf5bb29a1148eb70"
       },
       "dependencies": {
         "numpy": "1.26.4",
@@ -803,7 +803,8 @@
         "synthetic_iid_gaussian_period_returns"
       ],
       "approvals": [],
-      "implementation_version": "sha256:b03a221a5b1a9c329ba907626eab24b7b65acf18ff4cd6f8fd96e8ef82e82f39"
+      "implementation_version": "sha256:22236d223a8a1b0c8a2a6a1d8e20a89f1380a3da927c0edb5e49c214c6c0b2b5",
+      "historical_implementation_version": "sha256:b03a221a5b1a9c329ba907626eab24b7b65acf18ff4cd6f8fd96e8ef82e82f39"
     }
   }
 }

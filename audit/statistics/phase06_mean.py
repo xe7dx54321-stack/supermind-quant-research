@@ -8,7 +8,7 @@ from scipy import stats
 from control.canonical import ControlError
 
 METHOD_ID = "phase06-iid-mean-t"
-METHOD_VERSION = "iid-gaussian-period-mean-v1"
+METHOD_VERSION = "iid-gaussian-period-mean-v2"
 
 
 def critical_values(n, pass_alpha, fail_alpha, family_size):
@@ -24,10 +24,11 @@ def measure(values, boundary, *, pass_alpha, fail_alpha, family_size, min_observ
         any(type(x) not in {int, float} or not math.isfinite(x) for x in values)
         or type(boundary) not in {int, float}
         or not math.isfinite(boundary)
-        or not 1 <= family_size <= 3
+        or family_size not in {1, 3}
         or not 0 < pass_alpha <= 0.05
         or not 0 <= fail_alpha <= 0.05 - pass_alpha + 1e-12
         or not 2 <= min_observed <= len(values)
+        or len(values) not in {128, 256}
     ):
         raise ControlError(
             "INCONCLUSIVE: unsupported or insufficient observations for mean t inference"
@@ -36,7 +37,7 @@ def measure(values, boundary, *, pass_alpha, fail_alpha, family_size, min_observ
     n = len(data)
     estimate = float(data.mean())
     se = float(data.std(ddof=1) / math.sqrt(n))
-    if not math.isfinite(se) or not se > 0:
+    if np.ptp(data) == 0 or not math.isfinite(se) or not se > 0:
         raise ControlError("INCONCLUSIVE: a positive finite standard error is required")
     t = (estimate - boundary) / se
     lower, upper = critical_values(n, pass_alpha, fail_alpha, family_size)
