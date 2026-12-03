@@ -1,0 +1,19 @@
+{
+  "scope": "LOCAL_READ_ONLY_NO_PROVIDER_CALL",
+  "development_base": "b1fe871577b693dc151fe718e8447c664bba57af",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "python": "3.12.15",
+  "quickjs": "1.19.4",
+  "skill_version": "1.0",
+  "skill_files_expected": 21,
+  "skill_files_matching": 21,
+  "official_client_matches": true,
+  "official_client_version_status": "UNKNOWN_UNPUBLISHED",
+  "credential_in_process": false,
+  "workspace_in_process": false,
+  "process_has_root_identity": false,
+  "production_release": false,
+  "provider_permission_test": "NOT_RUN",
+  "distinct_os_roles": "NOT_VERIFIED"
+}
