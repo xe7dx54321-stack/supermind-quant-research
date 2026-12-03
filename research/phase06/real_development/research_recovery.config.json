@@ -1,0 +1,8 @@
+{
+  "kind": "research",
+  "outputs": [],
+  "parameters": {
+    "lookback_sessions": 5,
+    "minimum_complete_dates": 25
+  }
+}
