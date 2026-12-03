@@ -1,0 +1,362 @@
+{
+  "scope": "REAL_DEVELOPMENT_TECHNICAL",
+  "execution_adapter_commit": "d8aa6544267acab9b900812ecc1e46ac92992b9f",
+  "tool_digest": "92a3623da2d544e760758c70c36459c544d4f5208ed928f1739ae47993ae7a92",
+  "event_chain_head_at_export": {
+    "seq": 61,
+    "sha256": "6a9293f57f06c5935a11102a282c3bcec2bbde20ce1337e7c0afee3c4e4e83c4"
+  },
+  "technical_workspace_isolation": "PROVIDER_ISOLATION_UNVERIFIED",
+  "peer_identity": "Unix socket recognized the local research UID; other roles were logical technical roles in the same OS account",
+  "wallet_or_paid_purchase": "NONE_INITIATED",
+  "provider_fee_status": "UNVERIFIED",
+  "task": "task-phase06-real-technical",
+  "final_budget_projection": {
+    "backtests": {
+      "limit": 1,
+      "remaining": 0,
+      "reserved": 1,
+      "used": 0
+    },
+    "candidates": {
+      "limit": 3,
+      "remaining": 0,
+      "reserved": 0,
+      "used": 3
+    },
+    "compute_seconds": {
+      "limit": 480,
+      "remaining": 180,
+      "reserved": 300,
+      "used": 0
+    },
+    "data_units": {
+      "limit": 1500,
+      "remaining": 456,
+      "reserved": 1044,
+      "used": 0
+    },
+    "fees_minor": {
+      "limit": 0,
+      "remaining": 0,
+      "reserved": 0,
+      "used": 0
+    },
+    "freezes": {
+      "limit": 1,
+      "remaining": 1,
+      "reserved": 0,
+      "used": 0
+    },
+    "hypotheses": {
+      "limit": null,
+      "remaining": null,
+      "reserved": 0,
+      "used": 0
+    },
+    "remote_runs": {
+      "limit": 5,
+      "remaining": 1,
+      "reserved": 4,
+      "used": 0
+    },
+    "storage_bytes": {
+      "limit": 1048576,
+      "remaining": 646101,
+      "reserved": 393216,
+      "used": 9259
+    }
+  },
+  "runs": [
+    {
+      "attempt": "exec-7d899cd0e31d4b07807875a40715c84e",
+      "created_at": "2026-12-03T15:13:01.353059+00:00",
+      "scope": {
+        "dataset_identity": "supermind-a-share-daily",
+        "symbols": [
+          "000001.SZ",
+          "600519.SH",
+          "601318.SH"
+        ],
+        "window": {
+          "end": "2023-04-28",
+          "start": "2023-01-03"
+        }
+      },
+      "authorization_id": "auth-81b9e21a9f204c768df00d66477d0b60",
+      "experiment_id": "exp-real-round1",
+      "experiment_sha256": "69c1c2ca232096c8373271c5e76f9b67acb19719226e9468a00c4154eed5477a",
+      "workspace": "mcp/supermind_autonomous_research_phase06_technical/exec-7d899cd0e31d4b07807875a40715c84e",
+      "manifest_sha256": "71343ebd05ea59d03ee8249ba6fe11d9236aea7fc0ae672f9a38532e0a3dd3ed",
+      "metadata": {
+        "kind": "research",
+        "outputs": [],
+        "parameters": {
+          "high_move_threshold": 0.01,
+          "minimum_dates_per_group": 10
+        }
+      },
+      "code_sha256": "df292fd1c607c683091ccc6d8ddaab8a72f14c41eb5cf19d9d24398673b8c474",
+      "config_sha256": "d79af02d4802b61b6c66b6cade1091e0cb6c79a0388df8dba7a85e36ed06b8ae",
+      "attempt_state": "UNKNOWN",
+      "artifacts": [
+        {
+          "name": "capture.json",
+          "artifact_id": "artifact-5db3bcc319144aeaac9c359ea7bac776",
+          "original_bytes": 514,
+          "original_sha256": "81f66c45268518a02de02e23d5275b22b61743def3b79b70883ba0b0724ead67",
+          "purpose": "native-receipt"
+        },
+        {
+          "name": "execute.txt",
+          "artifact_id": "artifact-8118a1b807134b1d9bd6d459395dc25d",
+          "original_bytes": 1136,
+          "original_sha256": "2d99f07f9b809b9fab06e7c9ada3f2e88c169a750486accfed40d7558b1cb888",
+          "purpose": "native-receipt"
+        }
+      ],
+      "capture": {
+        "attempt_id": "exec-7d899cd0e31d4b07807875a40715c84e",
+        "captured": [
+          "execute.txt"
+        ],
+        "commands": [
+          {
+            "exit_code": 1,
+            "phase": "execute",
+            "subcommand": "execute"
+          }
+        ],
+        "manifest_sha256": "71343ebd05ea59d03ee8249ba6fe11d9236aea7fc0ae672f9a38532e0a3dd3ed",
+        "missing": [],
+        "namespace": "REAL_DEVELOPMENT_TECHNICAL",
+        "observed_execution": "UNKNOWN",
+        "observed_local_seconds": 49.253,
+        "provider_fee": "UNVERIFIED",
+        "provider_run_id": null,
+        "provider_usage": "UNKNOWN",
+        "source_sha256": "df292fd1c607c683091ccc6d8ddaab8a72f14c41eb5cf19d9d24398673b8c474"
+      },
+      "observation": "The official client could not connect to the temporary kernel",
+      "provider_temporary_kernel_id": "80083ac2-b09a-47ac-bf65-1efe42718f1e"
+    },
+    {
+      "attempt": "exec-ed60bcc2030c4bb699f6c1142e959713",
+      "created_at": "2026-12-03T15:23:56.885822+00:00",
+      "scope": {
+        "dataset_identity": "supermind-a-share-daily",
+        "symbols": [
+          "000001.SZ",
+          "600519.SH",
+          "601318.SH"
+        ],
+        "window": {
+          "end": "2023-04-28",
+          "start": "2023-01-03"
+        }
+      },
+      "authorization_id": "auth-81b9e21a9f204c768df00d66477d0b60",
+      "experiment_id": "exp-network-recovery",
+      "experiment_sha256": "6e19cec1d4f4c196984fe8642c679f3bf1c851f2db076e5e04e5e909e40b59a9",
+      "workspace": "mcp/supermind_autonomous_research_phase06_technical/exec-ed60bcc2030c4bb699f6c1142e959713",
+      "manifest_sha256": "086134bdab9971e78b05b5ed2a739589e0014308505c4a69405b1ca67f9297ee",
+      "metadata": {
+        "kind": "research",
+        "outputs": [],
+        "parameters": {
+          "lookback_sessions": 5,
+          "minimum_complete_dates": 25
+        }
+      },
+      "code_sha256": "9bf376b1ee37bf338ae6a2c252552a811d2b2c399944fe47de0b98675f2ba475",
+      "config_sha256": "5e01dffe6e0b0069eaf35459541e6989ef467a3f39fa0b85fc0914602a344749",
+      "attempt_state": "UNKNOWN",
+      "artifacts": [
+        {
+          "name": "capture.json",
+          "artifact_id": "artifact-60ce829cec4d4f5a9dcd5784f69b5a46",
+          "original_bytes": 515,
+          "original_sha256": "436ed5ed640e414975725d70ef2180b0481f2e609f8880604e885390409faa3a",
+          "purpose": "native-receipt"
+        },
+        {
+          "name": "execute.txt",
+          "artifact_id": "artifact-ddbea4ad913e43acb97a8243ad67b33b",
+          "original_bytes": 1919,
+          "original_sha256": "2852711d95937d37dd3c59a7dd6151fc8fc87c7329238c5028b6bc1823dada1a",
+          "purpose": "native-receipt"
+        }
+      ],
+      "capture": {
+        "attempt_id": "exec-ed60bcc2030c4bb699f6c1142e959713",
+        "captured": [
+          "execute.txt"
+        ],
+        "commands": [
+          {
+            "exit_code": 0,
+            "phase": "execute",
+            "subcommand": "execute"
+          }
+        ],
+        "manifest_sha256": "086134bdab9971e78b05b5ed2a739589e0014308505c4a69405b1ca67f9297ee",
+        "missing": [],
+        "namespace": "REAL_DEVELOPMENT_TECHNICAL",
+        "observed_execution": "COMPLETED",
+        "observed_local_seconds": 8.097,
+        "provider_fee": "UNVERIFIED",
+        "provider_run_id": null,
+        "provider_usage": "UNKNOWN",
+        "source_sha256": "9bf376b1ee37bf338ae6a2c252552a811d2b2c399944fe47de0b98675f2ba475"
+      },
+      "development_aggregate": {
+        "complete_dates_before_ties": 71,
+        "evaluation": "lagged_cross_sectional_reversal_vs_equal_weight",
+        "evaluations": 71,
+        "mean_gap_bp": -6.902,
+        "positive_gap_dates": 32,
+        "selection_counts": {
+          "000001.SZ": 33,
+          "600519.SH": 22,
+          "601318.SH": 16
+        },
+        "status": "DESCRIPTIVE",
+        "ties_excluded": 0,
+        "union_dates": 78,
+        "valid_closes_by_symbol": {
+          "000001.SZ": 78,
+          "600519.SH": 78,
+          "601318.SH": 78
+        }
+      },
+      "provider_temporary_kernel_id": "563bf1f5-9962-4fec-a471-954f6caf71b0"
+    },
+    {
+      "attempt": "exec-111dad17c24947c58fc0faa7390400d9",
+      "created_at": "2026-12-03T15:27:31.318498+00:00",
+      "scope": {
+        "dataset_identity": "supermind-a-share-daily",
+        "symbols": [
+          "000001.SZ",
+          "600519.SH",
+          "601318.SH"
+        ],
+        "window": {
+          "end": "2023-04-28",
+          "start": "2023-01-03"
+        }
+      },
+      "authorization_id": "auth-81b9e21a9f204c768df00d66477d0b60",
+      "experiment_id": "exp-native-technical",
+      "experiment_sha256": "4ffa168e8fe0e8a72da50fb0b7201d78a8d63c5f7b19139848ad3e9c2bbc86bc",
+      "workspace": "mcp/supermind_autonomous_research_phase06_technical/exec-111dad17c24947c58fc0faa7390400d9",
+      "manifest_sha256": "b5ef3e8e05ebd906dc45c0838c9a2251e0f75a0d2e09d8e990a48fc219dd25e0",
+      "metadata": {
+        "kind": "backtest",
+        "outputs": [],
+        "parameters": {
+          "capital_base": 100000,
+          "end_date": "2023-04-28",
+          "frequency": "DAILY",
+          "start_date": "2023-01-03",
+          "stock_market": "STOCK"
+        }
+      },
+      "code_sha256": "7a310cbaf02eee02a3c40e1a721641db6cfe618363712a0f50c62fc0b5ed188c",
+      "config_sha256": "29f0fbe7d2aead6daca90594288749c19c4b961f42983aea4ae71a8cdcfaaad4",
+      "attempt_state": "UNKNOWN",
+      "artifacts": [
+        {
+          "name": "capture.json",
+          "artifact_id": "artifact-adc6804fb4cd4cfcaf2f25964ad6eb43",
+          "original_bytes": 698,
+          "original_sha256": "8c1035e4a50d6cbda272da470cf95820af437fd70815e8b4770b65caf1139af8",
+          "purpose": "native-receipt"
+        },
+        {
+          "name": "execute.txt",
+          "artifact_id": "artifact-53b17bda45d24b358929d40314cc6a93",
+          "original_bytes": 6555,
+          "original_sha256": "20e71abdcad69cc131267f0e8d031d132991587a56ec7c917836f6ad39efe0d0",
+          "purpose": "native-receipt"
+        },
+        {
+          "name": "sync.txt",
+          "artifact_id": "artifact-34dc4a5de51847e1a0dc4bde9e738961",
+          "original_bytes": 428,
+          "original_sha256": "afc2f9662f2e8073bd82c1e290a146555e46281ffad3c2c708da9086925e5080",
+          "purpose": "native-receipt"
+        },
+        {
+          "name": "交易记录.csv",
+          "artifact_id": "artifact-3efd6829b9ce4493b679b0750f5767ce",
+          "original_bytes": 270,
+          "original_sha256": "ed6b78809ab29ef92db62021879eea28df1232194a0d23d54cc7ee4963ff1a3b",
+          "purpose": "native-export"
+        },
+        {
+          "name": "净值曲线.csv",
+          "artifact_id": "artifact-c4e32b9072c54044905c591e5bce664b",
+          "original_bytes": 3987,
+          "original_sha256": "d965b3720b40933c05db3eb9a7dc875ced8f713b7cad54b73c182e738422528b",
+          "purpose": "native-export"
+        },
+        {
+          "name": "回测报告.html",
+          "artifact_id": "artifact-856612b8a930443289dacdf4e4c35806",
+          "original_bytes": 42252,
+          "original_sha256": "42dc82b5eb8332463649f5b306cde6fa7a43ff75286b1295b679febdff4f3e36",
+          "purpose": "native-export"
+        },
+        {
+          "name": "回测报告.md",
+          "artifact_id": "artifact-d21226d31233420bbe5f4c4f9ffe3ad0",
+          "original_bytes": 2923,
+          "original_sha256": "fa2da9ae2d81e37822dcbc4223d61759aa29fc398d379ca47d39d5684ead7b3b",
+          "purpose": "native-export"
+        },
+        {
+          "name": "日志.log",
+          "artifact_id": "artifact-e19a1085f4b74fbfb46feb60be9f6539",
+          "original_bytes": 12043,
+          "original_sha256": "b800f99611dcf2776ac78e9d17819379ec1aa06261bb2176f863ebccb728a93c",
+          "purpose": "native-export"
+        }
+      ],
+      "capture": {
+        "attempt_id": "exec-111dad17c24947c58fc0faa7390400d9",
+        "captured": [
+          "execute.txt",
+          "sync.txt",
+          "交易记录.csv",
+          "净值曲线.csv",
+          "回测报告.html",
+          "回测报告.md",
+          "日志.log"
+        ],
+        "commands": [
+          {
+            "exit_code": 0,
+            "phase": "sync",
+            "subcommand": "sync-files"
+          },
+          {
+            "exit_code": 0,
+            "phase": "execute",
+            "subcommand": "execute"
+          }
+        ],
+        "manifest_sha256": "b5ef3e8e05ebd906dc45c0838c9a2251e0f75a0d2e09d8e990a48fc219dd25e0",
+        "missing": [],
+        "namespace": "REAL_DEVELOPMENT_TECHNICAL",
+        "observed_execution": "COMPLETED",
+        "observed_local_seconds": 25.076,
+        "provider_fee": "UNVERIFIED",
+        "provider_run_id": "sm-6b118a721d93ee801669e839",
+        "provider_usage": "UNKNOWN",
+        "source_sha256": "7a310cbaf02eee02a3c40e1a721641db6cfe618363712a0f50c62fc0b5ed188c"
+      },
+      "provider_temporary_kernel_id": "4ac97d5d-792e-4f13-af49-bdbb6db64bbb"
+    }
+  ]
+}

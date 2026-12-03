@@ -1,0 +1,18 @@
+exit_code=1
+
+[run.py] ── 基础信息 ────────────────────────────────────────
+[run.py]   远端工作目录：mcp/supermind_autonomous_research_phase06
+
+[run.py] ── 诊断信息 ────────────────────────────────────────
+[run.py]   ✓ MGLLM_API_KEY 已配置
+[run.py]   ✓ supermind-mci 已安装
+[run.py]   ✓ 系统架构：arm64
+[run.py]   ✓ Python 版本满足要求：3.12.15
+[run.py]   ✗ 远端环境不可用
+[run.py]   诊断结果：发现 1 个问题
+
+[run.py] ── 修复建议 ────────────────────────────────────────
+[run.py]   1. 恢复远端环境连接
+[run.py]      • 核对 MGLLM_API_KEY 是否已失效；如已失效，请重新申请并配置
+[run.py]      • 检查当前设备的网络连接和访问限制
+[run.py]      • 仍无法解决时，向同花顺客服反馈

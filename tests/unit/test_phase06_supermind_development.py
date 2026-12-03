@@ -200,3 +200,77 @@ def test_native_sync_failure_does_not_dispatch_python(tmp_path, monkeypatch):
     assert outcome["state"] == "UNKNOWN"
     assert commands == ["sync-files"]
     assert json.loads(capture(service, outcome, "capture.json"))["provider_run_id"] is None
+
+
+def test_mock_native_capture_reconciliation_and_freeze(tmp_path, monkeypatch):
+    service = initialize(tmp_path / "ledger")
+    config = canonical({
+        "kind": "backtest", "outputs": [],
+        "parameters": {"start_date": WINDOW["start"], "end_date": WINDOW["end"],
+                       "capital_base": 100000, "frequency": "DAILY", "stock_market": "STOCK"},
+    }).encode()
+    resources = RESERVED | {"remote_runs": 2, "backtests": 1}
+    attempt = prepare(service, b"def init(context):\n    pass", config, resources=resources)
+    monkeypatch.setattr(development, "pinned_environment", lambda workspace: (
+        Path("official/run.py"), {"JUPYTER_WORKDIR": workspace, "MGLLM_API_KEY": "test-credential"},
+    ))
+    run_id = "abcd012345678901"
+    commands = []
+
+    def official(args, **kwargs):
+        commands.append(args[2])
+        if args[2] == "sync-files":
+            assert Path(args[-1]).read_bytes() == b"def init(context):\n    pass"
+            return SimpleNamespace(returncode=0, stdout=b"sync")
+        output = Path(args[args.index("--local-path") + 1])
+        (output / "回测报告.md").write_text(f"回测 ID：{run_id}")
+        (output / "净值曲线.csv").write_text("date,nav\n2023-01-03,1\n")
+        (output / "交易记录.csv").write_text("date,shares\n")
+        report = json.dumps({"stdout": f"回测 ID：{run_id}", "error": None}, ensure_ascii=False)
+        return SimpleNamespace(returncode=0, stdout=(
+            "supermind-mci 输出开始\n" + report + "\nsupermind-mci 输出结束\nexecute-temp 已完成"
+        ).encode())
+
+    monkeypatch.setattr(development.subprocess, "run", official)
+    outcome = service.dispatch(4200, attempt)
+    assert commands == ["sync-files", "execute"]
+    assert outcome["state"] == "UNKNOWN" and outcome["remote_id"] == f"sm-{run_id}"
+    assert json.loads(capture(service, outcome, "capture.json"))["observed_execution"] == "COMPLETED"
+    proof = upload(service, 4100, b"fixture settlement evidence", "settlement-evidence", "CONTROL")
+    settled = service.call(4100, "reconcile", {
+        "attempt_id": attempt, "status": "SUCCEEDED", "remote_id": outcome["remote_id"],
+        "actual": resources, "evidence_id": proof["artifact_id"], "why": "mock metering receipt",
+    })
+    assert settled["state"] == "SUCCEEDED"
+    service.call(4200, "record_experiment_outcome", {
+        "task_id": TASK, "experiment_id": "exp-one", "feedback": "Technical fixture receipt only.",
+        "conclusion": "INCONCLUSIVE",
+    })
+    declaration = upload(service, 4200, b"development technical scope", "data")
+    with ledger.transaction(service.db, write=False) as db:
+        _, subject = ledger.record(db, "str-one", "strategy")
+        experiments, results, _ = service.task_history(db, TASK)
+        ids = {row["purpose"]: row["id"] for row in db.execute(
+            "SELECT purpose,id FROM artifacts WHERE purpose IN ('code','config')"
+        )}
+    candidate = payload("candidate")
+    candidate.update(
+        id="cand-native-fixture", schema_version="1.0", protocol_version="1.0", subject_id="str-one", parent_id="str-one",
+        status="DRAFT", frozen_at=None, file_manifest=[], reason="Fixture proof of technical freeze",
+        evidence=[{"ref": f"ledger://attempt/{attempt}", "description": "Mock native receipt", "sha256": None}],
+        experiment_ids=sorted(experiments), result_ids=sorted(results),
+        native_backtest_ids=[outcome["remote_id"]],
+        code_version=subject["code_version"], config_version=subject["config_version"],
+    )
+    frozen = service.call(4200, "freeze", {"payload": candidate, "files": [
+        {"role": kind, "path": name, "artifact_id": artifact}
+        for kind, name, artifact in (
+            ("CODE", "strategy.py", ids["code"]),
+            ("CONFIG", "config.json", ids["config"]),
+            ("DATA_DECLARATION", "development.txt", declaration["artifact_id"]),
+            ("NATIVE_BACKTEST", "report.md", outcome["artifacts"]["回测报告.md"]),
+            ("NATIVE_BACKTEST", "nav.csv", outcome["artifacts"]["净值曲线.csv"]),
+            ("NATIVE_BACKTEST", "trades.csv", outcome["artifacts"]["交易记录.csv"]),
+        )
+    ]})
+    assert frozen["candidate_id"] == "cand-native-fixture"

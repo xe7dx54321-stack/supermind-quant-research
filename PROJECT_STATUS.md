@@ -24,4 +24,4 @@
 
 真实动态研究执行、生产隔离及统计适用性保留在联合验收遗留事项总表。生产正式策略准入和生产最终样本释放继续关闭，生产统计回执及 S1 真实预测快照保持 OPEN。HAC、IC HAC 及当前区块 Bootstrap 保持 NUMERIC_ONLY。指挥官已授权阶段 06 全部四个专项，当前为 IN_PROGRESS。[遗留事项总表](reports/Joint_Review_Open_Items.md) · [阶段 06 建设与验收方案](protocols/Phase06_Implementation_and_Acceptance_Plan.md)
 
-阶段 06 已完成本地合成研究、冻结、独立技术回执和红队回归。真实 SuperMind 动态执行、独立系统身份和生产统计回执仍有未满足的外部条件，阶段 06 保持 IN_PROGRESS，阶段 07 保持 NOT_STARTED。[建设与验收报告](reports/Phase06_完整建设与验收报告.md) · [逐项追踪](reports/Phase06_验收追踪矩阵.md)
+阶段 06 已完成本地合成回归及真实 SuperMind 开发样本动态研究、反馈、原生技术回测和独立只读证据核对。真实额度结算、生产身份隔离、搜索可观测性、统计适用性与生产回执仍待验，阶段 06 保持 IN_PROGRESS，阶段 07 保持 NOT_STARTED。[真实路径收尾报告](reports/Phase06_真实路径收尾与统计适用性报告.md) · [建设与验收报告](reports/Phase06_完整建设与验收报告.md) · [逐项追踪](reports/Phase06_验收追踪矩阵.md)

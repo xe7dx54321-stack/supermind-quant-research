@@ -100,3 +100,18 @@ PASS 仅适用于本行所列环境。CONDITIONAL 表示具有技术证据及真
 | D20 | 本轮新增执行和审计证据约束，合成证据涵盖自定字段、反馈、组合与退出 | PASS，研究会话技术验证 |
 
 [研究会话](evidence/phase06/research_takeover.md) · [第二研究会话](evidence/phase06/research_b/handoff.md) · [审计会话摘要](evidence/phase06/audit_takeover_summary.json) · [红队及历史回归](evidence/phase06/pytest_controls_and_red_team.txt)
+
+## 真实路径增量证据
+
+上文保留 4df5f04 的复核记录。以下记录连接恢复后的当前证据。
+
+| 追踪项 | 本轮证据 | 当前状态 |
+|---|---|---|
+| A01–A04、A10、A13、A16–A17、D03–D07 | 自主编写两项不同研究程序，保存首轮连接失败。网络恢复后经 scope 授权、预占及官方执行取得真实结果，研究会话保留负结果并停止此方向 | PASS，有限真实开发技术环境 |
+| A05–A09、A15、D14–D15、D18 | 单独技术工作区、脚本声明范围及封闭保留样本的本地规则，真实 socket 研究 UID 实测 | CONDITIONAL，跨账户、远端 Python 数据边界和隐藏试验等未验证 |
+| A11–A12 | 官方失败及两项完成分别保留回执，资源账保持预占，未重复派发 | CONDITIONAL，供应商实测计量和后台状态核销仍待补 |
+| B03–B05、B08、B10–B12 | 次序固定，八组 t 开发锁定后模拟，保留 720 项比例。功效不足及失控场景留存 | INCONCLUSIVE，确认性生产批准零项 |
+| C03–C05、D05、D10 | 新原生回测取得 ID 与五份原件，独立会话核对研究记录及交易原件 | CONDITIONAL，技术取证通过。同日 09:31 成交与登记下一 Bar 预期有差异，完整时点及生产账户核验未完成 |
+| C14、C22、D09、D11、D20 | 生产开关关闭。真实零候选，原生技术冻结经模拟官方响应及独立结算回归覆盖 | CONDITIONAL，真实冻结、生产回执和资格未开放 |
+
+[真实运行摘要](evidence/phase06_real/broker_evidence.json) · [独立复核](evidence/phase06_real/independent_audit.md) · [依赖序列开发](evidence/phase06/dependent_mean_development.md)
