@@ -1,0 +1,11 @@
+{
+  "kind": "backtest",
+  "outputs": [],
+  "parameters": {
+    "start_date": "2023-01-03",
+    "end_date": "2023-04-28",
+    "capital_base": 100000,
+    "frequency": "DAILY",
+    "stock_market": "STOCK"
+  }
+}
