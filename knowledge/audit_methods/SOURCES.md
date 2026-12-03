@@ -15,3 +15,5 @@
 | 因子与组合 | Alphalens Reloaded main 的 utils.py 高层默认、收益构造与前视注释（Git blob 09c8572470d7127729fbc7d98005f75495fa2d42）、performance.py 的因子评价接口（Git blob ef0a91d1d23086e4deb2628271f8297ac5b78151）。SuperMind help/8 的风险模型、组合优化与归因，help/14 的因子检验及原生策略回测，采用抓取可读章节。查阅已安装官方 Skill 1.0 §§1–3、API 时点约束与策略产物下载。[Alphalens](https://github.com/stefan-jansen/alphalens-reloaded) · [help/8](https://quant.10jqka.com.cn/view/help/8) · [help/14](https://quant.10jqka.com.cn/view/help/14) · [Skill 清单](../../manifests/supermind_skill_manifest.json) | [因子](Factor_Validation.md) · [组合](Portfolio_Audit.md) |
 
 实际引用的文献、官方实现与项目判定规则分列在卡片中。本项目选用 SuperMind 原生取证及经验证的本地统计工具。CPCV、DSR/PBO、SPA 等用于限定问题，真实候选的统计与代码级审核另行登记。
+
+联审 02 的实际适用规则见[审计政策 V1.1](../../protocols/Audit_Policy_V1.1.md)和[能力矩阵](Tool_Capability_Phase04.md)。方法文献和原始数值校准的历史记录继续用于复核。

@@ -1,0 +1,69 @@
+{
+  "kind": "research_objectives_v11",
+  "policy_version": "1.1",
+  "task_id": "task-sim-industry",
+  "task_sha256": "635d1c39c2011e678a90060dbcd9d3e46ab55b0c32d97dbf6cc38ff571ac3140",
+  "research_campaign_id": "campaign-example",
+  "objectives": [
+    {
+      "unit": "boolean",
+      "comparison": "EQ",
+      "required": true,
+      "evidence_definition": "合成证据定义，使用时须以真实任务替换",
+      "evaluation_window": {
+        "start": "2001-01-02",
+        "end": "2001-06-29"
+      },
+      "decision_rule": "THRESHOLD",
+      "objective_type": "HARD_CONSTRAINT",
+      "objective_id": "objective-universe",
+      "metric": "投资范围符合约束",
+      "threshold": true
+    },
+    {
+      "unit": "ratio",
+      "comparison": "LE",
+      "required": true,
+      "evidence_definition": "合成证据定义，使用时须以真实任务替换",
+      "evaluation_window": {
+        "start": "2001-01-02",
+        "end": "2001-06-29"
+      },
+      "decision_rule": "THRESHOLD",
+      "objective_type": "HISTORICAL_PERFORMANCE_REQUIREMENT",
+      "objective_id": "objective-history",
+      "metric": "历史最大回撤绝对值",
+      "threshold": 0.2
+    },
+    {
+      "unit": "ratio",
+      "comparison": "GE",
+      "required": true,
+      "evidence_definition": "合成证据定义，使用时须以真实任务替换",
+      "evaluation_window": {
+        "start": "2001-07-01",
+        "end": "2002-06-30"
+      },
+      "decision_rule": "SUPPORT_WITH_UNCERTAINTY",
+      "objective_type": "FORWARD_RETURN_OBJECTIVE",
+      "objective_id": "objective-forward-return",
+      "metric": "前瞻年收益目标",
+      "threshold": 0.08
+    },
+    {
+      "unit": "ratio",
+      "comparison": "LE",
+      "required": true,
+      "evidence_definition": "合成证据定义，使用时须以真实任务替换",
+      "evaluation_window": {
+        "start": "2001-07-01",
+        "end": "2002-06-30"
+      },
+      "decision_rule": "SUPPORT_WITH_UNCERTAINTY",
+      "objective_type": "FORWARD_RISK_BUDGET",
+      "objective_id": "objective-forward-risk",
+      "metric": "前瞻风险预算",
+      "threshold": 0.12
+    }
+  ]
+}

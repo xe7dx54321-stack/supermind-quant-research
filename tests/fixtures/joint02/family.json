@@ -1,0 +1,46 @@
+{
+  "kind": "confirmation_family_v11",
+  "policy_version": "1.1",
+  "research_campaign_id": "campaign-example",
+  "confirmation_family_id": "family-example",
+  "family_members": [
+    {
+      "candidate": {
+        "candidate_id": "cand-joint02",
+        "freeze_sha256": "5533ecf09270158f16f08c1c1b70d622b5747a45807ff1f4e247bbcc551cd37c"
+      },
+      "claim_id": "claim-main",
+      "endpoint_id": "endpoint-net-return",
+      "hypothesis_id": "hypothesis-relative-return",
+      "claim_sha256": "bd42731fa023f7d06ddfabb6a5a168eb3a8158939e6064c764d6a5d31e4fb892"
+    }
+  ],
+  "family_error_rate": 0.05,
+  "alpha_allocation": {
+    "pass_alpha": 0.025,
+    "fail_alpha": 0.025
+  },
+  "multiplicity_method": "SINGLE",
+  "planned_looks": [
+    {
+      "look_id": "look-final",
+      "sample": {
+        "sample_id": "sample-joint02",
+        "dataset_identity": "dataset-joint02",
+        "sample_version": "sim-v1",
+        "sha256": "ee44583b350edb0caa8add3b9c2528d96e852c8a95bf4a542baf16b1041ad27e",
+        "window": {
+          "start": "2001-01-02",
+          "end": "2001-06-29"
+        }
+      }
+    }
+  ],
+  "exposure_history_ref": {
+    "sample_registration_event": 7,
+    "review_artifact_id": "artifact-synthetic-review"
+  },
+  "selection_rule": "只比较在开发集依预登记规则选出的冻结候选与合成基准",
+  "early_stop_rule": "CANCEL_WITHOUT_EFFICACY_CLAIM",
+  "fallback_rule": "INCONCLUSIVE"
+}

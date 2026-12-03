@@ -1,0 +1,10 @@
+PASS: 15 research record(s) with bundle checks
+PASS: 13 audit record(s) with bundle checks
+PASS: 4 V1.1 record(s); no admission evaluated
+PASS: 2 V1.1 record(s); no admission evaluated
+No broken requirements found.
+All checks passed!
+7 files already formatted
+potential secret locations: none
+Python TLS verification: enabled
+Note: heuristic scan cannot prove third-party client TLS behavior.

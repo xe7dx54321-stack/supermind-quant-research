@@ -11,4 +11,4 @@
 - 密钥不得写入代码、模板、日志、报告或 Git。不得关闭 SSL 验证或绕过权限和限额。
 - 研究任务从 [Research Skill](skills/research/SKILL.md)和[研究协议 V1.0](protocols/Research_Protocol.md)开始。先登记假设、预算、样本和每个变体，再实施。预算耗尽可交付零候选。
 - 最终测试由授权流程在候选冻结后执行，已接触的最终结果须持续记录。按照独立审计政策执行。不得擅自进入下一阶段。
-- 审计任务从 [Audit Skill](skills/audit/SKILL.md)和[审计协议 V1.0](protocols/Audit_Protocol.md)开始。先锁定审计计划，再看确认性结果。正确性、有效性和适配性分别报告。
+- 审计任务从 [Audit Skill](skills/audit/SKILL.md)和计划锁定版本的审计协议开始。联审 02 采用[审计协议 V1.1](protocols/Audit_Protocol_V1.1.md)，历史记录沿用[审计协议 V1.0](protocols/Audit_Protocol.md)。先锁定审计计划，再看确认性结果。正确性、有效性和适配性分别报告。

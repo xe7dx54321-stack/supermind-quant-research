@@ -1,0 +1,8 @@
+{
+  "kind": "confirmation_campaign_v11",
+  "policy_version": "1.1",
+  "research_campaign_id": "campaign-example",
+  "research_scope_sha256": "8ec44c5608c9ba69ad3ee8d2869d27c8bfd57b40b78b181bea522cd4d88e3e91",
+  "campaign_error_cap": 0.05,
+  "approval_ref": "synthetic://joint02/campaign-review"
+}

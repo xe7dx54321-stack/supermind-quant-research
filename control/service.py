@@ -9,7 +9,8 @@ from decimal import Decimal
 from pathlib import Path
 import sqlite3
 
-from control import admission, ledger, qualification, store
+from audit.contracts_v11 import check_record
+from control import admission, confirmation_registry, ledger, qualification, store
 from control.canonical import (
     ControlError,
     canonical,
@@ -144,6 +145,8 @@ class Service:
             "close_research": self.close_research,
             "qualification_status": self.qualification_status,
             "invalidate_qualification": self.invalidate_qualification,
+            "register_confirmation_campaign": self.register_confirmation_campaign,
+            "reserve_confirmation_family": self.reserve_confirmation_family,
         }
         if operation not in methods or not isinstance(arguments, dict):
             raise ControlError("unknown broker operation")
@@ -1308,6 +1311,57 @@ class Service:
         )
         return {"candidate_id": candidate_id, "state": "AUDIT_CLOSED"}
 
+    def register_confirmation_campaign(self, db, actor, campaign):
+        self.role(actor, "COMMANDER")
+        if self.namespace != "test":
+            raise ControlError(
+                "V1.1 campaign registration is limited to synthetic verification"
+            )
+        return confirmation_registry.register_campaign(db, actor["id"], campaign)
+
+    def reserve_confirmation_family(self, db, actor, family):
+        self.role(actor, "COMMANDER")
+        if self.namespace != "test":
+            raise ControlError(
+                "V1.1 family allocation is limited to synthetic verification"
+            )
+        check_record(family, "confirmation_family_v11")
+        sample = ledger.row(
+            db, "samples", family["planned_looks"][0]["sample"]["sample_id"]
+        )
+        if self.sample_seen(db, sample):
+            raise ControlError("confirmation family requires an unseen final sample")
+        proof = self.artifact(
+            db, family["exposure_history_ref"]["review_artifact_id"], sample["task_id"]
+        )
+        if proof["visibility"] != "CONTROL" or proof["owner"] != actor["id"]:
+            raise ControlError(
+                "sample independence requires commander-custodied review evidence"
+            )
+        for member in family["family_members"]:
+            candidate = member["candidate"]
+            record, _ = ledger.record(db, candidate["candidate_id"], "candidate")
+            if (
+                record["sha256"] != candidate["freeze_sha256"]
+                or self.verify_freeze(
+                    db,
+                    record["id"],
+                    record["task_id"],
+                )
+                != "VERIFIED"
+            ):
+                raise ControlError(
+                    "confirmation family member is not bound to verified frozen bytes"
+                )
+        artifact = self.artifact(db, sample["artifact_id"], sample["task_id"])
+        return confirmation_registry.reserve_family(
+            db,
+            actor["id"],
+            family,
+            sample,
+            artifact["sha256"],
+        )
+
     def register_sample(
         self,
         db,
@@ -1582,6 +1636,10 @@ class Service:
         )["statistical_design"]:
             raise ControlError("A4 requires a registered primary statistical design")
         sample = ledger.row(db, "samples", sample_id)
+        if confirmation_registry.used_by_v11(db, sample):
+            raise ControlError(
+                "V1.1 reserved final sample cannot use a legacy audit plan"
+            )
         final = payload["final_sample"]
         approved = json.loads(task_row["payload"])["sample_policy"]["final_test"]
         if (
@@ -1627,6 +1685,8 @@ class Service:
             raise ControlError(
                 "production holdout requires an approved isolated audit worker"
             )
+        if confirmation_registry.used_by_v11(db, sample):
+            raise ControlError("V1.1 reserved final sample cannot use legacy execution")
         auth = self.permitted(db, actor, sample["task_id"], "FINAL_EXECUTION", plan_id)
         if ledger.state(
             db, "candidate", plan["candidate_id"]

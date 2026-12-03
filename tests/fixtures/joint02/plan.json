@@ -1,0 +1,178 @@
+{
+  "kind": "audit_plan_extension_v11",
+  "policy_version": "1.1",
+  "plan_id": "aplan-joint02",
+  "candidate": {
+    "candidate_id": "cand-joint02",
+    "freeze_sha256": "5533ecf09270158f16f08c1c1b70d622b5747a45807ff1f4e247bbcc551cd37c"
+  },
+  "task_sha256": "635d1c39c2011e678a90060dbcd9d3e46ab55b0c32d97dbf6cc38ff571ac3140",
+  "objectives_sha256": "639f984fe4c17e43ec176e215bfc7859f8b76cdcacaa9f75b8fa4eed390cf279",
+  "confirmation_family_sha256": "21b4d0a00e3948774d39af6d7262ea996f37b26f83234916c6fc51f0f6ffe61f",
+  "locked_at": "2026-12-03T01:00:00Z",
+  "auditor_id": "auditor",
+  "checks": [
+    {
+      "check_key": "check-0",
+      "check_type": "FROZEN_INTEGRITY",
+      "role": "REQUIRED",
+      "priority": "NONE",
+      "claim_id": null
+    },
+    {
+      "check_key": "check-1",
+      "check_type": "DATA_TIMING",
+      "role": "REQUIRED",
+      "priority": "NONE",
+      "claim_id": null
+    },
+    {
+      "check_key": "check-2",
+      "check_type": "IMPLEMENTATION",
+      "role": "REQUIRED",
+      "priority": "NONE",
+      "claim_id": null
+    },
+    {
+      "check_key": "check-3",
+      "check_type": "FACTOR_SCOPE",
+      "role": "REQUIRED",
+      "priority": "NONE",
+      "claim_id": null
+    },
+    {
+      "check_key": "check-4",
+      "check_type": "STRATEGY_EFFECT",
+      "role": "REQUIRED",
+      "priority": "PRIMARY",
+      "claim_id": "claim-main"
+    },
+    {
+      "check_key": "check-5",
+      "check_type": "SEARCH_HISTORY",
+      "role": "REQUIRED",
+      "priority": "NONE",
+      "claim_id": null
+    },
+    {
+      "check_key": "check-6",
+      "check_type": "SAMPLE_ISOLATION",
+      "role": "REQUIRED",
+      "priority": "NONE",
+      "claim_id": null
+    },
+    {
+      "check_key": "check-7",
+      "check_type": "ROBUSTNESS_RECORDS",
+      "role": "REQUIRED",
+      "priority": "NONE",
+      "claim_id": null
+    },
+    {
+      "check_key": "check-8",
+      "check_type": "PORTFOLIO_SCOPE",
+      "role": "REQUIRED",
+      "priority": "NONE",
+      "claim_id": null
+    },
+    {
+      "check_key": "check-9",
+      "check_type": "OBJECTIVE_ASSESSMENT",
+      "role": "REQUIRED",
+      "priority": "NONE",
+      "claim_id": null
+    }
+  ],
+  "groups": [
+    {
+      "module": "A0",
+      "dimension": "CORRECTNESS",
+      "relation": "AND",
+      "keys": [
+        "check-0"
+      ],
+      "structure_ref": null
+    },
+    {
+      "module": "A1",
+      "dimension": "CORRECTNESS",
+      "relation": "AND",
+      "keys": [
+        "check-1"
+      ],
+      "structure_ref": null
+    },
+    {
+      "module": "A2",
+      "dimension": "CORRECTNESS",
+      "relation": "AND",
+      "keys": [
+        "check-2"
+      ],
+      "structure_ref": null
+    },
+    {
+      "module": "A3",
+      "dimension": "VALIDITY",
+      "relation": "AND",
+      "keys": [
+        "check-3"
+      ],
+      "structure_ref": null
+    },
+    {
+      "module": "A4",
+      "dimension": "VALIDITY",
+      "relation": "AND",
+      "keys": [
+        "check-4"
+      ],
+      "structure_ref": null
+    },
+    {
+      "module": "A5",
+      "dimension": "VALIDITY",
+      "relation": "AND",
+      "keys": [
+        "check-5"
+      ],
+      "structure_ref": null
+    },
+    {
+      "module": "A6",
+      "dimension": "CORRECTNESS",
+      "relation": "AND",
+      "keys": [
+        "check-6"
+      ],
+      "structure_ref": null
+    },
+    {
+      "module": "A6",
+      "dimension": "VALIDITY",
+      "relation": "AND",
+      "keys": [
+        "check-7"
+      ],
+      "structure_ref": null
+    },
+    {
+      "module": "A7",
+      "dimension": "VALIDITY",
+      "relation": "AND",
+      "keys": [
+        "check-8"
+      ],
+      "structure_ref": null
+    },
+    {
+      "module": "A8",
+      "dimension": "SUITABILITY",
+      "relation": "AND",
+      "keys": [
+        "check-9"
+      ],
+      "structure_ref": null
+    }
+  ]
+}

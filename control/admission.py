@@ -30,16 +30,16 @@ def load_matrix():
     )
 
 
-def method_confirmatory(receipt, matrix, namespace):
+def method_confirmatory(receipt, matrix, namespace, policy_version=POLICY):
     """Bind an executed method and exact parameters to an independent approval."""
     method_id = receipt.get("method_id")
     if method_id in NUMERIC_ONLY:
         return False
     entry = matrix.get("methods", {}).get(method_id, {})
     if (
-        matrix.get("policy_version") != POLICY
+        matrix.get("policy_version") != policy_version
         or entry.get("method_id") != method_id
-        or entry.get("policy_version") != POLICY
+        or entry.get("policy_version") != policy_version
         or not isinstance(receipt.get("parameters"), dict)
         or entry.get("numeric_validation") != "REFERENCE_VERIFIED"
         or entry.get("applicability_validation") != "VERIFIED"
@@ -54,11 +54,20 @@ def method_confirmatory(receipt, matrix, namespace):
     for approval in entry.get("approvals", []):
         if (
             approval.get("namespace") == namespace
-            and approval.get("policy_version") == POLICY
+            and approval.get("policy_version") == policy_version
             and approval.get("config_sha256") == digest(receipt.get("parameters"))
             and approval.get("commander_approval_ref")
             and approval.get("independent_verification_ref")
             and approval.get("calibration_ref")
+            and (
+                policy_version == POLICY
+                or (
+                    receipt.get("approval_ref") == approval["commander_approval_ref"]
+                    and receipt.get("calibration_ref") == approval["calibration_ref"]
+                    and receipt.get("independent_verification_ref")
+                    == approval["independent_verification_ref"]
+                )
+            )
         ):
             return True
     return False

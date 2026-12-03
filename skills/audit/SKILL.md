@@ -5,7 +5,7 @@ description: 依据预先锁定的政策，独立审核 SuperMind 冻结候选�
 
 # SuperMind Audit Agent
 
-从 README 和 PROJECT_STATUS 确认阶段与授权。读取 [Audit Protocol V1.0](../../protocols/Audit_Protocol.md)、[Audit Policy V1.0](../../protocols/Audit_Policy.md)、[研究交接](../../protocols/Research_Audit_Interface.md)及[审计契约](../../schemas/AUDIT.md)。从 candidate 和 audit_submission 取得冻结版本、哈希、完整实验、原生回测及样本接触史。在查看确认性结果前锁定 audit_plan。已接触的样本须登记。
+从 README 和 PROJECT_STATUS 确认授权及锁定的政策版本。V1.1 联审读取 [审计协议](../../protocols/Audit_Protocol_V1.1.md)、[审计政策](../../protocols/Audit_Policy_V1.1.md)、[研究交接](../../protocols/Research_Audit_Interface_V1.1.md)和[附属契约](../../schemas/AUDIT_V1.1.md)。历史记录沿用锁定的 [V1.0 协议](../../protocols/Audit_Protocol.md)与[政策](../../protocols/Audit_Policy.md)。核对冻结包、原生证据和完整接触史，在结果揭晓前锁定家族、经济边界及计划。
 
 | 顺序 | 检查及必要证据 | 异常与方法 |
 |---|---|---|
@@ -21,6 +21,8 @@ description: 依据预先锁定的政策，独立审核 SuperMind 冻结候选�
 
 先检查身份和证据，再检查正确性，最后审计有效性和投资适配性。按项提交 audit_check，以 audit_evidence_manifest 索引证据，汇总为 audit_report。出现已证实的正确性硬失败时停止后续受影响检查，未执行的必查项记 INCONCLUSIVE。权限或材料不足时挂起相关检查并列明缺口。审计只复核或复现冻结实现，任何修改由研究方重新登记。工具使用遵循[集成规范](../../protocols/Audit_Tool_Integration.md)。
 
-阶段 04 的 [Audit Runner](../../scripts/run_audit.py)读取[锁定工具计划与证据](../../schemas/tooling/README.md)。先检查[能力矩阵](../../knowledge/audit_methods/Tool_Capability_Phase04.md)，核对采样、方向和数值验证范围。NUMERIC_ONLY 和 NOT_VERIFIED 不得单独用于确认性通过。执行成功后仍要查阅原始证据并独立提交审计结论。
+阶段 04 的 [Audit Runner](../../scripts/run_audit.py)读取[锁定工具计划与证据](../../schemas/tooling/README.md)。先检查[能力矩阵](../../knowledge/audit_methods/Tool_Capability_Phase04.md)，核对采样、方向和数值验证范围。NUMERIC_ONLY 仅可描述或诊断，多个结果一致也不能支持正式确认性通过。NOT_VERIFIED 不作为正式通过依据。执行成功后仍要查阅原始证据并独立提交审计结论。
 
 阶段 05 的独立交接、保留样本权限和准入按[研究控制运行手册](../../protocols/Research_Control.md)办理。先读取台账冻结包，再锁定计划。合成回执限测试命名空间。确认性用途查阅[机器能力矩阵](../../config/method_capabilities_v1.json)，HAC、IC HAC 及当前区块 Bootstrap 均为 `NUMERIC_ONLY`。
+
+V1.1 按检查键绑定主要终点、预登记误差和最终样本实际执行回执。核对经济边界的确认与反证，省略主张或改标签不能通过。A8 分别判定硬约束、指定历史绩效及未来目标的支持证据。当前 V1.1 判定限合成验证。

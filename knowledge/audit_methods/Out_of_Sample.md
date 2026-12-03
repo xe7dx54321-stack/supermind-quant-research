@@ -43,3 +43,5 @@ skfolio WalkForward、CombinatorialPurgedCV 与 cross_val_predict 作参考，�
 ## 本项目规则
 
 A6 必要。任何已揭晓结果永久入账。存在时点泄漏则正确性 FAIL，独立样本或授权缺失时 INCONCLUSIVE，替代样本须依预定流程。
+
+最终样本回执绑定到冻结候选、锁定主张、样本摘要、授权读出事件及实际统计输入。已有开发集结果或仅完成样本读出仍留有效性缺口。独立批次须使用已核实的未见样本，累计错误率按研究活动登记。[V1.1 协议](../../protocols/Audit_Protocol_V1.1.md)

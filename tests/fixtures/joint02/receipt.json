@@ -1,0 +1,67 @@
+{
+  "kind": "confirmation_receipt_v11",
+  "policy_version": "1.1",
+  "purpose": "SYNTHETIC",
+  "candidate": {
+    "candidate_id": "cand-joint02",
+    "freeze_sha256": "5533ecf09270158f16f08c1c1b70d622b5747a45807ff1f4e247bbcc551cd37c"
+  },
+  "plan_id": "aplan-joint02",
+  "plan_sha256": "66a5d9bc6d5304497b1e5bc9e6b082543c593912e1be48e8e38ebc155b8a2d92",
+  "check_key": "check-4",
+  "claim_sha256": "bd42731fa023f7d06ddfabb6a5a168eb3a8158939e6064c764d6a5d31e4fb892",
+  "claim_id": "claim-main",
+  "endpoint_id": "endpoint-net-return",
+  "hypothesis_id": "hypothesis-relative-return",
+  "confirmation_family_id": "family-example",
+  "confirmation_family_sha256": "21b4d0a00e3948774d39af6d7262ea996f37b26f83234916c6fc51f0f6ffe61f",
+  "sample": {
+    "sample_id": "sample-joint02",
+    "dataset_identity": "dataset-joint02",
+    "sample_version": "sim-v1",
+    "sha256": "ee44583b350edb0caa8add3b9c2528d96e852c8a95bf4a542baf16b1041ad27e",
+    "window": {
+      "start": "2001-01-02",
+      "end": "2001-06-29"
+    }
+  },
+  "look_id": "look-final",
+  "sample_authorization_id": "auth-joint02",
+  "sample_execution_event": 15,
+  "input_sha256": "9bfa625e45ae8b1d791a7ef99cb894f4d26e57502d68fac9ee2dfb66bf3845db",
+  "derived_sha256": "b7c4f66e32344e09ef28f0593edf4b6f9f69d3c1b4f98ebb907864c3e74de2d8",
+  "output_sha256": "842eed7ac7472d1887875970ac2db2e017dbdc1d5bc5e30fc935d11fb6da1fbb",
+  "multiplicity_evidence_sha256": "45988725a890ad1c44d712c1dd41cdc35b87b355009f76bf5df518d3d4b4972e",
+  "method": {
+    "method_id": "synthetic-boundary",
+    "implementation_version": "test-1",
+    "dependencies": {},
+    "parameters": {
+      "fixture_revision": 1
+    },
+    "data_type": "synthetic_series",
+    "provenance": "BROKER_RUN",
+    "execution_status": "SUCCEEDED",
+    "approval_ref": "synthetic://j02/approval",
+    "calibration_ref": "synthetic://j02/calibration",
+    "independent_verification_ref": "synthetic://j02/independent"
+  },
+  "evaluated_at": "2026-12-03T01:10:00Z",
+  "auditor_id": "auditor",
+  "measurements": {
+    "estimate": 0.035,
+    "interval": {
+      "lower": 0.02,
+      "upper": 0.06
+    },
+    "n_observed": 180,
+    "pass_p": {
+      "raw": 0.01,
+      "adjusted": 0.01
+    },
+    "fail_p": {
+      "raw": 0.95,
+      "adjusted": 0.95
+    }
+  }
+}

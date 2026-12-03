@@ -1,0 +1,31 @@
+{
+  "kind": "statistical_claim_v11",
+  "policy_version": "1.1",
+  "claim_id": "claim-main",
+  "endpoint_id": "endpoint-net-return",
+  "hypothesis_id": "hypothesis-relative-return",
+  "confirmation_family_id": "family-example",
+  "claim_type": "SUPERIORITY",
+  "estimand": "扣费后的逐期相对收益",
+  "unit": "period_return",
+  "benchmark": "锁定合成基准",
+  "effect_boundary": {
+    "lower": 0.01,
+    "upper": null
+  },
+  "design_alternative": 0.03,
+  "hypothesis_direction": "GREATER",
+  "alpha": {
+    "pass_alpha": 0.025,
+    "fail_alpha": 0.025
+  },
+  "target_power": 0.8,
+  "sample_requirement": {
+    "min_observed": 120,
+    "design_ref": "synthetic://joint02/prospective-design"
+  },
+  "interval_rule": "MATCHED_ADJUSTED_INTERVAL",
+  "pass_rule": "STRICT_INSIDE",
+  "failure_rule": "STRICT_OUTSIDE",
+  "inconclusive_rule": "OTHERWISE"
+}

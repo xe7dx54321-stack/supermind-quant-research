@@ -27,7 +27,7 @@
 
 ## Audit Agent
 
-从 [Audit Skill](skills/audit/SKILL.md)进入 A0–A8，参照[审计协议 V1.0](protocols/Audit_Protocol.md)和[审计政策 V1.0](protocols/Audit_Policy.md)，以冻结的研究提交作为输入。[方法卡](knowledge/audit_methods/SOURCES.md)给出选择条件与证据限度，[审计契约](schemas/AUDIT.md)附本地合成校验命令，[工具集成规范](protocols/Audit_Tool_Integration.md)定义阶段 04 的接口与验收。
+从 [Audit Skill](skills/audit/SKILL.md)进入 A0–A8，以冻结的研究提交作为输入。V1.1 联审使用[政策](protocols/Audit_Policy_V1.1.md)、[协议](protocols/Audit_Protocol_V1.1.md)和[附属契约](schemas/AUDIT_V1.1.md)。历史审计按原计划锁定的 V1.0 解释。[方法卡](knowledge/audit_methods/SOURCES.md)给出选择条件与证据限度，[审计契约](schemas/AUDIT.md)附本地合成校验命令，[工具集成规范](protocols/Audit_Tool_Integration.md)定义阶段 04 的接口与验收。
 
 阶段 04 提供本地 [Audit Runner](scripts/run_audit.py)、[证据契约](schemas/tooling/README.md)与[能力矩阵](knowledge/audit_methods/Tool_Capability_Phase04.md)。先按锁定文件安装依赖，再用 `.venv/bin/python -m pytest` 验证。真实原生产物留在授权位置，可从已下载文件重建技术验证请求。
 
