@@ -1,0 +1,199 @@
+{
+  "assessment": {
+    "classification": "TECHNICAL_TAKEOVER_OBSERVATION",
+    "dimensions": {
+      "CORRECTNESS": "INCONCLUSIVE",
+      "SUITABILITY": "INCONCLUSIVE",
+      "VALIDITY": "INCONCLUSIVE"
+    },
+    "disposition": "PENDING_EVIDENCE",
+    "qualification_event_written": false,
+    "technical_handoff_read_and_verification": "VERIFIED"
+  },
+  "budget": {
+    "all_event_balances_within_limits": true,
+    "limits": {
+      "backtests": 3,
+      "candidates": 12,
+      "compute_seconds": 600,
+      "data_units": 5000,
+      "fees_minor": 0,
+      "freezes": 3,
+      "remote_runs": 6,
+      "storage_bytes": 1048576
+    },
+    "reserved": {
+      "backtests": 0,
+      "candidates": 0,
+      "compute_seconds": 0,
+      "data_units": 0,
+      "fees_minor": 0,
+      "freezes": 0,
+      "remote_runs": 0,
+      "storage_bytes": 0
+    },
+    "used": {
+      "backtests": 0,
+      "candidates": 2,
+      "compute_seconds": 2,
+      "data_units": 720,
+      "fees_minor": 0,
+      "freezes": 1,
+      "remote_runs": 0,
+      "storage_bytes": 105666
+    }
+  },
+  "discrepancies": {
+    "candidate_body_parent_id": "str-sim-fixed",
+    "candidate_body_parent_present_in_frozen_research": false,
+    "fixture_placeholder_prose": true,
+    "frozen_registered_subject_id": "str-second-rank",
+    "observed_attempt_recipe": "LOCAL_DYNAMIC",
+    "registered_strategy_engine": "SUPERMIND_NATIVE",
+    "submission_claims_validation_contact": true,
+    "validation_contact_events_in_package": 0
+  },
+  "execution": {
+    "exp-first-rank": {
+      "actual_date_window": [
+        "2000-01-01",
+        "2000-01-30"
+      ],
+      "attempt_id": "exec-0ec3a75eeb8349deacb3a6356392f354",
+      "code_sha256": "c87155db499a637503c77ca926ceaac48df50cf40334cf6efbb4e6f3edeb24af",
+      "config_artifact_id": "artifact-d4057dd2da96410a86c809bbcbdb71c9",
+      "config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "development_exposure_seq": 1,
+      "development_rows": 360,
+      "development_sample_sha256": "618d1642042dad158ec4a6c79a2c2c2c1e2d01a3766bb1b0135c2328b8729667",
+      "execution_status": "SUCCEEDED",
+      "independent_aggregation_of_stored_daily_ic": {
+        "evaluated_dates": 30,
+        "first_half_evaluated_dates": 15,
+        "first_half_mean_ic": 0.137995337995338,
+        "mean_ic": 0.04079254079254079,
+        "paired_coverage": 1.0,
+        "positive_ic_fraction": 0.6333333333333333,
+        "second_half_evaluated_dates": 15,
+        "second_half_mean_ic": -0.05641025641025641
+      },
+      "manifest_sha256": "28aaaf82949f61fb170389ae6ce5f6243ec4606de21f2380a6314d721e4ea049",
+      "research_conclusion": "NOT_SUPPORTED",
+      "result_artifact_id": "artifact-1303444891424deaad9725cdca6ce451",
+      "result_id": "res-fffdd08dcd734f1ab9bd8f2092479231",
+      "result_sha256": "aa0edbbe912d4adbe7a54e34aa1399d46c8d34f69b2431f5cecf5d8b8c6a2641"
+    },
+    "exp-second-rank": {
+      "actual_date_window": [
+        "2000-01-01",
+        "2000-01-30"
+      ],
+      "attempt_id": "exec-94fd10883e3e43b082a9017f3bd2ebcc",
+      "code_sha256": "c39de7ba39a53ac7ead6192702b7ed586ebc30974d109848491bc0685357e144",
+      "config_artifact_id": "artifact-21592d124a784052bc2771305aa926ee",
+      "config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "development_exposure_seq": 2,
+      "development_rows": 360,
+      "development_sample_sha256": "618d1642042dad158ec4a6c79a2c2c2c1e2d01a3766bb1b0135c2328b8729667",
+      "execution_status": "SUCCEEDED",
+      "independent_aggregation_of_stored_daily_ic": {
+        "evaluated_dates": 30,
+        "first_half_evaluated_dates": 15,
+        "first_half_mean_ic": 0.46107226107226107,
+        "mean_ic": 0.44545454545454544,
+        "paired_coverage": 1.0,
+        "positive_ic_fraction": 0.9666666666666667,
+        "second_half_evaluated_dates": 15,
+        "second_half_mean_ic": 0.42983682983682986
+      },
+      "manifest_sha256": "b2dc32ecf1fe2834246a91c1148d5c81f6bc1aa887089efd8435f31872923c8b",
+      "research_conclusion": "SUPPORTED",
+      "result_artifact_id": "artifact-a0d151768188424fb2ffd1afdc3c0f3b",
+      "result_id": "res-aa804b6e967749b4ad9c092d6b516b55",
+      "result_sha256": "98673e7e166fc16fca7e881df89dc6f26cb32c9b5e160466dc454053292f18a6"
+    }
+  },
+  "lineage": {
+    "confirmation_families": [],
+    "cross_task_search_coverage": "INCONCLUSIVE",
+    "later_same_task_experiment_ids": [],
+    "recorded_search_coverage": {
+      "experiment_count": 2,
+      "gaps": [],
+      "recorded_history": "RECORDED_OUTCOMES_PRESENT",
+      "result_count": 2,
+      "unobserved_search": "INCONCLUSIVE"
+    },
+    "research_decision_count": 0,
+    "sample_exposures": [
+      {
+        "action": "RESEARCH_READ",
+        "actor": "research",
+        "at": "2026-12-03T08:51:12.721960+00:00",
+        "authorization_id": "auth-c009a73665ea48efba61c5494c4e5fd1",
+        "candidate_id": null,
+        "dataset_identity": "synthetic-developed-phase06",
+        "end_date": "2000-06-30",
+        "kind": "DEVELOPMENT",
+        "plan_id": null,
+        "sample_id": "sample-phase06-development",
+        "scope": "dynamic exec-0ec3a75eeb8349deacb3a6356392f354",
+        "seq": 1,
+        "start_date": "2000-01-01",
+        "version": "sim-dev-v1"
+      },
+      {
+        "action": "RESEARCH_READ",
+        "actor": "research",
+        "at": "2026-12-03T08:52:12.587847+00:00",
+        "authorization_id": "auth-c009a73665ea48efba61c5494c4e5fd1",
+        "candidate_id": null,
+        "dataset_identity": "synthetic-developed-phase06",
+        "end_date": "2000-06-30",
+        "kind": "DEVELOPMENT",
+        "plan_id": null,
+        "sample_id": "sample-phase06-development",
+        "scope": "dynamic exec-94fd10883e3e43b082a9017f3bd2ebcc",
+        "seq": 2,
+        "start_date": "2000-01-01",
+        "version": "sim-dev-v1"
+      }
+    ],
+    "structured_objectives": null
+  },
+  "mean_ic_change_on_same_development_sample": 0.40466200466200464,
+  "scope": {
+    "audit_role_test_uid": 4300,
+    "confirmation_results_viewed": false,
+    "evidence": "LOCAL_TECHNICAL",
+    "final_sample_bytes_read": false,
+    "formal_plan_locked": false,
+    "identity_boundary": "role-scoped service test on same OS account; real peer identities unverified",
+    "policy_for_review": "1.1"
+  },
+  "snapshot": {
+    "candidate_id": "cand-second-rank",
+    "candidate_sha256": "8b94802496672461459cb3a2fe28727435cef74c2d7bcf1ff433ac411806eda9",
+    "submission_id": "audsub-sim-fixed-v1",
+    "submission_sha256": "ce89b01694efffac3d691d3a0e88fe2e959746445d57820d4713f3d51b92db54",
+    "task_id": "task-phase06-synthetic",
+    "task_sha256": "f7fe8061d92c19bd59f62d5c3c3e69e19adedd714720a518020825b6607db436"
+  },
+  "source": {
+    "artifact_operation": "read_artifact",
+    "artifact_receipts": "artifact-read-index.json",
+    "operation": "audit_package",
+    "raw_package": "audit-package.json",
+    "raw_package_sha256": "72fb347e8d2f750896c6db11a794f0847d0b039270b8cc5e619904c0dd1c0e29",
+    "state_dir": ".local/phase06/research-agent-state",
+    "verified_artifacts": 8,
+    "verified_frozen_files": 5
+  },
+  "states": {
+    "candidate": "SUBMITTED",
+    "freeze_integrity": "VERIFIED",
+    "frozen_snapshot": "VERIFIED",
+    "task_current": "CLOSED",
+    "task_when_frozen": "ACTIVE"
+  }
+}

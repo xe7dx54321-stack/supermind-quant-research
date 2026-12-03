@@ -1,0 +1,70 @@
+{
+  "authority": {
+    "audit_role_test_uid": 4300,
+    "fixture_state": ".local/phase06/audit-execution-state",
+    "production_namespace": false,
+    "real_os_isolation_verified": false,
+    "service_operation": "audit_package"
+  },
+  "candidate_state_before_lock": "SUBMITTED",
+  "claim_integrity_verified": true,
+  "cross_task_search_coverage": "INCONCLUSIVE",
+  "evidence_scope": "LOCAL_TECHNICAL",
+  "family": {
+    "confirmation_family_id": "family-example",
+    "family_error_rate": 0.05,
+    "family_members": [
+      {
+        "candidate": {
+          "candidate_id": "cand-benchmark",
+          "freeze_sha256": "48a2f2619d6dd65a34423d20f4b8e99c49fbac23a9988accd399cbda803228ae"
+        },
+        "claim_id": "claim-effect-0",
+        "claim_sha256": "220a1dd3cd90562c4de962faff7b4e454c83fa3b570bf6d0c4854a0e4959e7d3",
+        "endpoint_id": "endpoint-effect-0",
+        "hypothesis_id": "hypothesis-effect-0"
+      },
+      {
+        "candidate": {
+          "candidate_id": "cand-benchmark",
+          "freeze_sha256": "48a2f2619d6dd65a34423d20f4b8e99c49fbac23a9988accd399cbda803228ae"
+        },
+        "claim_id": "claim-effect-1",
+        "claim_sha256": "63c964a812c7e7159a1f0d06de096ba43d494c74f7ef32f7e67905e9d4b0ca9c",
+        "endpoint_id": "endpoint-effect-1",
+        "hypothesis_id": "hypothesis-effect-1"
+      },
+      {
+        "candidate": {
+          "candidate_id": "cand-benchmark",
+          "freeze_sha256": "48a2f2619d6dd65a34423d20f4b8e99c49fbac23a9988accd399cbda803228ae"
+        },
+        "claim_id": "claim-effect-2",
+        "claim_sha256": "614b4a02c99742fa31254d3aeae271a560491025c2384a73df24d2cc37df49b4",
+        "endpoint_id": "endpoint-effect-2",
+        "hypothesis_id": "hypothesis-effect-2"
+      }
+    ],
+    "family_sha256": "81278c295358bb3be870d04ce9d5f7aeb88dad66d6eef8c1f22018547e914697",
+    "multiplicity_method": "HOLM",
+    "research_campaign_id": "campaign-example"
+  },
+  "freeze_integrity": "VERIFIED",
+  "frozen_snapshot_status": "VERIFIED",
+  "later_same_task_experiment_ids": [],
+  "objectives_sha256": "3196f4b1cce029a73e5519c3d9f3ea525bb9e6f28afe7196cccce3ebbe74ca98",
+  "observed_at_before_lock": "2026-12-03T09:16:58.692583+00:00",
+  "plan_id": "aplan-joint02",
+  "plan_prelock_sha256": "328105c065287dc7287f50ad87eec7778dc7d47221200dd1c17940566a89cda8",
+  "pre_execution_final_sample_events": 0,
+  "proposal_sha256": "9d6ba39c713a0d7cbf697365ce1c7762cf365911357c7afe82ff7fb99e8bff25",
+  "sample_bytes_read_by_auditor": false,
+  "task_candidate_submission": {
+    "candidate_id": "cand-benchmark",
+    "candidate_sha256": "48a2f2619d6dd65a34423d20f4b8e99c49fbac23a9988accd399cbda803228ae",
+    "submission_id": "audsub-sim-fixed-v1",
+    "submission_sha256": "26cbc5f101739773d957afa986f42910d87e86e995597a9751fb6cb02e7ba429",
+    "task_id": "task-phase06-synthetic",
+    "task_sha256": "f7fe8061d92c19bd59f62d5c3c3e69e19adedd714720a518020825b6607db436"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "artifact_id": "artifact-9b2612a180ed424ab482bc327613311a",
+  "evidence_current": true,
+  "historical_test_verdicts": {
+    "claim-effect-0": "INCONCLUSIVE",
+    "claim-effect-1": "INCONCLUSIVE",
+    "claim-effect-2": "INCONCLUSIVE"
+  },
+  "production_approval": "NONE",
+  "qualification_status": "NOT_QUALIFIED",
+  "sha256": "25919cd42188e2fb1332d5df74f71ba9bacd358cbb384cafc20d5c56138f5ee9",
+  "size": 13326
+}

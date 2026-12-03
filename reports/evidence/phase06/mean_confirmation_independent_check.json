@@ -1,0 +1,126 @@
+{
+  "artifact_id": "artifact-9b2612a180ed424ab482bc327613311a",
+  "authorization_and_execution_event_match": true,
+  "authorized_final_events_after_execution": 1,
+  "cross_task_search": "INCONCLUSIVE",
+  "disposition": "PENDING_EVIDENCE",
+  "evidence_current": true,
+  "family_sha256": "81278c295358bb3be870d04ce9d5f7aeb88dad66d6eef8c1f22018547e914697",
+  "frozen_candidate_sha256": "48a2f2619d6dd65a34423d20f4b8e99c49fbac23a9988accd399cbda803228ae",
+  "independent_recompute_inputs": "broker-derived estimate, standard error, N and economic boundary",
+  "input_and_derived_sha256_cross_reference_only": true,
+  "input_series_or_final_sample_bytes_viewed_by_auditor": false,
+  "limits": [
+    "synthetic custodian data",
+    "no production method approval",
+    "A8 and real-world applicability unverified"
+  ],
+  "locked_plan_sha256": "498e171d092da3016aa4968b964b95c05f188605200558651633fc2d4d69e2cc",
+  "objectives": {
+    "objectives": {
+      "objective-forward-return": {
+        "scope": "FORWARD_SUPPORT_ONLY",
+        "status": "INCONCLUSIVE"
+      },
+      "objective-forward-risk": {
+        "scope": "FORWARD_SUPPORT_ONLY",
+        "status": "INCONCLUSIVE"
+      },
+      "objective-history": {
+        "scope": "HISTORICAL_ONLY",
+        "status": "PASS"
+      },
+      "objective-universe": {
+        "scope": "HARD_CONSTRAINT",
+        "status": "INCONCLUSIVE"
+      }
+    },
+    "status": "INCONCLUSIVE"
+  },
+  "production_approval": "NONE",
+  "qualification_status": "NOT_QUALIFIED",
+  "real_os_identity_isolation_verified": false,
+  "receipt_file_sha256": "25919cd42188e2fb1332d5df74f71ba9bacd358cbb384cafc20d5c56138f5ee9",
+  "receipt_size_bytes": 13326,
+  "registered_final_events_before_execution": 0,
+  "reviewed_at": "2026-12-03T09:19:52.874025+00:00",
+  "scope": "INDEPENDENT_TEST_NAMESPACE_RECEIPT_VERIFICATION",
+  "signature_authority": "TEST_BROKER_LEDGER",
+  "test_endpoints": {
+    "claim-effect-0": {
+      "adjusted_p": {
+        "fail": 1.0,
+        "pass": 0.8519103074523492
+      },
+      "boundary": 0.002,
+      "check_key": "check-4",
+      "estimate": 0.0023045425769187364,
+      "holm_reject": {
+        "fail": false,
+        "pass": false
+      },
+      "interval": {
+        "lower": -0.0016452233501317356,
+        "upper": 0.0062543085039692085
+      },
+      "n_observed": 128,
+      "raw_p": {
+        "fail": 0.5740448462738253,
+        "pass": 0.4259551537261746
+      },
+      "standard_error": 0.0016280276666487026,
+      "statistic": 0.18706228595343086,
+      "verdict": "INCONCLUSIVE"
+    },
+    "claim-effect-1": {
+      "adjusted_p": {
+        "fail": 1.0,
+        "pass": 0.4002666845139948
+      },
+      "boundary": 0.002,
+      "check_key": "check-effect-1",
+      "estimate": 0.003832257791634976,
+      "holm_reject": {
+        "fail": false,
+        "pass": false
+      },
+      "interval": {
+        "lower": -0.00015357974344087488,
+        "upper": 0.007818095326710826
+      },
+      "n_observed": 128,
+      "raw_p": {
+        "fail": 0.8665777718286685,
+        "pass": 0.1334222281713316
+      },
+      "standard_error": 0.0016428957821093264,
+      "statistic": 1.115261120996078,
+      "verdict": "INCONCLUSIVE"
+    },
+    "claim-effect-2": {
+      "adjusted_p": {
+        "fail": 1.0,
+        "pass": 0.8519103074523492
+      },
+      "boundary": 0.002,
+      "check_key": "check-effect-2",
+      "estimate": 0.0013705120774455844,
+      "holm_reject": {
+        "fail": false,
+        "pass": false
+      },
+      "interval": {
+        "lower": -0.002509123688926517,
+        "upper": 0.005250147843817685
+      },
+      "n_observed": 128,
+      "raw_p": {
+        "fail": 0.3472511968120314,
+        "pass": 0.6527488031879685
+      },
+      "standard_error": 0.0015991211835913212,
+      "statistic": -0.39364616579007844,
+      "verdict": "INCONCLUSIVE"
+    }
+  }
+}

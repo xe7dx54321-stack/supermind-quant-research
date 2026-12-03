@@ -1,0 +1,1922 @@
+{
+  "scope": "TECHNICAL_STATISTICAL_REPLICATION_NO_PRODUCTION_APPROVAL",
+  "phase": "acceptance",
+  "seed": 4628913507008375507,
+  "repetitions_per_case": 8192,
+  "configuration_sha256": "7bd0ad21165bd3c0aa7fbdc6494cbc1849b3ec7c86b6e234bf5bb29a1148eb70",
+  "algorithm_sha256": "728f53eba59b51fcae5e56c1bfcf323517ac3e07d55768884b9269194859fc80",
+  "simulation_sha256": "48883d42c8f3309789f12d780a56cdda3a0f68b5e4f4d5a20a39ba906f9326a6",
+  "dependencies": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "statsmodels": "0.14.4"
+  },
+  "elapsed_seconds": 1.773,
+  "within_design_all_meet_thresholds": true,
+  "outside_design_is_inconclusive": true,
+  "reference_prospective_power": {
+    "32": 0.40691772998567266,
+    "64": 0.7681922392388952,
+    "128": 0.9812424181660594,
+    "256": 0.9999640389246359
+  },
+  "bootstrap_example": {
+    "confirmation_use": "UNAPPROVED",
+    "tail_probability": 0.008333333333333333,
+    "max_mcse": 0.001,
+    "minimum_repetitions_for_numerical_precision": 8264
+  },
+  "cases": [
+    {
+      "distribution": "gaussian",
+      "sample_size": 128,
+      "family_size": 1,
+      "cross_sectional_correlation": 0,
+      "truth_case": "boundary",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 216,
+          "repetitions": 8192,
+          "rate": 0.0263671875,
+          "mcse": 0.0017702497135317543,
+          "wilson_95": [
+            0.023113274325691692,
+            0.030065091923892603
+          ]
+        },
+        "false_fail": {
+          "count": 181,
+          "repetitions": 8192,
+          "rate": 0.0220947265625,
+          "mcse": 0.0016240437999748836,
+          "wilson_95": [
+            0.01912852973676011,
+            0.0255089197135292
+          ]
+        },
+        "joint_false": {
+          "count": 397,
+          "repetitions": 8192,
+          "rate": 0.0484619140625,
+          "mcse": 0.0023725665202590338,
+          "wilson_95": [
+            0.04401968392490223,
+            0.05332742348675043
+          ]
+        },
+        "coverage": {
+          "count": 7795,
+          "repetitions": 8192,
+          "rate": 0.9515380859375,
+          "mcse": 0.0023725665202590338,
+          "wilson_95": [
+            0.9466725765132495,
+            0.9559803160750977
+          ]
+        },
+        "power": {
+          "count": 216,
+          "repetitions": 8192,
+          "rate": 0.0263671875,
+          "mcse": 0.0017702497135317543,
+          "wilson_95": [
+            0.023113274325691692,
+            0.030065091923892603
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 128,
+      "family_size": 1,
+      "cross_sectional_correlation": 0,
+      "truth_case": "positive",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "false_fail": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "joint_false": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "coverage": {
+          "count": 7784,
+          "repetitions": 8192,
+          "rate": 0.9501953125,
+          "mcse": 0.002403513577040493,
+          "wilson_95": [
+            0.9452698816867965,
+            0.9546987227646296
+          ]
+        },
+        "power": {
+          "count": 8138,
+          "repetitions": 8192,
+          "rate": 0.993408203125,
+          "mcse": 0.0008940685272209473,
+          "wilson_95": [
+            0.9914098090475881,
+            0.9949440681738501
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 128,
+      "family_size": 1,
+      "cross_sectional_correlation": 0,
+      "truth_case": "zero",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 9,
+          "repetitions": 8192,
+          "rate": 0.0010986328125,
+          "mcse": 0.00036600971654170833,
+          "wilson_95": [
+            0.0005781157689221383,
+            0.0020868282676889498
+          ]
+        },
+        "false_fail": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "joint_false": {
+          "count": 9,
+          "repetitions": 8192,
+          "rate": 0.0010986328125,
+          "mcse": 0.00036600971654170833,
+          "wilson_95": [
+            0.0005781157689221383,
+            0.0020868282676889498
+          ]
+        },
+        "coverage": {
+          "count": 7785,
+          "repetitions": 8192,
+          "rate": 0.9503173828125,
+          "mcse": 0.0024007204814780144,
+          "wilson_95": [
+            0.9453973598120612,
+            0.9548152708336305
+          ]
+        },
+        "power": {
+          "count": 9,
+          "repetitions": 8192,
+          "rate": 0.0010986328125,
+          "mcse": 0.00036600971654170833,
+          "wilson_95": [
+            0.0005781157689221383,
+            0.0020868282676889498
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 128,
+      "family_size": 3,
+      "cross_sectional_correlation": 0,
+      "truth_case": "boundary",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 221,
+          "repetitions": 8192,
+          "rate": 0.0269775390625,
+          "mcse": 0.001790060156079049,
+          "wilson_95": [
+            0.023684617592643793,
+            0.03071387962826836
+          ]
+        },
+        "false_fail": {
+          "count": 180,
+          "repetitions": 8192,
+          "rate": 0.02197265625,
+          "mcse": 0.0016196523572105505,
+          "wilson_95": [
+            0.01901509636784337,
+            0.02537832688818037
+          ]
+        },
+        "joint_false": {
+          "count": 396,
+          "repetitions": 8192,
+          "rate": 0.04833984375,
+          "mcse": 0.0023697285056430463,
+          "wilson_95": [
+            0.04390322356485308,
+            0.05319985765253401
+          ]
+        },
+        "coverage": {
+          "count": 7796,
+          "repetitions": 8192,
+          "rate": 0.95166015625,
+          "mcse": 0.0023697285056430463,
+          "wilson_95": [
+            0.9468001423474659,
+            0.9560967764351469
+          ]
+        },
+        "power": {
+          "count": 82,
+          "repetitions": 8192,
+          "rate": 0.010009765625,
+          "mcse": 0.0010998474135742945,
+          "wilson_95": [
+            0.008072069682242014,
+            0.012406786535755762
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 128,
+      "family_size": 3,
+      "cross_sectional_correlation": 0,
+      "truth_case": "positive",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 145,
+          "repetitions": 8192,
+          "rate": 0.0177001953125,
+          "mcse": 0.0014568541865603293,
+          "wilson_95": [
+            0.015062604233269088,
+            0.020789902223459663
+          ]
+        },
+        "false_fail": {
+          "count": 142,
+          "repetitions": 8192,
+          "rate": 0.017333984375,
+          "mcse": 0.0014419732269335894,
+          "wilson_95": [
+            0.01472561862560024,
+            0.0203948092483318
+          ]
+        },
+        "joint_false": {
+          "count": 286,
+          "repetitions": 8192,
+          "rate": 0.034912109375,
+          "mcse": 0.00202803995132936,
+          "wilson_95": [
+            0.031150171874033083,
+            0.03911002797414119
+          ]
+        },
+        "coverage": {
+          "count": 7785,
+          "repetitions": 8192,
+          "rate": 0.9503173828125,
+          "mcse": 0.0024007204814780144,
+          "wilson_95": [
+            0.9453973598120612,
+            0.9548152708336305
+          ]
+        },
+        "power": {
+          "count": 8058,
+          "repetitions": 8192,
+          "rate": 0.983642578125,
+          "mcse": 0.0014014613181410026,
+          "wilson_95": [
+            0.9806603806729266,
+            0.986171401007266
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 128,
+      "family_size": 3,
+      "cross_sectional_correlation": 0,
+      "truth_case": "zero",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 5,
+          "repetitions": 8192,
+          "rate": 0.0006103515625,
+          "mcse": 0.0002728742040467542,
+          "wilson_95": [
+            0.00026073299403049665,
+            0.001428106265518307
+          ]
+        },
+        "false_fail": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "joint_false": {
+          "count": 5,
+          "repetitions": 8192,
+          "rate": 0.0006103515625,
+          "mcse": 0.0002728742040467542,
+          "wilson_95": [
+            0.00026073299403049665,
+            0.001428106265518307
+          ]
+        },
+        "coverage": {
+          "count": 7794,
+          "repetitions": 8192,
+          "rate": 0.951416015625,
+          "mcse": 0.0023754003783935224,
+          "wilson_95": [
+            0.9465450187946195,
+            0.9558638475994622
+          ]
+        },
+        "power": {
+          "count": 2,
+          "repetitions": 8192,
+          "rate": 0.000244140625,
+          "mcse": 0.00017261241678998972,
+          "wilson_95": [
+            6.69547186579587e-05,
+            0.0008898059580941317
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 128,
+      "family_size": 3,
+      "cross_sectional_correlation": 0.6,
+      "truth_case": "boundary",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 149,
+          "repetitions": 8192,
+          "rate": 0.0181884765625,
+          "mcse": 0.001476444930952448,
+          "wilson_95": [
+            0.015512404501714006,
+            0.021316206732077028
+          ]
+        },
+        "false_fail": {
+          "count": 170,
+          "repetitions": 8192,
+          "rate": 0.020751953125,
+          "mcse": 0.0015750011457747028,
+          "wilson_95": [
+            0.01788219481304531,
+            0.02407096650032272
+          ]
+        },
+        "joint_false": {
+          "count": 319,
+          "repetitions": 8192,
+          "rate": 0.0389404296875,
+          "mcse": 0.0021373741460360123,
+          "wilson_95": [
+            0.03496276612706426,
+            0.04335029813187385
+          ]
+        },
+        "coverage": {
+          "count": 7873,
+          "repetitions": 8192,
+          "rate": 0.9610595703125,
+          "mcse": 0.0021373741460360123,
+          "wilson_95": [
+            0.9566497018681261,
+            0.9650372338729358
+          ]
+        },
+        "power": {
+          "count": 64,
+          "repetitions": 8192,
+          "rate": 0.0078125,
+          "mcse": 0.0009727403229070574,
+          "wilson_95": [
+            0.0061231937191086674,
+            0.00996319100210883
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 128,
+      "family_size": 3,
+      "cross_sectional_correlation": 0.6,
+      "truth_case": "positive",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 144,
+          "repetitions": 8192,
+          "rate": 0.017578125,
+          "mcse": 0.0014519120660846287,
+          "wilson_95": [
+            0.014950240388205305,
+            0.020658239874257876
+          ]
+        },
+        "false_fail": {
+          "count": 126,
+          "repetitions": 8192,
+          "rate": 0.015380859375,
+          "mcse": 0.00135965732250965,
+          "wilson_95": [
+            0.012934084336833792,
+            0.01828192442884911
+          ]
+        },
+        "joint_false": {
+          "count": 270,
+          "repetitions": 8192,
+          "rate": 0.032958984375,
+          "mcse": 0.0019724880721617493,
+          "wilson_95": [
+            0.029306596829535903,
+            0.037049183910389236
+          ]
+        },
+        "coverage": {
+          "count": 7835,
+          "repetitions": 8192,
+          "rate": 0.9564208984375,
+          "mcse": 0.0022556343155997376,
+          "wilson_95": [
+            0.9517818702223676,
+            0.9606320701366026
+          ]
+        },
+        "power": {
+          "count": 8048,
+          "repetitions": 8192,
+          "rate": 0.982421875,
+          "mcse": 0.0014519120660846287,
+          "wilson_95": [
+            0.9793417601257421,
+            0.9850497596117946
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 128,
+      "family_size": 3,
+      "cross_sectional_correlation": 0.6,
+      "truth_case": "zero",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 6,
+          "repetitions": 8192,
+          "rate": 0.000732421875,
+          "mcse": 0.00029890045758506007,
+          "wilson_95": [
+            0.0003357173811465576,
+            0.001597148072667817
+          ]
+        },
+        "false_fail": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "joint_false": {
+          "count": 6,
+          "repetitions": 8192,
+          "rate": 0.000732421875,
+          "mcse": 0.00029890045758506007,
+          "wilson_95": [
+            0.0003357173811465576,
+            0.001597148072667817
+          ]
+        },
+        "coverage": {
+          "count": 7869,
+          "repetitions": 8192,
+          "rate": 0.9605712890625,
+          "mcse": 0.0021501864384583626,
+          "wilson_95": [
+            0.9561365886056654,
+            0.9645742423583341
+          ]
+        },
+        "power": {
+          "count": 2,
+          "repetitions": 8192,
+          "rate": 0.000244140625,
+          "mcse": 0.00017261241678998972,
+          "wilson_95": [
+            6.69547186579587e-05,
+            0.0008898059580941317
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 128,
+      "family_size": 3,
+      "cross_sectional_correlation": 1,
+      "truth_case": "boundary",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 83,
+          "repetitions": 8192,
+          "rate": 0.0101318359375,
+          "mcse": 0.0011064652552558204,
+          "wilson_95": [
+            0.008181193690149668,
+            0.012541688722113678
+          ]
+        },
+        "false_fail": {
+          "count": 61,
+          "repetitions": 8192,
+          "rate": 0.0074462890625,
+          "mcse": 0.000949843341427476,
+          "wilson_95": [
+            0.005801667260752151,
+            0.009552638877668633
+          ]
+        },
+        "joint_false": {
+          "count": 144,
+          "repetitions": 8192,
+          "rate": 0.017578125,
+          "mcse": 0.0014519120660846287,
+          "wilson_95": [
+            0.014950240388205305,
+            0.020658239874257876
+          ]
+        },
+        "coverage": {
+          "count": 8048,
+          "repetitions": 8192,
+          "rate": 0.982421875,
+          "mcse": 0.0014519120660846287,
+          "wilson_95": [
+            0.9793417601257421,
+            0.9850497596117946
+          ]
+        },
+        "power": {
+          "count": 83,
+          "repetitions": 8192,
+          "rate": 0.0101318359375,
+          "mcse": 0.0011064652552558204,
+          "wilson_95": [
+            0.008181193690149668,
+            0.012541688722113678
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 128,
+      "family_size": 3,
+      "cross_sectional_correlation": 1,
+      "truth_case": "positive",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 71,
+          "repetitions": 8192,
+          "rate": 0.0086669921875,
+          "mcse": 0.0010241156766595799,
+          "wilson_95": [
+            0.00687735395144682,
+            0.010917214129629673
+          ]
+        },
+        "false_fail": {
+          "count": 78,
+          "repetitions": 8192,
+          "rate": 0.009521484375,
+          "mcse": 0.0010729509968255514,
+          "wilson_95": [
+            0.007636391983909894,
+            0.011866359457025598
+          ]
+        },
+        "joint_false": {
+          "count": 149,
+          "repetitions": 8192,
+          "rate": 0.0181884765625,
+          "mcse": 0.001476444930952448,
+          "wilson_95": [
+            0.015512404501714006,
+            0.021316206732077028
+          ]
+        },
+        "coverage": {
+          "count": 8043,
+          "repetitions": 8192,
+          "rate": 0.9818115234375,
+          "mcse": 0.001476444930952448,
+          "wilson_95": [
+            0.978683793267923,
+            0.984487595498286
+          ]
+        },
+        "power": {
+          "count": 8025,
+          "repetitions": 8192,
+          "rate": 0.9796142578125,
+          "mcse": 0.0015613340846523105,
+          "wilson_95": [
+            0.9763217696160813,
+            0.9824571476533475
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 128,
+      "family_size": 3,
+      "cross_sectional_correlation": 1,
+      "truth_case": "zero",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 1,
+          "repetitions": 8192,
+          "rate": 0.0001220703125,
+          "mcse": 0.00012206286169201552,
+          "wilson_95": [
+            2.1548732592319576e-05,
+            0.0006911857498941997
+          ]
+        },
+        "false_fail": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "joint_false": {
+          "count": 1,
+          "repetitions": 8192,
+          "rate": 0.0001220703125,
+          "mcse": 0.00012206286169201552,
+          "wilson_95": [
+            2.1548732592319576e-05,
+            0.0006911857498941997
+          ]
+        },
+        "coverage": {
+          "count": 8064,
+          "repetitions": 8192,
+          "rate": 0.984375,
+          "mcse": 0.0013702358594142852,
+          "wilson_95": [
+            0.9814534046803112,
+            0.9868425341654747
+          ]
+        },
+        "power": {
+          "count": 1,
+          "repetitions": 8192,
+          "rate": 0.0001220703125,
+          "mcse": 0.00012206286169201552,
+          "wilson_95": [
+            2.1548732592319576e-05,
+            0.0006911857498941997
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 256,
+      "family_size": 1,
+      "cross_sectional_correlation": 0,
+      "truth_case": "boundary",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 193,
+          "repetitions": 8192,
+          "rate": 0.0235595703125,
+          "mcse": 0.0016757591038451553,
+          "wilson_95": [
+            0.020491639598492328,
+            0.02707412418298383
+          ]
+        },
+        "false_fail": {
+          "count": 225,
+          "repetitions": 8192,
+          "rate": 0.0274658203125,
+          "mcse": 0.0018057339034479067,
+          "wilson_95": [
+            0.024142032145449882,
+            0.031232569852524553
+          ]
+        },
+        "joint_false": {
+          "count": 418,
+          "repetitions": 8192,
+          "rate": 0.051025390625,
+          "mcse": 0.0024312269072390537,
+          "wilson_95": [
+            0.04646718289409736,
+            0.05600447459713229
+          ]
+        },
+        "coverage": {
+          "count": 7774,
+          "repetitions": 8192,
+          "rate": 0.948974609375,
+          "mcse": 0.0024312269072390537,
+          "wilson_95": [
+            0.9439955254028677,
+            0.9535328171059027
+          ]
+        },
+        "power": {
+          "count": 193,
+          "repetitions": 8192,
+          "rate": 0.0235595703125,
+          "mcse": 0.0016757591038451553,
+          "wilson_95": [
+            0.020491639598492328,
+            0.02707412418298383
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 256,
+      "family_size": 1,
+      "cross_sectional_correlation": 0,
+      "truth_case": "positive",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "false_fail": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "joint_false": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "coverage": {
+          "count": 7794,
+          "repetitions": 8192,
+          "rate": 0.951416015625,
+          "mcse": 0.0023754003783935224,
+          "wilson_95": [
+            0.9465450187946195,
+            0.9558638475994622
+          ]
+        },
+        "power": {
+          "count": 8192,
+          "repetitions": 8192,
+          "rate": 1.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.9995312917117791,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 256,
+      "family_size": 1,
+      "cross_sectional_correlation": 0,
+      "truth_case": "zero",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 2,
+          "repetitions": 8192,
+          "rate": 0.000244140625,
+          "mcse": 0.00017261241678998972,
+          "wilson_95": [
+            6.69547186579587e-05,
+            0.0008898059580941317
+          ]
+        },
+        "false_fail": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "joint_false": {
+          "count": 2,
+          "repetitions": 8192,
+          "rate": 0.000244140625,
+          "mcse": 0.00017261241678998972,
+          "wilson_95": [
+            6.69547186579587e-05,
+            0.0008898059580941317
+          ]
+        },
+        "coverage": {
+          "count": 7765,
+          "repetitions": 8192,
+          "rate": 0.9478759765625,
+          "mcse": 0.002455838209413201,
+          "wilson_95": [
+            0.9428492505486891,
+            0.952482856211691
+          ]
+        },
+        "power": {
+          "count": 2,
+          "repetitions": 8192,
+          "rate": 0.000244140625,
+          "mcse": 0.00017261241678998972,
+          "wilson_95": [
+            6.69547186579587e-05,
+            0.0008898059580941317
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 256,
+      "family_size": 3,
+      "cross_sectional_correlation": 0,
+      "truth_case": "boundary",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 197,
+          "repetitions": 8192,
+          "rate": 0.0240478515625,
+          "mcse": 0.0016926120628855796,
+          "wilson_95": [
+            0.020946759249555524,
+            0.027595109308982922
+          ]
+        },
+        "false_fail": {
+          "count": 199,
+          "repetitions": 8192,
+          "rate": 0.0242919921875,
+          "mcse": 0.001700969511251117,
+          "wilson_95": [
+            0.021174453362805247,
+            0.02785546758426434
+          ]
+        },
+        "joint_false": {
+          "count": 392,
+          "repetitions": 8192,
+          "rate": 0.0478515625,
+          "mcse": 0.0023583345819204304,
+          "wilson_95": [
+            0.04343746386564249,
+            0.052689512574682316
+          ]
+        },
+        "coverage": {
+          "count": 7800,
+          "repetitions": 8192,
+          "rate": 0.9521484375,
+          "mcse": 0.0023583345819204304,
+          "wilson_95": [
+            0.9473104874253178,
+            0.9565625361343575
+          ]
+        },
+        "power": {
+          "count": 60,
+          "repetitions": 8192,
+          "rate": 0.00732421875,
+          "mcse": 0.0009420834940588303,
+          "wilson_95": [
+            0.005694735937531973,
+            0.009415544006623238
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 256,
+      "family_size": 3,
+      "cross_sectional_correlation": 0,
+      "truth_case": "positive",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 134,
+          "repetitions": 8192,
+          "rate": 0.016357421875,
+          "mcse": 0.0014014613181410026,
+          "wilson_95": [
+            0.013828598992734087,
+            0.019339619327073385
+          ]
+        },
+        "false_fail": {
+          "count": 140,
+          "repetitions": 8192,
+          "rate": 0.01708984375,
+          "mcse": 0.00143196032585724,
+          "wilson_95": [
+            0.01450114053580562,
+            0.020131234949595275
+          ]
+        },
+        "joint_false": {
+          "count": 273,
+          "repetitions": 8192,
+          "rate": 0.0333251953125,
+          "mcse": 0.001983040479834827,
+          "wilson_95": [
+            0.029652001188548285,
+            0.037435858134173564
+          ]
+        },
+        "coverage": {
+          "count": 7792,
+          "repetitions": 8192,
+          "rate": 0.951171875,
+          "mcse": 0.0023810556845592096,
+          "wilson_95": [
+            0.9462899275885469,
+            0.9556308864170037
+          ]
+        },
+        "power": {
+          "count": 8191,
+          "repetitions": 8192,
+          "rate": 0.9998779296875,
+          "mcse": 0.00012206286169201552,
+          "wilson_95": [
+            0.9993088142501059,
+            0.9999784512674077
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 256,
+      "family_size": 3,
+      "cross_sectional_correlation": 0,
+      "truth_case": "zero",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 1,
+          "repetitions": 8192,
+          "rate": 0.0001220703125,
+          "mcse": 0.00012206286169201552,
+          "wilson_95": [
+            2.1548732592319576e-05,
+            0.0006911857498941997
+          ]
+        },
+        "false_fail": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "joint_false": {
+          "count": 1,
+          "repetitions": 8192,
+          "rate": 0.0001220703125,
+          "mcse": 0.00012206286169201552,
+          "wilson_95": [
+            2.1548732592319576e-05,
+            0.0006911857498941997
+          ]
+        },
+        "coverage": {
+          "count": 7783,
+          "repetitions": 8192,
+          "rate": 0.9500732421875,
+          "mcse": 0.0024063026746170436,
+          "wilson_95": [
+            0.9451424113684133,
+            0.9545821668887473
+          ]
+        },
+        "power": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 256,
+      "family_size": 3,
+      "cross_sectional_correlation": 0.6,
+      "truth_case": "boundary",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 176,
+          "repetitions": 8192,
+          "rate": 0.021484375,
+          "mcse": 0.0016019548540308342,
+          "wilson_95": [
+            0.01856161897241285,
+            0.024855699506548607
+          ]
+        },
+        "false_fail": {
+          "count": 166,
+          "repetitions": 8192,
+          "rate": 0.020263671875,
+          "mcse": 0.0015567493973580337,
+          "wilson_95": [
+            0.017429794535676533,
+            0.023547262000629208
+          ]
+        },
+        "joint_false": {
+          "count": 342,
+          "repetitions": 8192,
+          "rate": 0.041748046875,
+          "mcse": 0.0022098508663933774,
+          "wilson_95": [
+            0.037627296785392714,
+            0.04629836994165354
+          ]
+        },
+        "coverage": {
+          "count": 7850,
+          "repetitions": 8192,
+          "rate": 0.958251953125,
+          "mcse": 0.0022098508663933774,
+          "wilson_95": [
+            0.9537016300583464,
+            0.9623727032146073
+          ]
+        },
+        "power": {
+          "count": 74,
+          "repetitions": 8192,
+          "rate": 0.009033203125,
+          "mcse": 0.0010453349426719216,
+          "wilson_95": [
+            0.007202098824756139,
+            0.011324547839117068
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 256,
+      "family_size": 3,
+      "cross_sectional_correlation": 0.6,
+      "truth_case": "positive",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 120,
+          "repetitions": 8192,
+          "rate": 0.0146484375,
+          "mcse": 0.0013273831006347257,
+          "wilson_95": [
+            0.012264983229877385,
+            0.01748686837021209
+          ]
+        },
+        "false_fail": {
+          "count": 118,
+          "repetitions": 8192,
+          "rate": 0.014404296875,
+          "mcse": 0.0013164381536627731,
+          "wilson_95": [
+            0.012042311419905638,
+            0.017221487791652695
+          ]
+        },
+        "joint_false": {
+          "count": 238,
+          "repetitions": 8192,
+          "rate": 0.029052734375,
+          "mcse": 0.0018556512410367663,
+          "wilson_95": [
+            0.025630620234272455,
+            0.03291632228915441
+          ]
+        },
+        "coverage": {
+          "count": 7846,
+          "repetitions": 8192,
+          "rate": 0.957763671875,
+          "mcse": 0.002222170028966369,
+          "wilson_95": [
+            0.953189478960285,
+            0.9619087495356065
+          ]
+        },
+        "power": {
+          "count": 8192,
+          "repetitions": 8192,
+          "rate": 1.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.9995312917117791,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 256,
+      "family_size": 3,
+      "cross_sectional_correlation": 0.6,
+      "truth_case": "zero",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "false_fail": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "joint_false": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "coverage": {
+          "count": 7814,
+          "repetitions": 8192,
+          "rate": 0.953857421875,
+          "mcse": 0.002317915971155591,
+          "wilson_95": [
+            0.9490977492338757,
+            0.9581916410455176
+          ]
+        },
+        "power": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 256,
+      "family_size": 3,
+      "cross_sectional_correlation": 1,
+      "truth_case": "boundary",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 61,
+          "repetitions": 8192,
+          "rate": 0.0074462890625,
+          "mcse": 0.000949843341427476,
+          "wilson_95": [
+            0.005801667260752151,
+            0.009552638877668633
+          ]
+        },
+        "false_fail": {
+          "count": 63,
+          "repetitions": 8192,
+          "rate": 0.0076904296875,
+          "mcse": 0.0009651702369373648,
+          "wilson_95": [
+            0.006015899015446159,
+            0.009826459511505766
+          ]
+        },
+        "joint_false": {
+          "count": 124,
+          "repetitions": 8192,
+          "rate": 0.01513671875,
+          "mcse": 0.0013489904399098566,
+          "wilson_95": [
+            0.012710874002019115,
+            0.018017082375132644
+          ]
+        },
+        "coverage": {
+          "count": 8068,
+          "repetitions": 8192,
+          "rate": 0.98486328125,
+          "mcse": 0.0013489904399098566,
+          "wilson_95": [
+            0.9819829176248673,
+            0.9872891259979808
+          ]
+        },
+        "power": {
+          "count": 61,
+          "repetitions": 8192,
+          "rate": 0.0074462890625,
+          "mcse": 0.000949843341427476,
+          "wilson_95": [
+            0.005801667260752151,
+            0.009552638877668633
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 256,
+      "family_size": 3,
+      "cross_sectional_correlation": 1,
+      "truth_case": "positive",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 67,
+          "repetitions": 8192,
+          "rate": 0.0081787109375,
+          "mcse": 0.0009950941445688822,
+          "wilson_95": [
+            0.006445761028198023,
+            0.010372702275816185
+          ]
+        },
+        "false_fail": {
+          "count": 75,
+          "repetitions": 8192,
+          "rate": 0.0091552734375,
+          "mcse": 0.0010523094954164524,
+          "wilson_95": [
+            0.0073105364757486985,
+            0.011460136382390079
+          ]
+        },
+        "joint_false": {
+          "count": 142,
+          "repetitions": 8192,
+          "rate": 0.017333984375,
+          "mcse": 0.0014419732269335894,
+          "wilson_95": [
+            0.01472561862560024,
+            0.0203948092483318
+          ]
+        },
+        "coverage": {
+          "count": 8050,
+          "repetitions": 8192,
+          "rate": 0.982666015625,
+          "mcse": 0.0014419732269335894,
+          "wilson_95": [
+            0.9796051907516682,
+            0.9852743813743997
+          ]
+        },
+        "power": {
+          "count": 8192,
+          "repetitions": 8192,
+          "rate": 1.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.9995312917117791,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 256,
+      "family_size": 3,
+      "cross_sectional_correlation": 1,
+      "truth_case": "zero",
+      "eligibility": "WITHIN_DESIGN",
+      "meets_locked_thresholds": true,
+      "rates": {
+        "false_pass": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "false_fail": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "joint_false": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        },
+        "coverage": {
+          "count": 8053,
+          "repetitions": 8192,
+          "rate": 0.9830322265625,
+          "mcse": 0.0014269256153279031,
+          "wilson_95": [
+            0.9800006070148215,
+            0.9856110436940431
+          ]
+        },
+        "power": {
+          "count": 0,
+          "repetitions": 8192,
+          "rate": 0.0,
+          "mcse": 0.0,
+          "wilson_95": [
+            0.0,
+            0.0004687082882209483
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 32,
+      "family_size": 3,
+      "cross_sectional_correlation": 0.6,
+      "truth_case": "positive",
+      "eligibility": "INCONCLUSIVE_OUTSIDE_DESIGN",
+      "meets_locked_thresholds": false,
+      "rates": {
+        "false_pass": {
+          "count": 111,
+          "repetitions": 8192,
+          "rate": 0.0135498046875,
+          "mcse": 0.0012773476911459938,
+          "wilson_95": [
+            0.011264475933283506,
+            0.01629113991841583
+          ]
+        },
+        "false_fail": {
+          "count": 141,
+          "repetitions": 8192,
+          "rate": 0.0172119140625,
+          "mcse": 0.0014369761306300896,
+          "wilson_95": [
+            0.014613361435697882,
+            0.020263040243968588
+          ]
+        },
+        "joint_false": {
+          "count": 252,
+          "repetitions": 8192,
+          "rate": 0.03076171875,
+          "mcse": 0.0019077682033640337,
+          "wilson_95": [
+            0.02723690983975153,
+            0.034726399403393324
+          ]
+        },
+        "coverage": {
+          "count": 7850,
+          "repetitions": 8192,
+          "rate": 0.958251953125,
+          "mcse": 0.0022098508663933774,
+          "wilson_95": [
+            0.9537016300583464,
+            0.9623727032146073
+          ]
+        },
+        "power": {
+          "count": 3361,
+          "repetitions": 8192,
+          "rate": 0.4102783203125,
+          "mcse": 0.005434603442245758,
+          "wilson_95": [
+            0.3996711601021812,
+            0.4209695871126241
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "sample_size": 64,
+      "family_size": 3,
+      "cross_sectional_correlation": 0.6,
+      "truth_case": "positive",
+      "eligibility": "INCONCLUSIVE_OUTSIDE_DESIGN",
+      "meets_locked_thresholds": false,
+      "rates": {
+        "false_pass": {
+          "count": 145,
+          "repetitions": 8192,
+          "rate": 0.0177001953125,
+          "mcse": 0.0014568541865603293,
+          "wilson_95": [
+            0.015062604233269088,
+            0.020789902223459663
+          ]
+        },
+        "false_fail": {
+          "count": 123,
+          "repetitions": 8192,
+          "rate": 0.0150146484375,
+          "mcse": 0.0013436232121234793,
+          "wilson_95": [
+            0.012599334283366743,
+            0.017884595899519445
+          ]
+        },
+        "joint_false": {
+          "count": 268,
+          "repetitions": 8192,
+          "rate": 0.03271484375,
+          "mcse": 0.0019654170308183692,
+          "wilson_95": [
+            0.029076397629069883,
+            0.036791330722324114
+          ]
+        },
+        "coverage": {
+          "count": 7817,
+          "repetitions": 8192,
+          "rate": 0.9542236328125,
+          "mcse": 0.0023091427116614586,
+          "wilson_95": [
+            0.9494809528078442,
+            0.9585405160543458
+          ]
+        },
+        "power": {
+          "count": 6342,
+          "repetitions": 8192,
+          "rate": 0.774169921875,
+          "mcse": 0.004619703126282302,
+          "wilson_95": [
+            0.7649881745310346,
+            0.7830946577894379
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "ar",
+      "sample_size": 128,
+      "family_size": 3,
+      "cross_sectional_correlation": 0.6,
+      "truth_case": "boundary",
+      "eligibility": "INCONCLUSIVE_OUTSIDE_DESIGN",
+      "meets_locked_thresholds": false,
+      "rates": {
+        "false_pass": {
+          "count": 1648,
+          "repetitions": 8192,
+          "rate": 0.201171875,
+          "mcse": 0.004429098446683381,
+          "wilson_95": [
+            0.19263196928680043,
+            0.20999190715108162
+          ]
+        },
+        "false_fail": {
+          "count": 1684,
+          "repetitions": 8192,
+          "rate": 0.20556640625,
+          "mcse": 0.004464881122320897,
+          "wilson_95": [
+            0.196954366250143,
+            0.21445445318129963
+          ]
+        },
+        "joint_false": {
+          "count": 3317,
+          "repetitions": 8192,
+          "rate": 0.4049072265625,
+          "mcse": 0.005423443627102878,
+          "wilson_95": [
+            0.3943244411066088,
+            0.41557915356051134
+          ]
+        },
+        "coverage": {
+          "count": 4875,
+          "repetitions": 8192,
+          "rate": 0.5950927734375,
+          "mcse": 0.005423443627102878,
+          "wilson_95": [
+            0.5844208464394887,
+            0.6056755588933911
+          ]
+        },
+        "power": {
+          "count": 791,
+          "repetitions": 8192,
+          "rate": 0.0965576171875,
+          "mcse": 0.003263236337646037,
+          "wilson_95": [
+            0.09034959191555633,
+            0.1031438360367313
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "student",
+      "sample_size": 128,
+      "family_size": 3,
+      "cross_sectional_correlation": 0.6,
+      "truth_case": "boundary",
+      "eligibility": "INCONCLUSIVE_OUTSIDE_DESIGN",
+      "meets_locked_thresholds": false,
+      "rates": {
+        "false_pass": {
+          "count": 149,
+          "repetitions": 8192,
+          "rate": 0.0181884765625,
+          "mcse": 0.001476444930952448,
+          "wilson_95": [
+            0.015512404501714006,
+            0.021316206732077028
+          ]
+        },
+        "false_fail": {
+          "count": 151,
+          "repetitions": 8192,
+          "rate": 0.0184326171875,
+          "mcse": 0.001486136118557364,
+          "wilson_95": [
+            0.0157375068305105,
+            0.02157915679181168
+          ]
+        },
+        "joint_false": {
+          "count": 300,
+          "repetitions": 8192,
+          "rate": 0.03662109375,
+          "mcse": 0.0020752443980975276,
+          "wilson_95": [
+            0.03276603640292497,
+            0.04091053016496729
+          ]
+        },
+        "coverage": {
+          "count": 7892,
+          "repetitions": 8192,
+          "rate": 0.96337890625,
+          "mcse": 0.0020752443980975276,
+          "wilson_95": [
+            0.9590894698350327,
+            0.967233963597075
+          ]
+        },
+        "power": {
+          "count": 58,
+          "repetitions": 8192,
+          "rate": 0.007080078125,
+          "mcse": 0.0009263629250405241,
+          "wilson_95": [
+            0.005481257610333418,
+            0.009140969945290652
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "clustered",
+      "sample_size": 128,
+      "family_size": 3,
+      "cross_sectional_correlation": 0.6,
+      "truth_case": "boundary",
+      "eligibility": "INCONCLUSIVE_OUTSIDE_DESIGN",
+      "meets_locked_thresholds": false,
+      "rates": {
+        "false_pass": {
+          "count": 179,
+          "repetitions": 8192,
+          "rate": 0.0218505859375,
+          "mcse": 0.001615247849161149,
+          "wilson_95": [
+            0.018901688398290168,
+            0.025247708663468
+          ]
+        },
+        "false_fail": {
+          "count": 167,
+          "repetitions": 8192,
+          "rate": 0.0203857421875,
+          "mcse": 0.0015613340846523105,
+          "wilson_95": [
+            0.017542852346652604,
+            0.023678230383918714
+          ]
+        },
+        "joint_false": {
+          "count": 346,
+          "repetitions": 8192,
+          "rate": 0.042236328125,
+          "mcse": 0.002222170028966369,
+          "wilson_95": [
+            0.0380912504643936,
+            0.046810521039714933
+          ]
+        },
+        "coverage": {
+          "count": 7846,
+          "repetitions": 8192,
+          "rate": 0.957763671875,
+          "mcse": 0.002222170028966369,
+          "wilson_95": [
+            0.953189478960285,
+            0.9619087495356065
+          ]
+        },
+        "power": {
+          "count": 84,
+          "repetitions": 8192,
+          "rate": 0.01025390625,
+          "mcse": 0.001113042115578644,
+          "wilson_95": [
+            0.008290396631927687,
+            0.01267651197460123
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "overlap",
+      "sample_size": 128,
+      "family_size": 3,
+      "cross_sectional_correlation": 0.6,
+      "truth_case": "boundary",
+      "eligibility": "INCONCLUSIVE_OUTSIDE_DESIGN",
+      "meets_locked_thresholds": false,
+      "rates": {
+        "false_pass": {
+          "count": 2279,
+          "repetitions": 8192,
+          "rate": 0.2781982421875,
+          "mcse": 0.004950980167408954,
+          "wilson_95": [
+            0.2686001770721844,
+            0.288004227947273
+          ]
+        },
+        "false_fail": {
+          "count": 2342,
+          "repetitions": 8192,
+          "rate": 0.285888671875,
+          "mcse": 0.004992136628855496,
+          "wilson_95": [
+            0.2762063981493211,
+            0.29577165710886727
+          ]
+        },
+        "joint_false": {
+          "count": 4550,
+          "repetitions": 8192,
+          "rate": 0.555419921875,
+          "mcse": 0.005490232718664915,
+          "wilson_95": [
+            0.5446357784438927,
+            0.5661521137526766
+          ]
+        },
+        "coverage": {
+          "count": 3642,
+          "repetitions": 8192,
+          "rate": 0.444580078125,
+          "mcse": 0.005490232718664915,
+          "wilson_95": [
+            0.43384788624732346,
+            0.4553642215561073
+          ]
+        },
+        "power": {
+          "count": 1175,
+          "repetitions": 8192,
+          "rate": 0.1434326171875,
+          "mcse": 0.003872663444904617,
+          "wilson_95": [
+            0.13600940128565464,
+            0.1511900852646123
+          ]
+        }
+      }
+    },
+    {
+      "distribution": "break",
+      "sample_size": 128,
+      "family_size": 3,
+      "cross_sectional_correlation": 0.6,
+      "truth_case": "boundary",
+      "eligibility": "INCONCLUSIVE_OUTSIDE_DESIGN",
+      "meets_locked_thresholds": false,
+      "rates": {
+        "false_pass": {
+          "count": 61,
+          "repetitions": 8192,
+          "rate": 0.0074462890625,
+          "mcse": 0.000949843341427476,
+          "wilson_95": [
+            0.005801667260752151,
+            0.009552638877668633
+          ]
+        },
+        "false_fail": {
+          "count": 94,
+          "repetitions": 8192,
+          "rate": 0.011474609375,
+          "mcse": 0.0011767058093899037,
+          "wilson_95": [
+            0.009386483372261455,
+            0.014020687176923171
+          ]
+        },
+        "joint_false": {
+          "count": 155,
+          "repetitions": 8192,
+          "rate": 0.0189208984375,
+          "mcse": 0.0015053168319746502,
+          "wilson_95": [
+            0.016188102943013885,
+            0.022104665456370576
+          ]
+        },
+        "coverage": {
+          "count": 8037,
+          "repetitions": 8192,
+          "rate": 0.9810791015625,
+          "mcse": 0.0015053168319746502,
+          "wilson_95": [
+            0.9778953345436294,
+            0.983811897056986
+          ]
+        },
+        "power": {
+          "count": 25,
+          "repetitions": 8192,
+          "rate": 0.0030517578125,
+          "mcse": 0.0006094195282963742,
+          "wilson_95": [
+            0.0020680170861379936,
+            0.004501346058722231
+          ]
+        }
+      }
+    }
+  ]
+}
