@@ -1,0 +1,2 @@
+Synthetic CLI PASS: init, seal-handoff, backup, verify-backup, restore, activate-restore.
+Runtime activated in the test namespace. No SuperMind invocation.

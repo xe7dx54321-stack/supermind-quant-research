@@ -12,7 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from control import custody, ledger
+from control import continuity, custody, ledger
 from control.canonical import ControlError, identifier
 from control.service import Service
 from control.socket_server import Broker, request
@@ -107,6 +107,18 @@ def main():
     restore.add_argument("backup", type=Path)
     restore.add_argument("state", type=Path)
     restore.add_argument("expected_manifest_sha")
+    migrate = modes.add_parser("migrate")
+    migrate.add_argument("state", type=Path)
+    seal = modes.add_parser("seal-handoff")
+    seal.add_argument("state", type=Path)
+    seal.add_argument("checkpoint", type=Path)
+    seal.add_argument("--operator", required=True)
+    seal.add_argument("--reason", required=True)
+    activate = modes.add_parser("activate-restore")
+    activate.add_argument("state", type=Path)
+    activate.add_argument("checkpoint", type=Path)
+    activate.add_argument("expected_checkpoint_sha")
+    activate.add_argument("--operator", required=True)
     args = parser.parse_args()
     try:
         if args.mode == "init":
@@ -131,9 +143,25 @@ def main():
             result = custody.backup(args.state, args.directory)
         elif args.mode == "verify-backup":
             result = custody.detached_checkpoint(args.directory)
-        else:
+        elif args.mode == "restore":
             result = custody.restore(
                 args.backup, args.state, args.expected_manifest_sha
+            )
+        elif args.mode == "migrate":
+            state = custody.private_root(args.state)
+            with continuity.offline_broker(state):
+                migrated = ledger.migrate(state / "ledger.sqlite3")
+            result = {"migrated": migrated}
+        elif args.mode == "seal-handoff":
+            result = continuity.seal(
+                args.state, args.checkpoint, operator=args.operator, why=args.reason
+            )
+        else:
+            result = continuity.activate(
+                args.state,
+                args.checkpoint,
+                args.expected_checkpoint_sha,
+                operator=args.operator,
             )
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except KeyboardInterrupt:

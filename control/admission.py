@@ -108,6 +108,8 @@ def decide(snapshot, matrix):
         "independent_authorization": snapshot.get("independent_authorized") is True,
         "final_sample": snapshot.get("final_sample_verified") is True,
         "policy_version": snapshot.get("policy_version") == POLICY,
+        "component_qualifications": snapshot.get("component_qualifications", True)
+        is True,
     }
     blocked.extend(name for name, valid in prerequisites.items() if not valid)
 

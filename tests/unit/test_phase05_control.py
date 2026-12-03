@@ -4,13 +4,14 @@ from pathlib import Path
 import base64
 import json
 import os
+import re
 import socket
 import sqlite3
 import threading
 
 import pytest
 
-from control import custody, ledger, store
+from control import continuity, custody, ledger, qualification, store
 from control.canonical import ControlError, digest, now
 from control.service import Service
 from control.socket_server import Broker, peer_uid, request
@@ -36,19 +37,22 @@ def template(name):
 
 
 class Fixture:
-    def __init__(self, root, *, remote_limit=3):
-        root.mkdir(mode=0o700)
-        ledger.initialize(
-            root / "ledger.sqlite3",
-            "test",
-            [
-                ("commander", ADMIN, "COMMANDER"),
-                ("research", RESEARCH, "RESEARCH"),
-                ("auditor", AUDIT, "AUDIT"),
-            ],
-        )
-        self.service = Service(root)
-        self.task = template("research_task")
+    def __init__(self, root, *, remote_limit=3, service=None, suffix=""):
+        if service is None:
+            root.mkdir(mode=0o700)
+            ledger.initialize(
+                root / "ledger.sqlite3",
+                "test",
+                [
+                    ("commander", ADMIN, "COMMANDER"),
+                    ("research", RESEARCH, "RESEARCH"),
+                    ("auditor", AUDIT, "AUDIT"),
+                ],
+            )
+            service = Service(root)
+        self.service = service
+        self.suffix = suffix
+        self.task = self.namespaced(template("research_task"))
         self.task["budget"]["limits"].update(
             remote_runs=remote_limit, candidates=8, freezes=2
         )
@@ -62,20 +66,36 @@ class Fixture:
         )
         self.research_grant = self.grant("research", "RESEARCH", "*")
         self.audit_grant = self.grant("auditor", "AUDIT", "*")
-        self.call(RESEARCH, "register", payload=template("hypothesis"))
-        self.call(RESEARCH, "register", payload=template("factor"))
+        self.call(RESEARCH, "register", payload=self.namespaced(template("hypothesis")))
+        self.call(RESEARCH, "register", payload=self.namespaced(template("factor")))
         self.code = self.upload(
             RESEARCH, b"frozen synthetic strategy", "RESEARCH", "code"
         )
         self.config = self.upload(
             RESEARCH, b"frozen synthetic configuration", "RESEARCH", "config"
         )
-        self.strategy = template("strategy")
+        self.strategy = self.namespaced(template("strategy"))
         self.strategy.update(
             code_version=self.code["sha256"], config_version=self.config["sha256"]
         )
         self.call(RESEARCH, "register", payload=self.strategy)
-        self.exp = self.make_experiment(self.strategy["id"], "exp-sim-strategy")
+        self.exp = self.make_experiment(
+            self.strategy["id"], self.namespaced("exp-sim-strategy")
+        )
+
+    def namespaced(self, value):
+        if not self.suffix:
+            return value
+        if isinstance(value, dict):
+            return {key: self.namespaced(element) for key, element in value.items()}
+        if isinstance(value, list):
+            return [self.namespaced(element) for element in value]
+        if isinstance(value, str) and re.fullmatch(
+            r"(?:task|hyp|fac|str|exp|res|cand|audsub|aplan|acheck|aev)-[a-z0-9-]+",
+            value,
+        ):
+            return f"{value}-{self.suffix}"
+        return value
 
     def call(self, uid, operation, **args):
         return self.service.call(uid, operation, args)
@@ -103,7 +123,7 @@ class Fixture:
         )
 
     def make_experiment(self, subject, exp_id):
-        experiment = template("experiment")
+        experiment = self.namespaced(template("experiment"))
         experiment.update(
             id=exp_id,
             subject_id=subject,
@@ -131,7 +151,7 @@ class Fixture:
         self.completed = self.call(
             RESEARCH, "dispatch", attempt_id=reserved["attempt_id"]
         )
-        result = template("experiment_result")
+        result = self.namespaced(template("experiment_result"))
         result.update(
             code_version=self.exp["code_version"],
             config_version=self.exp["config_version"],
@@ -143,7 +163,7 @@ class Fixture:
 
     def freeze(self):
         self.complete()
-        self.document = template("candidate")
+        self.document = self.namespaced(template("candidate"))
         self.document.update(
             status="DRAFT",
             frozen_at=None,
@@ -186,7 +206,7 @@ class Fixture:
 
     def submit(self):
         self.freeze()
-        submission = template("audit_submission")
+        submission = self.namespaced(template("audit_submission"))
         for key in (
             "experiment_ids",
             "result_ids",
@@ -206,9 +226,13 @@ class Fixture:
         start="2001-01-02",
         end="2001-06-29",
     ):
+        sample_id = f"{sample_id}-{self.suffix}" if self.suffix else sample_id
         if artifact is None:
             artifact = self.upload(
-                ADMIN, b"artificial final sample bytes", "HOLDOUT", "synthetic-sample"
+                ADMIN,
+                f"artificial final sample bytes{self.suffix}".encode(),
+                "HOLDOUT",
+                "synthetic-sample",
             )
         self.call(
             ADMIN,
@@ -225,10 +249,10 @@ class Fixture:
         self.sample_artifact = artifact
         return sample_id
 
-    def lock(self, method="synthetic-confirmation"):
+    def lock(self, method="synthetic-confirmation", *, sample_options=None):
         self.submit()
-        sample = self.sample()
-        plan = read_record(AUDIT_TEMPLATE / "plan.yaml")
+        sample = self.sample(**(sample_options or {}))
+        plan = self.namespaced(read_record(AUDIT_TEMPLATE / "plan.yaml"))
         plan.update(
             status="DRAFT",
             locked_at=None,
@@ -246,8 +270,8 @@ class Fixture:
         self.plan = self.call(AUDIT, "lock_plan", payload=plan, sample_id=sample)
         return self.plan["plan_id"]
 
-    def findings(self, method="synthetic-confirmation"):
-        plan = self.lock(method)
+    def findings(self, method="synthetic-confirmation", *, sample_options=None):
+        plan = self.lock(method, sample_options=sample_options)
         self.grant("auditor", "FINAL_EXECUTION", plan)
         self.call(AUDIT, "execute_final", plan_id=plan)
         proof = self.upload(
@@ -255,7 +279,7 @@ class Fixture:
         )
         method_info = self.call(AUDIT, "test_method", plan_id=plan, method_id=method)
         for path in sorted(AUDIT_TEMPLATE.glob("check-*.yaml")):
-            check = read_record(path)
+            check = self.namespaced(read_record(path))
             check["created_at"] = now()
             if check["first_results_access_at"]:
                 check["first_results_access_at"] = now()
@@ -711,3 +735,504 @@ def test_production_same_uid_is_refused(tmp_path):
     )
     with pytest.raises(ControlError, match="distinct"):
         Service(root)
+
+
+def report_old_exposure(env, sample_id="sample-final", evidence_id=None):
+    if evidence_id is None:
+        evidence_id = env.upload(
+            ADMIN, b"synthetic reviewed exposure chronology", "CONTROL", "old-exposure"
+        )["artifact_id"]
+    return env.call(
+        ADMIN,
+        "record_sample_exposure",
+        sample_id=sample_id,
+        evidence_id=evidence_id,
+        observed_at="2005-01-01T00:00:00Z",
+        why="verified prior contact",
+    )
+
+
+def approve(env, **sample_options):
+    plan = env.findings(sample_options=sample_options)
+    candidate = env.frozen["candidate_id"]
+    assert env.call(ADMIN, "admit", plan_id=plan)["status"] == "TEST_APPROVED"
+    assert env.call(ADMIN, "qualification_status", candidate_id=candidate)["effective"]
+    return plan, candidate
+
+
+def test_j01_a01_exposure_before_admission_blocks_approval(env):
+    plan = env.findings()
+    report_old_exposure(env)
+    verdict = env.call(ADMIN, "admit", plan_id=plan)
+    assert verdict["status"] == "PENDING_EVIDENCE"
+    assert "final_sample" in verdict["blocked"]
+    state = env.call(
+        ADMIN, "qualification_status", candidate_id=env.frozen["candidate_id"]
+    )
+    assert state["status"] == "NOT_QUALIFIED" and not state["effective"]
+
+
+def test_j01_a02_historical_approval_survives_qualification_revocation(env):
+    plan, candidate = approve(env)
+    with ledger.transaction(env.service.db, write=False) as db:
+        original = dict(db.execute("SELECT * FROM admissions").fetchone())
+    report_old_exposure(env)
+    outcome = env.call(ADMIN, "qualification_status", candidate_id=candidate)
+    assert outcome == {
+        "status": "REVOKED",
+        "effective": False,
+        "plan_id": plan,
+        "admission_seq": original["seq"],
+        "namespace": "test",
+    }
+    with ledger.transaction(env.service.db, write=False) as db:
+        assert dict(db.execute("SELECT * FROM admissions").fetchone()) == original
+        invalidation = db.execute(
+            "SELECT e.* FROM qualification_events q JOIN events e ON e.seq=q.trigger_event_seq "
+            "WHERE q.status='REVOKED'"
+        ).fetchone()
+        details = json.loads(invalidation["payload"])
+        trigger = db.execute(
+            "SELECT * FROM events WHERE seq=?", (details["trigger_event_seq"],)
+        ).fetchone()
+        assert invalidation["actor"] == "commander" and invalidation["at"]
+        assert (
+            details["plan_id"] == plan and details["admission_seq"] == original["seq"]
+        )
+        assert details["cause"] == "SAMPLE_EXPOSURE" and details["reason"]
+        assert trigger["action"] == "EXPOSURE_EVIDENCE"
+        assert json.loads(trigger["payload"])["evidence_id"]
+
+
+def test_j01_a03_overlapping_exposure_revokes_every_affected_approval(env):
+    _, first = approve(env)
+    later = Fixture(None, service=env.service, suffix="later")
+    _, second = approve(later, start="2001-07-01", end="2001-12-31")
+    exposure = env.upload(
+        ADMIN, b"distinct spanning sample", "HOLDOUT", "spanning-sample"
+    )
+    env.sample(
+        "sample-spanning", artifact=exposure, start="2001-06-29", end="2001-07-01"
+    )
+    report_old_exposure(env, "sample-spanning")
+    for candidate in (first, second):
+        assert (
+            env.call(ADMIN, "qualification_status", candidate_id=candidate)["status"]
+            == "REVOKED"
+        )
+
+
+def test_j01_a04_unrelated_approval_is_unchanged(env):
+    _, exposed = approve(env)
+    other = Fixture(None, service=env.service, suffix="separate")
+    _, safe = approve(other, dataset="dataset-independent")
+    report_old_exposure(env)
+    assert (
+        env.call(ADMIN, "qualification_status", candidate_id=exposed)["status"]
+        == "REVOKED"
+    )
+    assert env.call(ADMIN, "qualification_status", candidate_id=safe)["effective"]
+
+
+def test_j01_a05_duplicate_discovery_and_revocation_are_idempotent(env):
+    _, candidate = approve(env)
+    proof = env.upload(ADMIN, b"synthetic evidence", "CONTROL", "old-exposure")[
+        "artifact_id"
+    ]
+    for _ in range(2):
+        report_old_exposure(env, evidence_id=proof)
+        env.call(
+            ADMIN,
+            "invalidate_qualification",
+            candidate_id=candidate,
+            status="REVOKED",
+            cause="MATERIAL_EVIDENCE",
+            evidence_id=proof,
+            why="same evidence was reviewed",
+        )
+    with ledger.transaction(env.service.db, write=False) as db:
+        assert (
+            db.execute(
+                "SELECT count(*) FROM sample_events WHERE action='EXTERNAL_EXPOSURE'"
+            ).fetchone()[0]
+            == 1
+        )
+        assert (
+            db.execute(
+                "SELECT count(*) FROM qualification_events WHERE status='REVOKED'"
+            ).fetchone()[0]
+            == 1
+        )
+
+
+def test_j01_a06_relabelled_seen_sample_cannot_secure_new_approval(env):
+    plan, candidate = approve(env)
+    report_old_exposure(env)
+    assert not env.call(ADMIN, "qualification_status", candidate_id=candidate)[
+        "effective"
+    ]
+    with pytest.raises(ControlError, match="overlap or repeat"):
+        env.call(AUDIT, "execute_final", plan_id=plan)
+    replacement = Fixture(None, service=env.service, suffix="replacement")
+    with pytest.raises(ControlError, match="unavailable or was already seen"):
+        replacement.lock(sample_options={"start": "2001-03-01", "end": "2001-09-01"})
+
+
+def test_j01_component_suspension_and_revocation_propagate_to_linked_approval(env):
+    _, component = approve(env)
+    other = Fixture(None, service=env.service, suffix="dependent")
+    _, dependent = approve(other, dataset="dataset-independent")
+    subject = {"portfolio_type": "MULTI_STRATEGY", "components": [env.strategy["id"]]}
+    # A test qualification acts as a linked portfolio approval here; the link is footprint of the admission gate.
+    with ledger.transaction(env.service.db) as db:
+        (parent,) = qualification.component_approvals(db, subject)
+        child = qualification.current(db, dependent)["admission_seq"]
+        db.execute("INSERT INTO qualification_components VALUES(?,?)", (child, parent))
+    proof = env.upload(
+        ADMIN, b"synthetic confirmed integrity error", "CONTROL", "integrity"
+    )["artifact_id"]
+    for status in ("SUSPENDED", "REVOKED"):
+        env.call(
+            ADMIN,
+            "invalidate_qualification",
+            candidate_id=component,
+            status=status,
+            cause="FREEZE_INTEGRITY",
+            evidence_id=proof,
+            why="component evidence invalid",
+        )
+        assert (
+            env.call(ADMIN, "qualification_status", candidate_id=dependent)["status"]
+            == status
+        )
+    with ledger.transaction(env.service.db, write=False) as db:
+        assert qualification.component_approvals(db, subject) is None
+
+
+def backup_restore(env, folder):
+    backup = folder / "backup"
+    manifest = custody.backup(env.service.root, backup)
+    recovered = folder / "recovered"
+    restored = custody.restore(backup, recovered, manifest["manifest_sha256"])
+    return backup, restored, Service(recovered)
+
+
+def seal_for_recovery(env, folder):
+    trust = folder / "independent"
+    trust.mkdir(mode=0o700)
+    checkpoint = trust / "latest.json"
+    receipt = continuity.seal(
+        env.service.root,
+        checkpoint,
+        operator="custodian",
+        why="authorized synthetic handoff",
+    )
+    return checkpoint, receipt["checkpoint_sha256"]
+
+
+def activate_recovery(recovered, checkpoint, expected_sha):
+    return continuity.activate(
+        recovered.root, checkpoint, expected_sha, operator="custodian"
+    )
+
+
+def test_j01_b01_restore_bytes_and_business_snapshot_verify(env, tmp_path):
+    env.freeze()
+    backup, restored, recovered = backup_restore(env, tmp_path)
+    assert restored == custody.detached_checkpoint(backup)
+    assert (
+        recovered.call(ADMIN, "status", {"task_id": env.task_id})["instance_status"]
+        == "QUARANTINED"
+    )
+    with ledger.transaction(env.service.db, write=False) as db:
+        original = continuity.snapshot(db, env.service.root)
+    with ledger.transaction(recovered.db, write=False) as db:
+        assert original == continuity.snapshot(db, recovered.root)
+    # Even pointing a broker straight at backup bytes cannot bypass isolation.
+    with pytest.raises(ControlError, match="active custody binding"):
+        Service(backup).call(RESEARCH, "reserve", {})
+
+
+def test_j01_b02_stale_backup_cannot_repeat_final_sample_read(env, tmp_path):
+    plan = env.lock()
+    env.grant("auditor", "FINAL_EXECUTION", plan)
+    _, _, recovered = backup_restore(env, tmp_path)
+    env.call(AUDIT, "execute_final", plan_id=plan)
+    with pytest.raises(ControlError, match="active custody binding"):
+        recovered.call(AUDIT, "execute_final", {"plan_id": plan})
+    with pytest.raises(ControlError, match="differs from the latest trusted"):
+        activate_recovery(recovered, *seal_for_recovery(env, tmp_path))
+
+
+def reserve_on_recovered(env, recovered):
+    return recovered.call(
+        RESEARCH,
+        "reserve",
+        {
+            "task_id": env.task_id,
+            "request_id": "request-recovered",
+            "experiment_ids": [env.exp["id"]],
+            "recipe": "SIMULATED",
+            "scope": "synthetic",
+            "resources": RESOURCES,
+        },
+    )
+
+
+def test_j01_b03_stale_backup_cannot_renew_consumed_budget(tmp_path):
+    env = Fixture(tmp_path / "state", remote_limit=1)
+    _, _, recovered = backup_restore(env, tmp_path)
+    attempt = env.reserve()["attempt_id"]
+    env.call(RESEARCH, "dispatch", attempt_id=attempt)
+    assert (
+        env.call(RESEARCH, "status", task_id=env.task_id)["budget"]["remote_runs"][
+            "used"
+        ]
+        == 1
+    )
+    with pytest.raises(ControlError, match="active custody binding"):
+        reserve_on_recovered(env, recovered)
+    with pytest.raises(ControlError, match="differs from the latest trusted"):
+        activate_recovery(recovered, *seal_for_recovery(env, tmp_path))
+
+
+def test_j01_b04_stale_backup_cannot_revive_revoked_authorization(env, tmp_path):
+    _, _, recovered = backup_restore(env, tmp_path)
+    env.call(
+        ADMIN,
+        "revoke",
+        authorization_id=env.research_grant,
+        why="withdraw authorization",
+    )
+    with pytest.raises(ControlError, match="active custody binding"):
+        reserve_on_recovered(env, recovered)
+    with pytest.raises(ControlError, match="differs from the latest trusted"):
+        activate_recovery(recovered, *seal_for_recovery(env, tmp_path))
+
+
+def test_j01_b05_stale_reservation_cannot_redispatch_uncertain_worker(env, tmp_path):
+    attempt = env.reserve()["attempt_id"]
+    _, _, recovered = backup_restore(env, tmp_path)
+    assert (
+        env.call(RESEARCH, "dispatch", attempt_id=attempt, scenario="UNKNOWN")["state"]
+        == "UNKNOWN"
+    )
+    with pytest.raises(ControlError, match="active custody binding"):
+        recovered.call(RESEARCH, "dispatch", {"attempt_id": attempt})
+    trusted = tmp_path / "trusted"
+    trusted.mkdir(mode=0o700)
+    with pytest.raises(ControlError, match="unresolved remote attempts"):
+        continuity.seal(
+            env.service.root,
+            trusted / "latest.json",
+            operator="custodian",
+            why="handoff",
+        )
+    proof = env.upload(ADMIN, b"synthetic reconciled failure", "CONTROL", "reconcile")[
+        "artifact_id"
+    ]
+    env.call(
+        ADMIN,
+        "reconcile",
+        attempt_id=attempt,
+        status="FAILED",
+        actual=RESOURCES,
+        evidence_id=proof,
+        why="provider confirmed failure",
+    )
+    checkpoint = seal_for_recovery(env, tmp_path)
+    latest = tmp_path / "latest"
+    latest.mkdir()
+    _, _, fresh = backup_restore(env, latest)
+    with pytest.raises(ControlError, match="differs from the latest trusted"):
+        activate_recovery(recovered, *checkpoint)
+    activate_recovery(fresh, *checkpoint)
+    assert fresh.call(RESEARCH, "dispatch", {"attempt_id": attempt}) == {
+        "attempt_id": attempt,
+        "state": "FAILED",
+        "duplicate": True,
+    }
+
+
+def test_j01_b06_missing_latest_checkpoint_keeps_every_mutation_isolated(env, tmp_path):
+    _, _, recovered = backup_restore(env, tmp_path)
+    trust = tmp_path / "trust"
+    trust.mkdir(mode=0o700)
+    with pytest.raises(ControlError, match="checkpoint is unavailable"):
+        activate_recovery(recovered, trust / "missing.json", "0" * 64)
+    roles = {
+        "register": RESEARCH,
+        "reserve": RESEARCH,
+        "reconcile": ADMIN,
+        "freeze": RESEARCH,
+        "admit": ADMIN,
+        "execute_final": AUDIT,
+        "record_sample_exposure": ADMIN,
+        "upload": ADMIN,
+    }
+    for operation, uid in roles.items():
+        with pytest.raises(ControlError, match="active custody binding"):
+            recovered.call(uid, operation, {})
+
+
+def test_j01_b07_only_one_concurrent_recovery_branch_can_activate(env, tmp_path):
+    checkpoint = seal_for_recovery(env, tmp_path)
+    backup, manifest, first = backup_restore(env, tmp_path)
+    second_path = tmp_path / "second"
+    custody.restore(backup, second_path, manifest["manifest_sha256"])
+    second = Service(second_path)
+    with ThreadPoolExecutor(2) as pool:
+        futures = [
+            pool.submit(activate_recovery, node, *checkpoint)
+            for node in (first, second)
+        ]
+    won = [f.result() for f in futures if not f.exception()]
+    lost = [f.exception() for f in futures if f.exception()]
+    assert len(won) == len(lost) == 1
+    assert isinstance(lost[0], ControlError) and "another instance" in str(lost[0])
+    assert sorted(
+        node.call(ADMIN, "status", {"task_id": env.task_id})["instance_status"]
+        for node in (first, second)
+    ) == ["ACTIVE", "QUARANTINED"]
+
+
+def test_j01_b08_authorized_handoff_preserves_revocation_budget_and_seen_sample(
+    env, tmp_path
+):
+    plan = env.lock()
+    env.grant("auditor", "FINAL_EXECUTION", plan)
+    env.call(AUDIT, "execute_final", plan_id=plan)
+    env.call(
+        ADMIN,
+        "revoke",
+        authorization_id=env.research_grant,
+        why="independent withdrawal",
+    )
+    checkpoint, sha = seal_for_recovery(env, tmp_path)
+    _, _, recovered = backup_restore(env, tmp_path)
+    with pytest.raises(ControlError, match="digest does not match"):
+        activate_recovery(recovered, checkpoint, "0" * 64)
+    copied = checkpoint.with_name("copy.json")
+    copied.write_bytes(checkpoint.read_bytes())
+    with pytest.raises(ControlError, match="custody location"):
+        activate_recovery(recovered, copied, sha)
+    activated = activate_recovery(recovered, checkpoint, sha)
+    assert activate_recovery(recovered, checkpoint, sha) == activated
+    assert activated["status"] == "ACTIVE"
+    with pytest.raises(ControlError, match="active custody binding"):
+        env.grant("research", "RESEARCH", "*")
+    with pytest.raises(ControlError, match="authorization"):
+        recovered.call(RESEARCH, "status", {"task_id": env.task_id})
+    with pytest.raises(ControlError, match="overlap or repeat"):
+        recovered.call(AUDIT, "execute_final", {"plan_id": plan})
+    recovered.call(
+        ADMIN,
+        "grant",
+        {
+            "task_id": env.task_id,
+            "subject": "research",
+            "action": "RESEARCH",
+            "scope": "*",
+            "expires_at": EXPIRES,
+            "why": "new authorized scope on active instance",
+        },
+    )
+    used = recovered.call(RESEARCH, "status", {"task_id": env.task_id})["budget"][
+        "remote_runs"
+    ]
+    assert used["used"] == 1
+    assert (
+        recovered.call(
+            RESEARCH,
+            "upload",
+            {
+                "task_id": env.task_id,
+                "body_base64": base64.b64encode(b"after cutover").decode(),
+                "purpose": "after-cutover",
+                "visibility": "RESEARCH",
+            },
+        )["size"]
+        == 13
+    )
+
+
+def test_j01_v1_migration_preserves_history_and_fails_closed(tmp_path):
+    root = tmp_path / "legacy"
+    root.mkdir(mode=0o700)
+    db_path = root / "ledger.sqlite3"
+    with sqlite3.connect(db_path) as db:
+        db.executescript((ledger.MIGRATIONS / "001.sql").read_text())
+        db.execute("INSERT INTO metadata VALUES ('namespace','test')")
+        db.execute("INSERT INTO actors VALUES ('commander',?,'COMMANDER')", (ADMIN,))
+        ledger.append_only(db, ("events",))
+        old = ledger.event(db, "commander", "LEGACY_EVENT", "test", {"preserve": True})
+        db.execute("PRAGMA user_version=1")
+    db_path.chmod(0o600)
+    backup = tmp_path / "old-backup"
+    detached = custody.backup(root, backup)
+    restored = tmp_path / "restored-v1"
+    custody.restore(backup, restored, detached["manifest_sha256"])
+    assert ledger.migrate(db_path)
+    assert not ledger.migrate(db_path)
+    for node in (Service(root), Service(restored)):
+        assert node.call(ADMIN, "checkpoint", {})["head"] == {
+            "seq": old[0],
+            "sha256": old[1],
+        }
+        with pytest.raises(ControlError, match="active custody binding"):
+            node.call(ADMIN, "create_task", {})
+
+
+def test_j01_qualification_revocation_survives_recovery(env, tmp_path):
+    _, candidate = approve(env)
+    early = tmp_path / "early"
+    early.mkdir()
+    _, _, stale = backup_restore(env, early)
+    historical = stale.call(ADMIN, "qualification_status", {"candidate_id": candidate})
+    assert historical["status"] == "ACTIVE" and not historical["effective"]
+    report_old_exposure(env)
+    handoff = seal_for_recovery(env, tmp_path)
+    _, _, latest = backup_restore(env, tmp_path)
+    with pytest.raises(ControlError, match="differs from the latest trusted"):
+        activate_recovery(stale, *handoff)
+    activate_recovery(latest, *handoff)
+    current = latest.call(ADMIN, "qualification_status", {"candidate_id": candidate})
+    assert current["status"] == "REVOKED" and not current["effective"]
+    assert current["admission_seq"] == historical["admission_seq"]
+
+
+def test_j01_identical_pre_retirement_snapshot_cannot_activate(env, tmp_path):
+    _, _, recovered = backup_restore(env, tmp_path)
+    checkpoint = seal_for_recovery(env, tmp_path)
+    with pytest.raises(ControlError, match="lacks the source retirement record"):
+        activate_recovery(recovered, *checkpoint)
+
+
+def test_j01_schema_tamper_with_intact_event_head_prevents_activation(env, tmp_path):
+    checkpoint = seal_for_recovery(env, tmp_path)
+    _, _, recovered = backup_restore(env, tmp_path)
+    head = recovered.call(ADMIN, "checkpoint", {})["head"]
+    with ledger.transaction(recovered.db) as db:
+        db.execute("DROP TRIGGER immutable_revocations_delete")
+    assert recovered.call(ADMIN, "checkpoint", {})["head"] == head
+    with pytest.raises(ControlError, match="differs from the latest trusted"):
+        activate_recovery(recovered, *checkpoint)
+
+
+def test_j01_superseded_candidate_qualification_expires(env):
+    _, candidate = approve(env)
+    replacement = {
+        **env.document,
+        "id": "cand-sim-fixed-v2",
+        "candidate_version": 2,
+        "supersedes_id": candidate,
+    }
+    new = env.call(RESEARCH, "freeze", payload=replacement, files=env.files)
+    historical = env.call(ADMIN, "qualification_status", candidate_id=candidate)
+    assert historical["status"] == "EXPIRED" and not historical["effective"]
+    assert (
+        env.call(ADMIN, "qualification_status", candidate_id=new["candidate_id"])[
+            "status"
+        ]
+        == "NOT_QUALIFIED"
+    )

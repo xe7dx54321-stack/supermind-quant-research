@@ -150,3 +150,11 @@ def test_capability_matrix_preserves_phase04_verification_states():
         "CONFIRMATORY" not in entry["uses"] and not entry["approvals"]
         for entry in matrix.values()
     )
+
+
+def test_revoked_component_cannot_support_portfolio_even_with_passing_audit():
+    snapshot, matrix, _ = fixture()
+    snapshot["component_qualifications"] = False
+    outcome = decide(snapshot, matrix)
+    assert outcome["status"] == "PENDING_EVIDENCE"
+    assert "component_qualifications" in outcome["blocked"]

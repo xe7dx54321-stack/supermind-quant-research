@@ -5,15 +5,17 @@ from pathlib import Path
 import json
 import os
 import sqlite3
+import uuid
 
 from control.canonical import ControlError, canonical, digest, now
 
 MIGRATIONS = Path(__file__).with_name("migrations")
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 GENESIS = "0" * 64
+V2_TABLES = ("instance_events", "qualification_events", "qualification_components")
 
 
-def connect(path):
+def connect(path, *, allow_legacy=False):
     path = Path(path)
     if not path.is_file():
         raise ControlError("ledger has not been provisioned")
@@ -22,7 +24,8 @@ def connect(path):
     db.execute("PRAGMA foreign_keys=ON")
     db.execute("PRAGMA trusted_schema=OFF")
     db.execute("PRAGMA busy_timeout=10000")
-    if db.execute("PRAGMA user_version").fetchone()[0] != SCHEMA_VERSION:
+    versions = {1, SCHEMA_VERSION} if allow_legacy else {SCHEMA_VERSION}
+    if db.execute("PRAGMA user_version").fetchone()[0] not in versions:
         db.close()
         raise ControlError(
             "unsupported ledger version; run migration under broker custody"
@@ -40,21 +43,22 @@ def initialize(path, namespace, actors):
     try:
         db.execute("PRAGMA foreign_keys=ON")
         db.execute("PRAGMA journal_mode=WAL")
-        migration = (MIGRATIONS / "001.sql").read_text()
-        db.executescript("BEGIN IMMEDIATE;\n" + migration)
+        sql = "\n".join(
+            (MIGRATIONS / f"{version:03}.sql").read_text() for version in (1, 2)
+        )
+        db.executescript("BEGIN IMMEDIATE;\n" + sql)
         db.executemany("INSERT INTO actors VALUES (?, ?, ?)", actors)
         db.execute("INSERT INTO metadata VALUES ('namespace', ?)", (namespace,))
         tables = [
             row[0]
             for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")
         ]
-        for table in tables:
-            for op in ("UPDATE", "DELETE"):
-                db.execute(
-                    f"CREATE TRIGGER immutable_{table}_{op.lower()} BEFORE {op} ON {table} "
-                    "BEGIN SELECT RAISE(ABORT, 'append-only table'); END"
-                )
-        db.execute("PRAGMA user_version=1")
+        append_only(db, tables)
+        instance_id = uuid.uuid4().hex
+        add_instance_event(
+            db, instance_id, instance_id, None, "ACTIVE", {"binding": binding(path)}
+        )
+        db.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
         db.commit()
     except BaseException:
         db.rollback()
@@ -63,9 +67,37 @@ def initialize(path, namespace, actors):
         db.close()
 
 
+def append_only(db, tables):
+    for table in tables:
+        for op in ("UPDATE", "DELETE"):
+            db.execute(
+                f"CREATE TRIGGER immutable_{table}_{op.lower()} BEFORE {op} ON {table} "
+                "BEGIN SELECT RAISE(ABORT, 'append-only table'); END"
+            )
+
+
+def migrate(path):
+    """A V1 database has no trustworthy instance provenance, so upgrade into quarantine."""
+    with transaction(path, allow_legacy=True) as db:
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        if version == SCHEMA_VERSION:
+            return False
+        # Each entry in 002.sql is a single DDL statement. Keep the version check and DDL in one transaction.
+        for statement in (MIGRATIONS / "002.sql").read_text().split(";"):
+            if statement.strip():
+                db.execute(statement)
+        append_only(db, V2_TABLES)
+        instance_id = uuid.uuid4().hex
+        add_instance_event(
+            db, instance_id, instance_id, None, "QUARANTINED", {"legacy_schema": 1}
+        )
+        db.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
+        return True
+
+
 @contextmanager
-def transaction(path, *, write=True):
-    db = connect(path)
+def transaction(path, *, write=True, allow_legacy=False):
+    db = connect(path, allow_legacy=allow_legacy)
     try:
         db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
         yield db
@@ -75,6 +107,46 @@ def transaction(path, *, write=True):
         raise
     finally:
         db.close()
+
+
+def binding(path):
+    path = Path(path).resolve()
+    info = path.stat()
+    return {"path": str(path), "device": info.st_dev, "inode": info.st_ino}
+
+
+def instance(db):
+    row = db.execute(
+        "SELECT * FROM instance_events ORDER BY seq DESC LIMIT 1"
+    ).fetchone()
+    if row is None:
+        raise ControlError("ledger instance has no custody provenance")
+    return dict(row) | {"detail": json.loads(row["detail"])}
+
+
+def add_instance_event(db, lineage, instance_id, parent, status, detail):
+    db.execute(
+        "INSERT INTO instance_events(lineage_id,instance_id,parent_instance_id,status,detail,at) "
+        "VALUES(?,?,?,?,?,?)",
+        (lineage, instance_id, parent, status, canonical(detail), now()),
+    )
+
+
+def operating_status(current, path):
+    if current["status"] == "ACTIVE" and current["detail"].get("binding") != binding(
+        path
+    ):
+        return "QUARANTINED"
+    return current["status"]
+
+
+def require_active(db, path):
+    current = instance(db)
+    if operating_status(current, path) != "ACTIVE":
+        raise ControlError(
+            "ledger instance is isolated or retired; an active custody binding is required"
+        )
+    return current
 
 
 def event(db, actor, action, entity, payload):

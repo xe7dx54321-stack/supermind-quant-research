@@ -9,7 +9,7 @@ from decimal import Decimal
 from pathlib import Path
 import sqlite3
 
-from control import admission, ledger, store
+from control import admission, ledger, qualification, store
 from control.canonical import (
     ControlError,
     canonical,
@@ -60,6 +60,7 @@ RESEARCH_KINDS = (
     "portfolio",
 )
 TERMINAL = {"SUCCEEDED", "FAILED", "CANCELLED"}
+READ_ONLY = {"checkpoint", "status", "qualification_status"}
 SCOPES = {
     "SIMULATED": "synthetic",
     "NATIVE_SMOKE_FIXED": "stock:000001.SZ:2023-01-03:2023-02-10",
@@ -141,12 +142,17 @@ class Service:
             "audit_package": self.audit_package,
             "record_sample_exposure": self.record_sample_exposure,
             "close_research": self.close_research,
+            "qualification_status": self.qualification_status,
+            "invalidate_qualification": self.invalidate_qualification,
         }
         if operation not in methods or not isinstance(arguments, dict):
             raise ControlError("unknown broker operation")
         identity = None
+        write = operation not in READ_ONLY
         try:
-            with ledger.transaction(self.db) as db:
+            with ledger.transaction(self.db, write=write) as db:
+                if write:
+                    ledger.require_active(db, self.db)
                 identity = self.actor(db, uid)
                 return methods[operation](db, identity, **arguments)
         except (
@@ -156,15 +162,20 @@ class Service:
             ValueError,
             KeyError,
         ) as exc:
-            if identity:
+            if identity and write:
                 with ledger.transaction(self.db) as db:
-                    ledger.event(
-                        db,
-                        identity["id"],
-                        "DENIED",
-                        "broker",
-                        {"operation": operation, "error": type(exc).__name__},
-                    )
+                    try:
+                        ledger.require_active(db, self.db)
+                    except ControlError:
+                        pass  # A concurrent custody cutover has frozen the journal.
+                    else:
+                        ledger.event(
+                            db,
+                            identity["id"],
+                            "DENIED",
+                            "broker",
+                            {"operation": operation, "error": type(exc).__name__},
+                        )
             if isinstance(exc, ControlError):
                 raise
             raise ControlError(
@@ -1164,6 +1175,24 @@ class Service:
                 "SUPERSEDED",
                 "new immutable version registered",
             )
+            prior_approval = qualification.current(db, prior)["admission_seq"]
+            if prior_approval is not None:
+                trigger, _ = ledger.event(
+                    db,
+                    actor["id"],
+                    "QUALIFICATION_SUPERSESSION",
+                    prior,
+                    {"replacement": key},
+                )
+                qualification.invalidate(
+                    db,
+                    actor["id"],
+                    prior_approval,
+                    "EXPIRED",
+                    "SUPERSEDED",
+                    trigger,
+                    "new immutable candidate version registered",
+                )
         return {"candidate_id": key, "sha256": digest(frozen), "frozen_at": at}
 
     def submit(self, db, actor, payload):
@@ -1415,18 +1444,49 @@ class Service:
             raise ControlError(
                 "external exposure needs custodied evidence and a past timestamp"
             )
-        self.sample_event(db, actor, sample_id, "EXTERNAL_EXPOSURE", "outside broker")
-        ledger.event(
-            db,
-            actor["id"],
-            "EXPOSURE_EVIDENCE",
-            sample_id,
-            {
-                "observed_at": observed_at,
-                "evidence_id": evidence_id,
-                "reason": reason(why),
-            },
-        )
+        observed_at = timestamp(observed_at).isoformat()
+        reason(why)
+        existing = db.execute(
+            "SELECT seq FROM events WHERE action='EXPOSURE_EVIDENCE' AND entity=? "
+            "AND json_extract(payload,'$.evidence_id')=? "
+            "AND json_extract(payload,'$.observed_at')=?",
+            (sample_id, evidence_id, observed_at),
+        ).fetchone()
+        if existing:
+            trigger = existing["seq"]
+        else:
+            self.sample_event(
+                db, actor, sample_id, "EXTERNAL_EXPOSURE", "outside broker"
+            )
+            trigger, _ = ledger.event(
+                db,
+                actor["id"],
+                "EXPOSURE_EVIDENCE",
+                sample_id,
+                {"observed_at": observed_at, "evidence_id": evidence_id, "reason": why},
+            )
+        affected = db.execute(
+            "SELECT a.seq FROM admissions a JOIN audit_plans p ON p.plan_id=a.plan_id "
+            "JOIN samples s ON s.id=p.sample_id JOIN artifacts b ON b.id=s.artifact_id "
+            "WHERE b.sha256=(SELECT sha256 FROM artifacts WHERE id=?) "
+            "OR (s.dataset_identity=? AND s.start_date<=? AND s.end_date>=?)",
+            (
+                sample["artifact_id"],
+                sample["dataset_identity"],
+                sample["end_date"],
+                sample["start_date"],
+            ),
+        ).fetchall()
+        for approval in affected:
+            qualification.invalidate(
+                db,
+                actor["id"],
+                approval["seq"],
+                "REVOKED",
+                "SAMPLE_EXPOSURE",
+                trigger,
+                why,
+            )
         return {"sample_id": sample_id, "status": "SEEN"}
 
     def access_sample(self, db, actor, sample_id):
@@ -1881,6 +1941,7 @@ class Service:
         _, subject = ledger.record(
             db, frozen["subject_id"], "strategy", "portfolio", task_id=task
         )
+        components = qualification.component_approvals(db, subject)
         auditor = ledger.row(db, "actors", plan["auditor"])
         independent = (
             auditor["role"] == "AUDIT" and auditor["id"] != frozen_actor["owner"]
@@ -1900,6 +1961,7 @@ class Service:
             "independent_authorized": independent,
             "release_authorized": False,
             "task_objectives_satisfied": False,
+            "component_qualifications": components is not None,
         }
         if self.namespace == "test":
             try:
@@ -1994,10 +2056,10 @@ class Service:
         outcome["matrix_sha256"] = digest(matrix)
         outcome["candidate_id"] = cand
         outcome["plan_id"] = plan_id
-        db.execute(
+        approval = db.execute(
             "INSERT INTO admissions(candidate_id,plan_id,actor,body,at) VALUES(?,?,?,?,?)",
             (cand, plan_id, actor["id"], canonical(outcome), now()),
-        )
+        ).lastrowid
         if outcome["status"] in {"REJECTED", "TEST_APPROVED"}:
             ledger.transition(
                 db,
@@ -2008,8 +2070,68 @@ class Service:
                 outcome["status"],
                 "admission gate",
             )
-        ledger.event(db, actor["id"], "ADMISSION", cand, outcome)
+        trigger, _ = ledger.event(
+            db, actor["id"], "ADMISSION", cand, outcome | {"admission_seq": approval}
+        )
+        if outcome["status"] in {"TEST_APPROVED", "ELIGIBLE"}:
+            qualification.append(db, actor["id"], approval, "ACTIVE", trigger)
+            db.executemany(
+                "INSERT INTO qualification_components VALUES(?,?)",
+                [(approval, component) for component in components],
+            )
         return outcome
+
+    def qualification_status(self, db, actor, candidate_id):
+        row, _ = ledger.record(db, candidate_id, "candidate")
+        if actor["role"] != "COMMANDER":
+            self.permitted(db, actor, row["task_id"], actor["role"])
+        result = qualification.current(db, candidate_id)
+        active_instance = (
+            ledger.operating_status(ledger.instance(db), self.db) == "ACTIVE"
+        )
+        return result | {
+            "effective": (
+                active_instance
+                and result["status"] == "ACTIVE"
+                and (self.namespace == "test" or admission.PRODUCTION_RELEASED)
+            ),
+            "namespace": self.namespace,
+        }
+
+    def invalidate_qualification(
+        self, db, actor, candidate_id, status, cause, evidence_id, why
+    ):
+        self.role(actor, "COMMANDER")
+        candidate, _ = ledger.record(db, candidate_id, "candidate")
+        proof = self.artifact(db, evidence_id, candidate["task_id"])
+        if (
+            status not in qualification.INACTIVE
+            or cause not in qualification.EVIDENCE_CAUSES
+        ):
+            raise ControlError("unknown qualification disposition or evidence cause")
+        if proof["visibility"] != "CONTROL":
+            raise ControlError(
+                "qualification invalidation requires commander-custodied evidence"
+            )
+        reason(why)
+        current = qualification.current(db, candidate_id)
+        if current["status"] in {"ACTIVE", "SUSPENDED"} and current["status"] != status:
+            trigger, _ = ledger.event(
+                db,
+                actor["id"],
+                "QUALIFICATION_EVIDENCE",
+                candidate_id,
+                {
+                    "cause": cause,
+                    "evidence_id": evidence_id,
+                    "sha256": proof["sha256"],
+                    "reason": why,
+                },
+            )
+            qualification.invalidate(
+                db, actor["id"], current["admission_seq"], status, cause, trigger, why
+            )
+        return self.qualification_status(db, actor, candidate_id)
 
     def status(self, db, actor, task_id):
         if actor["role"] != "COMMANDER":
@@ -2029,6 +2151,7 @@ class Service:
             "budget": counts,
             "attempts": attempts,
             "production_release": admission.PRODUCTION_RELEASED,
+            "instance_status": ledger.operating_status(ledger.instance(db), self.db),
         }
 
     def checkpoint(self, db, actor):
@@ -2044,6 +2167,7 @@ class Service:
         if scenario is not None and scenario not in {"SUCCEEDED", "FAILED", "UNKNOWN"}:
             raise ControlError("unknown synthetic scenario")
         with ledger.transaction(self.db) as db:
+            ledger.require_active(db, self.db)
             actor = self.actor(db, uid)
             attempt = ledger.row(db, "attempts", attempt_id)
             self.permitted(db, actor, attempt["task_id"], "RESEARCH")
@@ -2105,6 +2229,7 @@ class Service:
                     "worker-error.txt": f"worker state not established: {type(exc).__name__}".encode()
                 }
         with ledger.transaction(self.db) as db:
+            ledger.require_active(db, self.db)
             if ledger.state(db, "attempt", attempt_id) != "STARTED":
                 # Recovery took ownership while the provider was still responding.
                 state = ledger.state(db, "attempt", attempt_id)

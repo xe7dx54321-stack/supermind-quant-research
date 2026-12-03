@@ -7,6 +7,7 @@ import os
 import shutil
 import sqlite3
 import tempfile
+import uuid
 
 from control import ledger, store
 from control.canonical import ControlError, canonical, digest, file_digest, now
@@ -21,24 +22,28 @@ def private_root(path):
 
 
 def audit_db(path, objects):
-    with ledger.transaction(path, write=False) as db:
-        if (
-            db.execute("PRAGMA integrity_check").fetchone()[0] != "ok"
-            or db.execute("PRAGMA foreign_key_check").fetchone()
-        ):
-            raise ControlError("SQLite integrity or foreign keys invalid")
-        head = ledger.verify_chain(db)
-        for table, body in (("tasks", "payload"), ("records", "body")):
-            for record in db.execute(f"SELECT {body},sha256 FROM {table}"):
-                if digest(json.loads(record[0])) != record[1]:
-                    raise ControlError("immutable record content hash mismatch")
-        blobs = {
-            r["sha256"]: r["size"]
-            for r in db.execute("SELECT DISTINCT sha256,size FROM artifacts")
-        }
-        for sha, size in blobs.items():
-            store.verify(objects, sha, size)
-        return head, blobs
+    with ledger.transaction(path, write=False, allow_legacy=True) as db:
+        return verify_contents(db, objects)
+
+
+def verify_contents(db, objects):
+    if (
+        db.execute("PRAGMA integrity_check").fetchone()[0] != "ok"
+        or db.execute("PRAGMA foreign_key_check").fetchone()
+    ):
+        raise ControlError("SQLite integrity or foreign keys invalid")
+    head = ledger.verify_chain(db)
+    for table, body in (("tasks", "payload"), ("records", "body")):
+        for record in db.execute(f"SELECT {body},sha256 FROM {table}"):
+            if digest(json.loads(record[0])) != record[1]:
+                raise ControlError("immutable record content hash mismatch")
+    blobs = {
+        r["sha256"]: r["size"]
+        for r in db.execute("SELECT DISTINCT sha256,size FROM artifacts")
+    }
+    for sha, size in blobs.items():
+        store.verify(objects, sha, size)
+    return head, blobs
 
 
 def publish(staging, destination):
@@ -63,7 +68,7 @@ def backup(source, destination):
     staging = Path(tempfile.mkdtemp(prefix=".phase05-backup-", dir=destination.parent))
     try:
         data = staging / "ledger.sqlite3"
-        source_db = ledger.connect(source / "ledger.sqlite3")
+        source_db = ledger.connect(source / "ledger.sqlite3", allow_legacy=True)
         dest_db = sqlite3.connect(data)
         try:
             source_db.backup(dest_db)
@@ -146,6 +151,18 @@ def restore(backup_root, destination, expected_manifest_sha):
             raise ControlError("restored chain differs from checkpoint")
         if file_digest(staging / "ledger.sqlite3") != manifest["db_sha256"]:
             raise ControlError("restored SQLite file differs from checkpoint")
+        data = staging / "ledger.sqlite3"
+        ledger.migrate(data)
+        with ledger.transaction(data) as db:
+            parent = ledger.instance(db)
+            ledger.add_instance_event(
+                db,
+                parent["lineage_id"],
+                uuid.uuid4().hex,
+                parent["instance_id"],
+                "QUARANTINED",
+                {"backup_manifest_sha256": expected_manifest_sha},
+            )
         publish(staging, destination)
         return checked
     finally:
