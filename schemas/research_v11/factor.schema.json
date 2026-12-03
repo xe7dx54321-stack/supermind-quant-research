@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:research:factor:1.1",
+  "title": "factor V1.1",
+  "type": "object",
+  "properties": {
+    "kind": { "$ref": "urn:supermind:research:factor:1.0#/properties/kind" },
+    "id": { "$ref": "urn:supermind:research:factor:1.0#/properties/id" },
+    "task_id": { "$ref": "urn:supermind:research:factor:1.0#/properties/task_id" },
+    "parent_id": { "$ref": "urn:supermind:research:factor:1.0#/properties/parent_id" },
+    "linked_ids": { "$ref": "urn:supermind:research:factor:1.0#/properties/linked_ids" },
+    "schema_version": {
+      "const": "1.1"
+    },
+    "protocol_version": {
+      "const": "1.1"
+    },
+    "created_at": { "$ref": "urn:supermind:research:factor:1.0#/properties/created_at" },
+    "updated_at": { "$ref": "urn:supermind:research:factor:1.0#/properties/updated_at" },
+    "code_version": { "$ref": "urn:supermind:research:factor:1.0#/properties/code_version" },
+    "config_version": { "$ref": "urn:supermind:research:factor:1.0#/properties/config_version" },
+    "evidence": { "$ref": "urn:supermind:research:factor:1.0#/properties/evidence" },
+    "status": { "$ref": "urn:supermind:research:factor:1.0#/properties/status" },
+    "reason": { "$ref": "urn:supermind:research:factor:1.0#/properties/reason" },
+    "changes": { "$ref": "urn:supermind:research:factor:1.0#/properties/changes" },
+    "hypothesis_id": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:factor:1.0#/properties/hypothesis_id" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "role": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expression": { "$ref": "urn:supermind:research:factor:1.0#/properties/expression" },
+    "hypothesis_alignment": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:factor:1.0#/properties/hypothesis_alignment" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "data_fields": { "$ref": "urn:supermind:research:factor:1.0#/properties/data_fields" },
+    "observation_time": { "$ref": "urn:supermind:research:factor:1.0#/properties/observation_time" },
+    "tradable_return_start": { "$ref": "urn:supermind:research:factor:1.0#/properties/tradable_return_start" },
+    "missing_rule": { "$ref": "urn:supermind:research:factor:1.0#/properties/missing_rule" },
+    "near_zero_rule": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:factor:1.0#/properties/near_zero_rule" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "outlier_rule": { "$ref": "urn:supermind:research:factor:1.0#/properties/outlier_rule" },
+    "fiscal_year_alignment": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:factor:1.0#/properties/fiscal_year_alignment" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "complexity": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:factor:1.0#/properties/complexity" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "originality_comparison": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:factor:1.0#/properties/originality_comparison" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "redundancy_plan": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:factor:1.0#/properties/redundancy_plan" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "incremental_plan": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:factor:1.0#/properties/incremental_plan" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evaluation_method": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "task_id",
+    "parent_id",
+    "linked_ids",
+    "schema_version",
+    "protocol_version",
+    "created_at",
+    "updated_at",
+    "code_version",
+    "config_version",
+    "evidence",
+    "status",
+    "reason",
+    "changes",
+    "expression",
+    "data_fields",
+    "observation_time",
+    "tradable_return_start",
+    "missing_rule",
+    "outlier_rule"
+  ],
+  "additionalProperties": false
+}

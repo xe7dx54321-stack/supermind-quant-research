@@ -120,7 +120,11 @@ class Service:
             "grant": self.grant,
             "revoke": self.revoke,
             "adjust_budget": self.adjust_budget,
+            "resume_research": self.resume_research,
+            "verify_retry_repair": self.verify_retry_repair,
             "register": self.register,
+            "register_batch": self.register_batch,
+            "record_experiment_outcome": self.record_experiment_outcome,
             "reserve": self.reserve,
             "cancel": self.cancel,
             "reconcile": self.reconcile,
@@ -148,6 +152,7 @@ class Service:
             "register_confirmation_campaign": self.register_confirmation_campaign,
             "reserve_confirmation_family": self.reserve_confirmation_family,
             "register_confirmation_holm": self.register_confirmation_holm,
+            "bind_research_objectives": self.bind_research_objectives,
         }
         if operation not in methods or not isinstance(arguments, dict):
             raise ControlError("unknown broker operation")
@@ -223,6 +228,20 @@ class Service:
         if payload["status"] != "READY":
             raise ControlError("task must be defined and READY")
         task = identifier(payload["id"])
+        for previous in db.execute("SELECT id,payload FROM tasks"):
+            old = json.loads(previous["payload"])
+            if (
+                ledger.state(db, "task", previous["id"]) == "STOPPED"
+                and old["scope"] == payload["scope"]
+                and all(
+                    old["sample_policy"][key]["window"]
+                    == payload["sample_policy"][key]["window"]
+                    for key in ("development", "validation")
+                )
+            ):
+                raise ControlError(
+                    "equivalent stopped research must be resumed under its original task"
+                )
         budget = payload["budget"]["limits"]
         fee = Decimal(str(budget["cost"])) * 100
         if fee != fee.to_integral_value():
@@ -232,7 +251,6 @@ class Service:
         counts = {
             key: budget[key]
             for key in (
-                "hypotheses",
                 "candidates",
                 "remote_runs",
                 "backtests",
@@ -242,7 +260,11 @@ class Service:
         }
         counts.update(quantities(extensions, ("data_units", "storage_bytes")))
         counts["fees_minor"] = int(fee)
-        quantities(counts, RESOURCE_COLUMNS)
+        quantities(counts, set(RESOURCE_COLUMNS) - {"hypotheses"})
+        if "hypotheses" in budget:
+            counts.update(
+                quantities({"hypotheses": budget["hypotheses"]}, ("hypotheses",))
+            )
         db.execute(
             "INSERT INTO tasks VALUES (?,?,?,?)",
             (task, now(), canonical(payload), digest(payload)),
@@ -354,20 +376,25 @@ class Service:
                 reason=why,
             ),
         )
-        if (
-            ledger.state(db, "task", task_id) == "STOPPED"
-            and new_limit > current["limit"]
-        ):
-            ledger.transition(
-                db,
-                actor["id"],
-                "task",
-                task_id,
-                "STOPPED",
-                "ACTIVE",
-                "authorized budget revision",
-            )
         return ledger.resource_state(db, task_id, resource)
+
+    def resume_research(self, db, actor, task_id, approval_ref, why):
+        self.role(actor, "COMMANDER")
+        ledger.row(db, "tasks", task_id)
+        ledger.transition(
+            db, actor["id"], "task", task_id, "STOPPED", "ACTIVE", reason(why)
+        )
+        ledger.event(
+            db,
+            actor["id"],
+            "RESEARCH_RESUMED",
+            task_id,
+            {
+                "approval_ref": reason(approval_ref),
+                "reason": why,
+            },
+        )
+        return {"task_id": task_id, "state": "ACTIVE"}
 
     @staticmethod
     def insert_record(db, actor, task, payload, parent=None):
@@ -411,8 +438,20 @@ class Service:
         self.permitted(db, actor, task, "RESEARCH")
         ident = payload["id"]
         kind = payload["kind"]
-        if ledger.state(db, "task", task) == "CLOSED":
+        task_record = json.loads(ledger.row(db, "tasks", task)["payload"])
+        if (
+            payload["schema_version"] == "1.1"
+            and task_record["schema_version"] != "1.1"
+        ):
+            raise ControlError("V1.1 exploration requires a V1.1 task")
+        task_state = ledger.state(db, "task", task)
+        if task_state == "CLOSED":
             raise ControlError("research task has closed")
+        if task_state == "STOPPED" and kind not in {
+            "experiment_result",
+            "research_decision",
+        }:
+            raise ControlError("research task is stopped")
         parent = payload.get("parent_id")
         if parent == task:
             parent = None
@@ -436,24 +475,32 @@ class Service:
                         continue
                     ledger.record(db, target, *kinds, task_id=task)
                     references[field].append(target)
-        if kind == "hypothesis" and payload["independent_mechanism_id"] == ident:
+        mechanism = payload.get("independent_mechanism_id")
+        if kind == "hypothesis" and mechanism and mechanism != ident:
+            _, root = ledger.record(db, mechanism, "hypothesis", task_id=task)
+            if (
+                payload["schema_version"] == "1.1"
+                and root.get("independent_mechanism_id") != mechanism
+            ):
+                raise ControlError(
+                    "mechanism reference must identify its registered root"
+                )
+        if kind == "hypothesis" and mechanism == ident:
             if ledger.state(db, "task", task) != "ACTIVE":
                 raise ControlError("task is stopped")
-            hold = ledger.resource_state(db, task, "hypotheses")
-            if hold["remaining"] < 1:
+            hold = ledger.resource_state(db, task, "hypotheses", optional=True)
+            if hold["remaining"] is not None and hold["remaining"] < 1:
                 return self.stop_if_exhausted(db, actor, task, "hypotheses", hold)
             ledger.post_budget(
                 db, task, None, "hypotheses", 0, 1, "REGISTER", "independent hypothesis"
             )
         if kind == "experiment":
-            outcome = self.check_experiment(db, actor, task, payload)
+            outcome = self.check_experiment(db, actor, task, payload, task_record)
             if outcome:
                 return outcome
         elif kind == "experiment_result":
             experiment = payload["experiment_id"]
             _, spec = ledger.record(db, experiment, "experiment", task_id=task)
-            attempts = self.experiment_attempts(db, experiment)
-            declared = payload["execution_status"]
             if db.execute(
                 "SELECT 1 FROM records WHERE task_id=? AND kind='experiment_result' "
                 "AND json_extract(body,'$.experiment_id')=?",
@@ -466,36 +513,268 @@ class Service:
                 raise ControlError(
                     "result versions differ from the registered experiment"
                 )
-            if (
-                any(v not in TERMINAL for v in attempts)
-                or not attempts
-                and declared != "NOT_RUN"
+            facts = self.experiment_execution_facts(db, experiment)
+            if payload["schema_version"] == "1.0":
+                facts["remote_call_ids"] = [
+                    f"call-{key}" for key in facts["remote_call_ids"]
+                ]
+            if payload["currency"] != task_record["budget"]["currency"] or any(
+                payload[key] != value for key, value in facts.items()
             ):
-                raise ControlError("experiment result needs complete terminal attempts")
-            if (
-                declared == "NOT_RUN"
-                and attempts
-                or declared != "NOT_RUN"
-                and declared not in attempts
-            ):
-                raise ControlError("execution result conflicts with attempts")
-            remote_ids = {
-                row["run_id"]
-                for row in db.execute(
-                    "SELECT r.run_id FROM remote_runs r JOIN attempt_experiments e ON e.attempt_id=r.attempt_id "
-                    "WHERE e.experiment_id=?",
-                    (experiment,),
-                )
-            }
-            if set(payload["native_backtest_ids"]) != remote_ids:
                 raise ControlError(
-                    "experiment result must cite the ledger's native run IDs"
+                    "result execution facts or currency differ from the ledger"
                 )
+        elif kind == "research_decision":
+            decision = self.research_decision_facts(db, task, task_record, payload)
         key = self.insert_record(db, actor, task, payload, parent)
         self.link(db, key, references)
-        return {"id": key, "status": "REGISTERED"}
+        registered = {"id": key, "status": "REGISTERED"}
+        if kind == "research_decision":
+            ledger.event(db, actor["id"], "RESEARCH_DECISION", key, decision)
+            if payload["action"] == "STOP" and task_state == "ACTIVE":
+                ledger.transition(
+                    db,
+                    actor["id"],
+                    "task",
+                    task,
+                    "ACTIVE",
+                    "STOPPED",
+                    payload["reason"],
+                )
+            if payload["action"] == "REJECT":
+                experiment = decision["previous_experiment_id"]
+                ledger.transition(
+                    db,
+                    actor["id"],
+                    "branch",
+                    experiment,
+                    None,
+                    "REJECTED",
+                    payload["reason"],
+                )
+            registered["ledger_facts"] = decision
+        return registered
 
-    def check_experiment(self, db, actor, task, payload):
+    def research_decision_facts(self, db, task, task_record, payload):
+        experiment = payload["previous_experiment_id"]
+        result_ref = None
+        if experiment:
+            result = db.execute(
+                "SELECT id,sha256 FROM records WHERE task_id=? AND kind='experiment_result' "
+                "AND json_extract(body,'$.experiment_id')=?",
+                (task, experiment),
+            ).fetchone()
+            if not result:
+                raise ControlError(
+                    "feedback requires the recorded result of the previous experiment"
+                )
+            result_ref = dict(result)
+        if (
+            payload.get("result_ref") is not None
+            and payload["result_ref"] != result_ref
+            or payload["action"] == "REJECT"
+            and result_ref is None
+        ):
+            raise ControlError("feedback result reference is missing or mismatched")
+        budget = self.budget_state(db, task)
+        snapshot = payload.get("budget")
+        if snapshot is not None:
+            if snapshot["currency"] != task_record["budget"]["currency"]:
+                raise ControlError("decision currency differs from the ledger")
+            depth = db.execute(
+                "SELECT COALESCE(MAX(json_extract(body,'$.iteration_depth')),0) FROM records "
+                "WHERE kind='experiment' AND task_id=?",
+                (task,),
+            ).fetchone()[0]
+            limit = task_record["budget"]["limits"].get("iteration_depth")
+            reported = {
+                **budget,
+                "iteration_depth": {
+                    "used": depth,
+                    "remaining": None if limit is None else limit - depth,
+                },
+                "cost": {
+                    field: budget["fees_minor"][field] / 100
+                    for field in ("used", "remaining")
+                },
+            }
+            for field in ("used", "remaining"):
+                for key, value in snapshot[field].items():
+                    if value != reported[key][field]:
+                        raise ControlError(
+                            f"decision {key} {field} differs from the ledger"
+                        )
+        unknown = {
+            row["id"]: self.reservation(db, row["id"])
+            for row in db.execute(
+                "SELECT id FROM attempts WHERE task_id=? ORDER BY id", (task,)
+            )
+            if ledger.state(db, "attempt", row["id"]) == "UNKNOWN"
+        }
+        return {
+            "task_id": task,
+            "previous_experiment_id": experiment,
+            "result_ref": result_ref,
+            "budget": budget,
+            "unknown_reserved_by_attempt": unknown,
+            "currency": task_record["budget"]["currency"],
+        }
+
+    @staticmethod
+    def budget_state(db, task):
+        return {
+            key: ledger.resource_state(db, task, key, optional=key == "hypotheses")
+            for key in RESOURCE_COLUMNS
+        }
+
+    def register_batch(self, db, actor, task_id, records, reservation=None):
+        """Register an ordered batch and optionally reserve its run in one transaction."""
+        self.permitted(db, actor, task_id, "RESEARCH")
+        if not isinstance(records, list) or not 1 <= len(records) <= 100:
+            raise ControlError("batch requires 1 to 100 records")
+        ids = [identifier(record["id"]) for record in records]
+        if len(set(ids)) != len(ids):
+            raise ControlError("batch contains duplicate record IDs")
+        db.execute("SAVEPOINT research_batch")
+        for key, payload in zip(ids, records):
+            if payload["task_id"] != task_id:
+                raise ControlError("batch records must belong to the authorized task")
+            checked(payload, *RESEARCH_KINDS)
+            existing = db.execute(
+                "SELECT owner,sha256 FROM records WHERE id=?", (key,)
+            ).fetchone()
+            if existing:
+                if existing["owner"] != actor["id"] or existing["sha256"] != digest(
+                    payload
+                ):
+                    raise ControlError("batch conflicts with an immutable record")
+                continue
+            outcome = self.register(db, actor, payload)
+            if outcome["status"] == "STOP":
+                return self.rollback_batch_stop(db, actor, task_id, outcome["resource"])
+        result = {"status": "REGISTERED", "record_ids": ids}
+        if reservation is not None:
+            experiments = [
+                record["id"] for record in records if record["kind"] == "experiment"
+            ]
+            outcome = self.reserve(
+                db, actor, task_id, experiment_ids=experiments, **reservation
+            )
+            if outcome.get("status") == "STOP":
+                return self.rollback_batch_stop(db, actor, task_id, outcome["resource"])
+            result["reservation"] = outcome
+        db.execute("RELEASE research_batch")
+        return result
+
+    def rollback_batch_stop(self, db, actor, task_id, resource):
+        db.execute("ROLLBACK TO research_batch")
+        db.execute("RELEASE research_batch")
+        hold = ledger.resource_state(db, task_id, resource)
+        return self.stop_if_exhausted(db, actor, task_id, resource, hold)
+
+    @staticmethod
+    def experiment_execution_facts(db, experiment):
+        attempt = db.execute(
+            "SELECT attempt_id FROM attempt_experiments WHERE experiment_id=?",
+            (experiment,),
+        ).fetchone()
+        if not attempt:
+            return dict(
+                execution_status="NOT_RUN",
+                remote_call_ids=[],
+                native_backtest_ids=[],
+                compute_seconds=0,
+                cost=0,
+            )
+        attempt_id = attempt["attempt_id"]
+        status = ledger.state(db, "attempt", attempt_id)
+        if status not in TERMINAL:
+            raise ControlError("experiment outcome needs a settled execution")
+        run = db.execute(
+            "SELECT run_id FROM remote_runs WHERE attempt_id=?", (attempt_id,)
+        ).fetchone()
+        members = db.execute(
+            "SELECT COUNT(*) FROM attempt_experiments WHERE attempt_id=?", (attempt_id,)
+        ).fetchone()[0]
+        spent = {
+            row["resource"]: row["used_delta"]
+            for row in db.execute(
+                "SELECT resource,used_delta FROM budget_events WHERE attempt_id=? AND event='SETTLE'",
+                (attempt_id,),
+            )
+        }
+        if spent.keys() != set(REMOTE_RESOURCES):
+            raise ControlError("experiment outcome needs complete settlement records")
+        return dict(
+            execution_status=status,
+            remote_call_ids=[attempt_id],
+            native_backtest_ids=[run["run_id"]] if run else [],
+            compute_seconds=spent["compute_seconds"] if members == 1 else None,
+            cost=spent["fees_minor"] / 100 if members == 1 else None,
+        )
+
+    def record_experiment_outcome(
+        self,
+        db,
+        actor,
+        task_id,
+        experiment_id,
+        feedback,
+        conclusion,
+        metrics=None,
+    ):
+        self.permitted(db, actor, task_id, "RESEARCH")
+        task = json.loads(ledger.row(db, "tasks", task_id)["payload"])
+        _, experiment = ledger.record(db, experiment_id, "experiment", task_id=task_id)
+        facts = self.experiment_execution_facts(db, experiment_id)
+        evidence = [
+            {
+                "ref": f"ledger://attempt/{key}",
+                "sha256": None,
+                "description": "Broker execution",
+            }
+            for key in facts["remote_call_ids"]
+        ]
+        version = task["schema_version"]
+        if version == "1.0":
+            facts["remote_call_ids"] = [
+                f"call-{key}" for key in facts["remote_call_ids"]
+            ]
+        at = now()
+        return self.register(
+            db,
+            actor,
+            {
+                **facts,
+                "kind": "experiment_result",
+                "id": new_id("res"),
+                "task_id": task_id,
+                "parent_id": experiment_id,
+                "linked_ids": [],
+                "schema_version": version,
+                "protocol_version": version,
+                "created_at": at,
+                "updated_at": at,
+                "code_version": experiment["code_version"],
+                "config_version": experiment["config_version"],
+                "evidence": evidence,
+                "status": "RECORDED",
+                "reason": "Research feedback attached to ledger execution",
+                "changes": [],
+                "experiment_id": experiment_id,
+                "research_conclusion": conclusion,
+                "observed_feedback": feedback,
+                "limitations": (
+                    ["Resources recorded once on the shared batch execution"]
+                    if facts["compute_seconds"] is None
+                    else []
+                ),
+                "metrics": [] if metrics is None else metrics,
+                "currency": task["budget"]["currency"],
+            },
+        )
+
+    def check_experiment(self, db, actor, task, payload, task_record):
         if (
             ledger.state(db, "task", task) != "ACTIVE"
             or payload["status"] != "REGISTERED"
@@ -503,7 +782,6 @@ class Service:
             raise ControlError(
                 "experiment must be registered on an active task before running"
             )
-        task_record = json.loads(ledger.row(db, "tasks", task)["payload"])
         policy = task_record["sample_policy"][payload["sample"]["purpose"].lower()]
         window = payload["sample"]["window"]
         if (
@@ -514,21 +792,30 @@ class Service:
             <= policy["window"]["end"]
         ):
             raise ControlError("experiment sample outside authorized research window")
-        if (
-            payload["iteration_depth"]
-            > task_record["budget"]["limits"]["iteration_depth"]
-        ):
+        limits = task_record["budget"]["limits"]
+        depth_limit = limits.get("iteration_depth")
+        if depth_limit is not None and payload["iteration_depth"] > depth_limit:
             raise ControlError("iteration depth exceeds task authorization")
+        if task_record["schema_version"] == "1.1" and "hypotheses" in limits:
+            hypotheses = [
+                ledger.record(db, key, "hypothesis", task_id=task)[1]
+                for key in payload["hypothesis_ids"]
+            ]
+            if not any(item.get("independent_mechanism_id") for item in hypotheses):
+                raise ControlError(
+                    "task with an explicit mechanism limit requires a classified hypothesis"
+                )
         _, subject = ledger.record(
             db, payload["subject_id"], "factor", "strategy", "portfolio", task_id=task
         )
-        if payload["attempt_type"] != "RETRY" and any(
+        if payload["attempt_type"] == "CANDIDATE" and any(
             payload[key] != subject[key] for key in ("code_version", "config_version")
         ):
             raise ControlError(
                 "experiment versions differ from the registered research object"
             )
         parent_id = payload["parent_id"]
+        self.require_open_branch(db, task, payload)
         if parent_id is None and payload["iteration_depth"] != 0:
             raise ControlError("root experiment requires depth zero")
         if parent_id is not None:
@@ -536,13 +823,7 @@ class Service:
             if payload["iteration_depth"] != parent["iteration_depth"] + 1:
                 raise ControlError("experiment depth differs from parent")
             if payload["attempt_type"] in {"RETRY", "REPRODUCTION"}:
-                equal = ("subject_id", "sample", "config_version", "hypothesis_ids")
-                if payload["attempt_type"] == "REPRODUCTION":
-                    equal += ("code_version",)
-                if any(payload[key] != parent[key] for key in equal):
-                    raise ControlError(
-                        "retry or reproduction changed substantive research inputs"
-                    )
+                self.check_followup(db, task, payload, parent)
         if payload["attempt_type"] == "CANDIDATE":
             found = db.execute(
                 "SELECT 1 FROM records WHERE task_id=? AND kind='experiment' "
@@ -557,6 +838,97 @@ class Service:
             ledger.post_budget(
                 db, task, None, "candidates", 0, 1, "REGISTER", "substantive candidate"
             )
+
+    @staticmethod
+    def require_open_branch(db, task, spec):
+        subject = spec["subject_id"]
+        rejected = db.execute(
+            "SELECT 1 FROM state_transitions s JOIN records r ON r.id=s.object_id "
+            "WHERE s.object_type='branch' AND s.next='REJECTED' AND r.task_id=? "
+            "AND json_extract(r.body,'$.subject_id')=? LIMIT 1",
+            (task, subject),
+        ).fetchone()
+        parent = spec["parent_id"]
+        while not rejected and parent:
+            rejected = ledger.state(db, "branch", parent) == "REJECTED"
+            _, origin = ledger.record(db, parent, "experiment", task_id=task)
+            parent = origin["parent_id"]
+        if rejected:
+            raise ControlError("research branch has been rejected")
+
+    def check_followup(self, db, task, payload, parent):
+        stable = (
+            "subject_id",
+            "sample",
+            "config_version",
+            "hypothesis_ids",
+            "baseline",
+            "comparison_plan",
+            "falsification_criterion",
+        )
+        if any(payload.get(key) != parent.get(key) for key in stable):
+            raise ControlError(
+                "retry or reproduction changed substantive research inputs"
+            )
+        states = self.experiment_attempts(db, parent["id"])
+        changed = payload["code_version"] != parent["code_version"]
+        if payload["attempt_type"] == "REPRODUCTION":
+            if states != ["SUCCEEDED"] or changed:
+                raise ControlError(
+                    "reproduction requires a successful original and identical code"
+                )
+            return
+        if states not in (["FAILED"], ["CANCELLED"]):
+            raise ControlError(
+                "technical retry requires a settled failed or cancelled original"
+            )
+        if (
+            changed
+            and not db.execute(
+                "SELECT 1 FROM events WHERE action='RETRY_REPAIR_VERIFIED' AND entity=? "
+                "AND json_extract(payload,'$.new_code_sha256')=? AND json_extract(payload,'$.task_id')=?",
+                (parent["id"], payload["code_version"], task),
+            ).fetchone()
+        ):
+            raise ControlError(
+                "changed code requires independent technical repair evidence or a new candidate"
+            )
+
+    def verify_retry_repair(
+        self, db, actor, task_id, experiment_id, code_sha256, evidence_id, why
+    ):
+        self.role(actor, "COMMANDER")
+        _, parent = ledger.record(db, experiment_id, "experiment", task_id=task_id)
+        evidence = self.artifact(db, evidence_id, task_id)
+        if (
+            self.experiment_attempts(db, experiment_id)
+            not in (["FAILED"], ["CANCELLED"])
+            or evidence["visibility"] != "CONTROL"
+            or evidence["owner"] != actor["id"]
+            or not db.execute(
+                "SELECT 1 FROM artifacts WHERE task_id=? AND purpose='code' "
+                "AND visibility='RESEARCH' AND sha256=?",
+                (task_id, code_sha256),
+            ).fetchone()
+        ):
+            raise ControlError(
+                "technical repair review needs a settled failure, new code and independent evidence"
+            )
+        seq, sha = ledger.event(
+            db,
+            actor["id"],
+            "RETRY_REPAIR_VERIFIED",
+            experiment_id,
+            {
+                "task_id": task_id,
+                "old_code_version": parent["code_version"],
+                "new_code_sha256": code_sha256,
+                "evidence_id": evidence_id,
+                "evidence_sha256": evidence["sha256"],
+                "reason": reason(why),
+            },
+        )
+        return {"event_seq": seq, "event_sha256": sha}
 
     @staticmethod
     def stop_if_exhausted(db, actor, task, resource, hold):
@@ -673,6 +1045,20 @@ class Service:
             raise ControlError("task is stopped")
         for exp in experiment_ids:
             _, spec = ledger.record(db, exp, "experiment", task_id=task_id)
+            self.require_open_branch(db, task_id, spec)
+            if spec["attempt_type"] in {"RETRY", "REPRODUCTION"}:
+                original = db.execute(
+                    "SELECT a.recipe,a.scope FROM attempts a JOIN attempt_experiments e "
+                    "ON e.attempt_id=a.id WHERE e.experiment_id=?",
+                    (spec["parent_id"],),
+                ).fetchone()
+                if not original or (original["recipe"], original["scope"]) != (
+                    recipe,
+                    scope,
+                ):
+                    raise ControlError(
+                        "retry or reproduction changed the execution recipe or scope"
+                    )
             if db.execute(
                 "SELECT 1 FROM records WHERE task_id=? AND kind='experiment_result' "
                 "AND json_extract(body,'$.experiment_id')=?",
@@ -696,12 +1082,51 @@ class Service:
                     raise ControlError(
                         "experiment code, configuration or dates differ from the fixed native recipe"
                     )
+            if spec["schema_version"] == "1.1":
+                for field, purpose in (
+                    ("code_version", "code"),
+                    ("config_version", "config"),
+                ):
+                    item = db.execute(
+                        "SELECT id FROM artifacts WHERE task_id=? AND owner=? AND "
+                        "visibility='RESEARCH' AND purpose=? AND sha256=? LIMIT 1",
+                        (task_id, actor["id"], purpose, spec[field]),
+                    ).fetchone()
+                    if not item:
+                        raise ControlError(
+                            "experiment needs the actual registered code and config bytes"
+                        )
+                    self.artifact(db, item["id"], task_id)
             attempts = self.experiment_attempts(db, exp)
             if any(status not in TERMINAL for status in attempts):
                 raise ControlError(
                     "unresolved execution exists; reservation is not safe"
                 )
-            if attempts or spec["parent_id"] is not None:
+            equivalents = db.execute(
+                "SELECT e.attempt_id FROM attempt_experiments e JOIN records r ON r.id=e.experiment_id "
+                "JOIN attempts a ON a.id=e.attempt_id WHERE a.task_id=? AND a.recipe=? AND a.scope=? "
+                "AND json_extract(r.body,'$.code_version')=? AND json_extract(r.body,'$.config_version')=? "
+                "AND json_extract(r.body,'$.sample')=?",
+                (
+                    task_id,
+                    recipe,
+                    scope,
+                    spec["code_version"],
+                    spec["config_version"],
+                    canonical(spec["sample"]),
+                ),
+            )
+            if any(
+                ledger.state(db, "attempt", hit["attempt_id"]) in {"STARTED", "UNKNOWN"}
+                for hit in equivalents
+            ):
+                raise ControlError(
+                    "unresolved equivalent execution exists under another experiment"
+                )
+            parent_must_finish = spec["parent_id"] is not None and (
+                spec["schema_version"] == "1.0" or spec["attempt_type"] != "CANDIDATE"
+            )
+            if attempts or parent_must_finish:
                 # Technical retries and deterministic reproduction require their own linked experiment record.
                 if attempts or any(
                     status not in TERMINAL
@@ -998,6 +1423,137 @@ class Service:
         result_ids = {key for values in result_map.values() for key in values}
         return experiments, result_ids, complete
 
+    def research_snapshot(self, db, task):
+        task_row = ledger.row(db, "tasks", task)
+        records = {
+            entry["id"]: {
+                "sha256": entry["sha256"],
+                "record": json.loads(entry["body"]),
+            }
+            for entry in db.execute(
+                "SELECT id,sha256,body,kind FROM records WHERE task_id=? ORDER BY id",
+                (task,),
+            )
+            if entry["kind"] in RESEARCH_KINDS
+        }
+        attempts = {}
+        for item in db.execute(
+            "SELECT * FROM attempts WHERE task_id=? ORDER BY id", (task,)
+        ):
+            key = item["id"]
+            run = db.execute(
+                "SELECT * FROM remote_runs WHERE attempt_id=?", (key,)
+            ).fetchone()
+            attempts[key] = {
+                **dict(item),
+                "state": ledger.state(db, "attempt", key),
+                "remote_run": dict(run) if run else None,
+                "experiment_ids": [
+                    row["experiment_id"]
+                    for row in db.execute(
+                        "SELECT experiment_id FROM attempt_experiments WHERE attempt_id=? ORDER BY experiment_id",
+                        (key,),
+                    )
+                ],
+            }
+        artifacts = [
+            dict(item)
+            for item in db.execute(
+                "SELECT id,sha256,size,purpose,attempt_id FROM artifacts "
+                "WHERE task_id=? AND visibility='RESEARCH' ORDER BY id",
+                (task,),
+            )
+        ]
+        experiments, results, complete = self.task_history(db, task)
+        outcomes = {}
+        for key in results:
+            outcome = records[key]["record"]
+            outcomes.setdefault(outcome["experiment_id"], []).append(outcome)
+        archived_attempts = set()
+        gaps = []
+        for artifact in artifacts:
+            if not artifact["attempt_id"]:
+                continue
+            try:
+                store.verify(self.objects, artifact["sha256"], artifact["size"])
+            except ControlError:
+                gaps.append(
+                    {"artifact_id": artifact["id"], "reason": "RUN_ORIGINAL_UNVERIFIED"}
+                )
+            else:
+                archived_attempts.add(artifact["attempt_id"])
+        for key in sorted(experiments):
+            trial_outcomes = outcomes.get(key, [])
+            if len(trial_outcomes) != 1:
+                gaps.append(
+                    {"experiment_id": key, "reason": "RESULT_MISSING_OR_DUPLICATE"}
+                )
+                continue
+            outcome = trial_outcomes[0]
+            try:
+                facts = self.experiment_execution_facts(db, key)
+            except ControlError:
+                gaps.append({"experiment_id": key, "reason": "UNSETTLED_EXECUTION"})
+                continue
+            calls = facts["remote_call_ids"]
+            if outcome["schema_version"] == "1.0":
+                facts["remote_call_ids"] = [f"call-{item}" for item in calls]
+            if any(outcome[field] != value for field, value in facts.items()):
+                gaps.append({"experiment_id": key, "reason": "RESULT_FACTS_UNVERIFIED"})
+            if facts[
+                "execution_status"
+            ] == "SUCCEEDED" and not archived_attempts.intersection(calls):
+                gaps.append({"experiment_id": key, "reason": "RUN_ORIGINAL_MISSING"})
+        return {
+            "task_id": task,
+            "task_sha256": task_row["sha256"],
+            "task_state": ledger.state(db, "task", task),
+            "event_seq": db.execute(
+                "SELECT COALESCE(MAX(seq),0) FROM events"
+            ).fetchone()[0],
+            "records": records,
+            "links": [
+                dict(item)
+                for item in db.execute(
+                    "SELECT l.* FROM record_links l JOIN records r ON r.id=l.record_id "
+                    "WHERE r.task_id=? ORDER BY l.record_id,l.relation,l.related_id",
+                    (task,),
+                )
+                if item["record_id"] in records and item["related_id"] in records
+            ],
+            "attempts": attempts,
+            "artifacts": artifacts,
+            "budget_limits": [
+                dict(item)
+                for item in db.execute(
+                    "SELECT * FROM limits WHERE task_id=? ORDER BY seq", (task,)
+                )
+            ],
+            "budget_events": [
+                dict(item)
+                for item in db.execute(
+                    "SELECT * FROM budget_events WHERE task_id=? ORDER BY seq", (task,)
+                )
+            ],
+            "decisions": [
+                dict(item) | {"payload": json.loads(item["payload"])}
+                for item in db.execute(
+                    "SELECT e.* FROM events e JOIN records r ON r.id=e.entity "
+                    "WHERE r.task_id=? AND e.action='RESEARCH_DECISION' ORDER BY e.seq",
+                    (task,),
+                )
+            ],
+            "search_coverage": {
+                "recorded_history": "RECORDED_OUTCOMES_PRESENT"
+                if complete and not gaps
+                else "INCOMPLETE",
+                "experiment_count": len(experiments),
+                "result_count": len(results),
+                "unobserved_search": "INCONCLUSIVE",
+                "gaps": gaps,
+            },
+        }
+
     def freeze(self, db, actor, payload, files):
         task = payload["task_id"]
         self.permitted(db, actor, task, "RESEARCH")
@@ -1006,6 +1562,7 @@ class Service:
                 "broker creates FROZEN state from an explicit candidate draft"
             )
         checked(payload, "candidate")
+        task_record = json.loads(ledger.row(db, "tasks", task)["payload"])
         _, subject = ledger.record(
             db, payload["subject_id"], "strategy", "portfolio", task_id=task
         )
@@ -1022,6 +1579,12 @@ class Service:
             "EXPERIMENT_INDEX",
             "NATIVE_BACKTEST",
         }
+        if task_record["schema_version"] == "1.1":
+            needed.remove("EXPERIMENT_INDEX")
+        if any(
+            Path(row["path"]) == Path("ledger/research_history.json") for row in files
+        ):
+            raise ControlError("ledger history path is reserved for the broker")
         if needed - {item["role"] for item in files}:
             raise ControlError("freeze is missing required evidence roles")
         file_manifest = []
@@ -1124,6 +1687,13 @@ class Service:
         limit = ledger.resource_state(db, task, "freezes")
         if limit["remaining"] < 1:
             return self.stop_if_exhausted(db, actor, task, "freezes", limit)
+        snapshot = canonical(self.research_snapshot(db, task)).encode()
+        artifact = self.store_artifact(
+            db, actor, task, snapshot, "RESEARCH", "ledger-research-snapshot"
+        )
+        entry = {"role": "EXPERIMENT_INDEX", "path": "ledger/research_history.json"}
+        files = [*files, {**entry, "artifact_id": artifact["artifact_id"]}]
+        file_manifest.append({**entry, "sha256": artifact["sha256"]})
         at = now()
         frozen = {
             **payload,
@@ -1275,6 +1845,48 @@ class Service:
         history = {}
         for key in (*candidate["experiment_ids"], *candidate["result_ids"]):
             _, history[key] = ledger.record(db, key, task_id=task)
+        integrity = self.verify_freeze(db, candidate_id, task)
+        index = next(
+            (
+                entry
+                for entry in manifest
+                if entry["path"] == "ledger/research_history.json"
+            ),
+            None,
+        )
+        frozen_research = None
+        if index and integrity == "VERIFIED":
+            artifact = self.artifact(db, index["artifact_id"], task)
+            if artifact["purpose"] == "ledger-research-snapshot":
+                frozen_research = json.loads(
+                    store.verify(
+                        self.objects, artifact["sha256"], artifact["size"]
+                    ).read_bytes()
+                )
+        current_research = self.research_snapshot(db, task)
+        frozen_ids = (
+            set(frozen_research["records"])
+            if frozen_research
+            else set(candidate["experiment_ids"])
+        )
+        later = [
+            key
+            for key, entry in current_research["records"].items()
+            if entry["record"]["kind"] == "experiment" and key not in frozen_ids
+        ]
+        objectives, families = self.audit_research_scope(db, task, candidate_id)
+        exposure = [
+            dict(item)
+            for item in db.execute(
+                "SELECT e.*,s.kind,s.dataset_identity,s.start_date,s.end_date,s.version "
+                "FROM sample_events e JOIN samples s ON s.id=e.sample_id "
+                "WHERE s.task_id=? OR EXISTS (SELECT 1 FROM samples t "
+                "JOIN artifacts ta ON ta.id=t.artifact_id JOIN artifacts sa ON sa.id=s.artifact_id "
+                "WHERE t.task_id=? AND (ta.sha256=sa.sha256 OR (t.dataset_identity=s.dataset_identity "
+                "AND t.start_date<=s.end_date AND t.end_date>=s.start_date))) ORDER BY e.seq",
+                (task, task),
+            )
+        ]
         ledger.event(
             db, actor["id"], "AUDIT_PACKAGE_READ", candidate_id, {"task": task}
         )
@@ -1284,6 +1896,19 @@ class Service:
             "task": json.loads(task_row["payload"]),
             "files": manifest,
             "history": history,
+            "research_lineage": {
+                "frozen": frozen_research,
+                "freeze_integrity": integrity,
+                "frozen_snapshot_status": "VERIFIED"
+                if frozen_research
+                else "UNAVAILABLE",
+                "current_task": current_research,
+                "later_same_task_experiment_ids": later,
+                "structured_objectives": objectives,
+                "confirmation_families": families,
+                "sample_exposures": exposure,
+                "cross_task_search_coverage": "INCONCLUSIVE",
+            },
             "state": state,
             "snapshot": {
                 "task_id": task,
@@ -1294,6 +1919,58 @@ class Service:
                 "submission_sha256": submission["sha256"],
             },
         }
+
+    def bind_research_objectives(self, db, actor, docket):
+        self.role(actor, "COMMANDER")
+        check_record(docket, "research_objectives_v11")
+        task = ledger.row(db, "tasks", docket["task_id"])
+        campaign = db.execute(
+            "SELECT 1 FROM events WHERE entity=? AND action='CONFIRMATION_CAMPAIGN'",
+            (docket["research_campaign_id"],),
+        ).fetchone()
+        if task["sha256"] != docket["task_sha256"] or not campaign:
+            raise ControlError(
+                "objectives require the authorized task digest and campaign"
+            )
+        previous = db.execute(
+            "SELECT payload FROM events WHERE entity=? AND action='RESEARCH_OBJECTIVES_BOUND'",
+            (task["id"],),
+        ).fetchone()
+        if previous:
+            if json.loads(previous["payload"]) != docket:
+                raise ControlError("task objectives were already bound")
+            return {"sha256": digest(docket), "duplicate": True}
+        ledger.event(db, actor["id"], "RESEARCH_OBJECTIVES_BOUND", task["id"], docket)
+        return {"sha256": digest(docket), "duplicate": False}
+
+    @staticmethod
+    def audit_research_scope(db, task, candidate_id):
+        bound = db.execute(
+            "SELECT payload FROM events WHERE entity=? AND action='RESEARCH_OBJECTIVES_BOUND'",
+            (task,),
+        ).fetchone()
+        objectives = json.loads(bound["payload"]) if bound else None
+        families = []
+        for family in confirmation_registry.reserved_families(db):
+            members = family["family_members"]
+            if any(
+                member["candidate"]["candidate_id"] == candidate_id
+                for member in members
+            ) or (
+                objectives
+                and family["research_campaign_id"] == objectives["research_campaign_id"]
+            ):
+                families.append(
+                    {
+                        "confirmation_family_id": family["confirmation_family_id"],
+                        "research_campaign_id": family["research_campaign_id"],
+                        "family_sha256": digest(family),
+                        "family_members": members,
+                        "family_error_rate": family["family_error_rate"],
+                        "multiplicity_method": family["multiplicity_method"],
+                    }
+                )
+        return objectives, families
 
     def close_audit(self, db, actor, candidate_id, why):
         self.role(actor, "COMMANDER")
@@ -2204,9 +2881,7 @@ class Service:
         if actor["role"] != "COMMANDER":
             self.permitted(db, actor, task_id, actor["role"])
         ledger.row(db, "tasks", task_id)
-        counts = {
-            key: ledger.resource_state(db, task_id, key) for key in RESOURCE_COLUMNS
-        }
+        counts = self.budget_state(db, task_id)
         attempts = {
             r["id"]: ledger.state(db, "attempt", r["id"])
             for r in db.execute("SELECT id FROM attempts WHERE task_id=?", (task_id,))
@@ -2245,6 +2920,12 @@ class Service:
                 return {"attempt_id": attempt_id, "state": current, "duplicate": True}
             if ledger.state(db, "task", attempt["task_id"]) != "ACTIVE":
                 raise ControlError("task cannot dispatch while stopped")
+            for member in db.execute(
+                "SELECT experiment_id FROM attempt_experiments WHERE attempt_id=?",
+                (attempt_id,),
+            ):
+                _, experiment = ledger.record(db, member["experiment_id"], "experiment")
+                self.require_open_branch(db, attempt["task_id"], experiment)
             if attempt["recipe"] == "NATIVE_SMOKE_FIXED":
                 self.permitted(
                     db,

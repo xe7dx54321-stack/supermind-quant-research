@@ -155,7 +155,9 @@ class Fixture:
         result.update(
             code_version=self.exp["code_version"],
             config_version=self.exp["config_version"],
+            remote_call_ids=[f"call-{self.completed['attempt_id']}"],
             native_backtest_ids=[self.completed["remote_id"]],
+            compute_seconds=1,
         )
         self.call(RESEARCH, "register", payload=result)
         self.result = result
@@ -533,7 +535,7 @@ def test_stop_with_registered_unrun_trial_without_erasing_search(env):
         execution_status="NOT_RUN",
         remote_call_ids=[],
         native_backtest_ids=[],
-        compute_seconds=None,
+        compute_seconds=0,
     )
     env.call(RESEARCH, "register", payload=outcome)
     with pytest.raises(ControlError, match="recorded outcome"):

@@ -8,6 +8,7 @@ import sys
 from collections import Counter
 from datetime import datetime
 from decimal import Decimal
+from hashlib import sha256
 from pathlib import Path, PurePosixPath
 
 import yaml
@@ -68,7 +69,16 @@ def read_record(path):
 
 
 def validators():
-    schemas = {path.name.split(".")[0]: read_record(path) for path in SCHEMAS.glob("*.schema.json")}
+    schemas = {
+        path.name.split(".")[0]: read_record(path)
+        for path in SCHEMAS.glob("*.schema.json")
+    }
+    schemas.update(
+        {
+            (path.name.split(".")[0], "1.1"): read_record(path)
+            for path in (SCHEMAS / "research_v11").glob("*.schema.json")
+        }
+    )
     for schema in schemas.values():
         Draft202012Validator.check_schema(schema)
     registry = Registry().with_resources(
@@ -79,6 +89,11 @@ def validators():
         for name, schema in schemas.items()
         if name != "research_common"
     }
+
+
+def validator_key(record):
+    kind = record.get("kind")
+    return (kind, "1.1") if record.get("schema_version") == "1.1" else kind
 
 
 def local_errors(record):
@@ -161,9 +176,11 @@ REF_FIELDS = {
 
 def references(record):
     for field in ("task_id", "parent_id", "linked_ids", *REF_FIELDS.get(record["kind"], ())):
-        value = record[field]
+        value = record.get(field)
         for target in value if isinstance(value, list) else [value]:
-            if target is not None:
+            if target is not None and (
+                field != "independent_mechanism_id" or target != record["id"]
+            ):
                 yield field, target
 
 
@@ -180,13 +197,33 @@ def check_experiment(record, index, task):
         if record["iteration_depth"] != parent["iteration_depth"] + 1:
             yield "experiment depth must be parent depth + 1"
         if record["attempt_type"] in {"RETRY", "REPRODUCTION"}:
-            stable = ["subject_id", "hypothesis_ids", "sample", "config_version"]
+            stable = [
+                "subject_id",
+                "hypothesis_ids",
+                "sample",
+                "config_version",
+                "baseline",
+                "comparison_plan",
+                "falsification_criterion",
+            ]
             if record["attempt_type"] == "REPRODUCTION":
                 stable.append("code_version")
-            if any(record[key] != parent[key] for key in stable):
+            if any(record.get(key) != parent.get(key) for key in stable):
                 yield "retry or reproduction changed effective research inputs"
-    if record["iteration_depth"] > task["budget"]["limits"]["iteration_depth"]:
+    limits = task["budget"]["limits"]
+    depth_limit = limits.get("iteration_depth")
+    if depth_limit is not None and record["iteration_depth"] > depth_limit:
         yield "experiment exceeds the task iteration depth limit"
+    if (
+        task["schema_version"] == "1.1"
+        and "hypotheses" in limits
+        and not any(
+            index[hypothesis].get("independent_mechanism_id")
+            for hypothesis in record["hypothesis_ids"]
+            if hypothesis in index
+        )
+    ):
+        yield "task with an explicit mechanism limit requires a classified hypothesis"
 
 
 def check_candidate(record, index, results_by_experiment, subject_experiments):
@@ -252,10 +289,15 @@ def check_submission(record, index, task):
 
 
 def check_budget_snapshot(record, task):
-    snapshot = record["budget"]
+    snapshot = record.get("budget")
+    if snapshot is None:
+        return
     limits = task["budget"]
     if snapshot["currency"] != limits["currency"]:
         yield "decision budget currency differs from the task budget"
+    if record["schema_version"] == "1.1":
+        # Authoritative holds and approved budget revisions are available only in the ledger.
+        return
     for dimension, limit in limits["limits"].items():
         used = snapshot["used"][dimension]
         remaining = snapshot["remaining"][dimension]
@@ -277,6 +319,11 @@ def bundle_errors(records):
         record["id"]: set() for record in records if record["kind"] in {"factor", "strategy", "portfolio"}
     }
     candidate_trials = Counter()
+    results = {
+        record["id"]: record
+        for record in records
+        if record["kind"] == "experiment_result"
+    }
     for record in records:
         if record["kind"] == "experiment" and record["subject_id"] in subject_experiments:
             subject_experiments[record["subject_id"]].add(record["id"])
@@ -296,6 +343,8 @@ def bundle_errors(records):
         kind = record["kind"]
         task = index[record["task_id"]]
         problems = []
+        if record["schema_version"] == "1.1" and task["schema_version"] != "1.1":
+            yield f"{record['id']}: V1.1 exploration requires a V1.1 task"
         if kind == "experiment":
             problems.extend(check_experiment(record, index, task))
             if record["attempt_type"] == "CANDIDATE" and candidate_trials[record["subject_id"]] > 1:
@@ -312,6 +361,25 @@ def bundle_errors(records):
                 problems.append("result currency differs from the task budget")
         elif kind == "research_decision":
             problems.extend(check_budget_snapshot(record, task))
+            result = record.get("result_ref")
+            if result:
+                outcome = results.get(result["id"])
+                encoded = json.dumps(
+                    outcome,
+                    ensure_ascii=False,
+                    sort_keys=True,
+                    separators=(",", ":"),
+                    allow_nan=False,
+                ).encode()
+                if (
+                    outcome is None
+                    or outcome["task_id"] != task["id"]
+                    or outcome["experiment_id"] != record["previous_experiment_id"]
+                    or sha256(encoded).hexdigest() != result["sha256"]
+                ):
+                    problems.append(
+                        "decision result does not match previous experiment and digest"
+                    )
         elif kind == "candidate":
             problems.extend(check_candidate(record, index, results_by_experiment, subject_experiments))
         elif kind == "audit_submission":
@@ -332,11 +400,11 @@ def validate(paths, bundle=False):
             errors.append(f"{path}: cannot parse record ({type(exc).__name__})")
             continue
         kind = record.get("kind")
-        if not isinstance(kind, str) or kind not in schema_validators:
+        if not isinstance(kind, str) or validator_key(record) not in schema_validators:
             errors.append(f"{path}: missing or unknown kind")
             continue
         issues = []
-        for error in schema_validators[kind].iter_errors(record):
+        for error in schema_validators[validator_key(record)].iter_errors(record):
             location = ".".join(map(str, error.absolute_path)) or "<root>"
             if error.validator == "required":
                 info = ", ".join(key for key in error.validator_value if key not in error.instance)

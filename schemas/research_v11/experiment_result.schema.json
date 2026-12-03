@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:research:experiment_result:1.1",
+  "title": "Experiment result V1.1",
+  "type": "object",
+  "properties": {
+    "kind": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/kind" },
+    "id": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/id" },
+    "task_id": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/task_id" },
+    "parent_id": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/parent_id" },
+    "linked_ids": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/linked_ids" },
+    "schema_version": {
+      "const": "1.1"
+    },
+    "protocol_version": {
+      "const": "1.1"
+    },
+    "created_at": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/created_at" },
+    "updated_at": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/updated_at" },
+    "code_version": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/code_version" },
+    "config_version": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/config_version" },
+    "evidence": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/evidence" },
+    "status": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/status" },
+    "reason": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/reason" },
+    "changes": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/changes" },
+    "experiment_id": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/experiment_id" },
+    "execution_status": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/execution_status" },
+    "research_conclusion": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/research_conclusion" },
+    "observed_feedback": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/observed_feedback" },
+    "limitations": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/limitations" },
+    "metrics": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/metrics" },
+    "remote_call_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:exec)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "native_backtest_ids": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/native_backtest_ids" },
+    "compute_seconds": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/compute_seconds" },
+    "cost": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/cost" },
+    "currency": { "$ref": "urn:supermind:research:experiment_result:1.0#/properties/currency" }
+  },
+  "required": [
+    "kind",
+    "id",
+    "task_id",
+    "parent_id",
+    "linked_ids",
+    "schema_version",
+    "protocol_version",
+    "created_at",
+    "updated_at",
+    "code_version",
+    "config_version",
+    "evidence",
+    "status",
+    "reason",
+    "changes",
+    "experiment_id",
+    "execution_status",
+    "research_conclusion",
+    "observed_feedback",
+    "limitations",
+    "metrics",
+    "remote_call_ids",
+    "native_backtest_ids",
+    "compute_seconds",
+    "cost",
+    "currency"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    { "$ref": "urn:supermind:research:experiment_result:1.0#/allOf/0" },
+    { "$ref": "urn:supermind:research:experiment_result:1.0#/allOf/1" }
+  ]
+}

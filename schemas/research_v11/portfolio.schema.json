@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:research:portfolio:1.1",
+  "title": "portfolio V1.1",
+  "type": "object",
+  "properties": {
+    "kind": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/kind" },
+    "id": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/id" },
+    "task_id": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/task_id" },
+    "parent_id": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/parent_id" },
+    "linked_ids": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/linked_ids" },
+    "schema_version": {
+      "const": "1.1"
+    },
+    "protocol_version": {
+      "const": "1.1"
+    },
+    "created_at": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/created_at" },
+    "updated_at": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/updated_at" },
+    "code_version": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/code_version" },
+    "config_version": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/config_version" },
+    "evidence": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/evidence" },
+    "status": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/status" },
+    "reason": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/reason" },
+    "changes": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/changes" },
+    "portfolio_type": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "components": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/components" },
+    "method": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/method" },
+    "benchmark": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:portfolio:1.0#/properties/benchmark" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "incremental_plan": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:portfolio:1.0#/properties/incremental_plan" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "exposures": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:portfolio:1.0#/properties/exposures" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "redundancy": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:portfolio:1.0#/properties/redundancy" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "overlap": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:portfolio:1.0#/properties/overlap" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "weighting": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/weighting" },
+    "trading_constraints": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:portfolio:1.0#/properties/trading_constraints" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "requires_portfolio_audit": { "$ref": "urn:supermind:research:portfolio:1.0#/properties/requires_portfolio_audit" }
+  },
+  "required": [
+    "kind",
+    "id",
+    "task_id",
+    "parent_id",
+    "linked_ids",
+    "schema_version",
+    "protocol_version",
+    "created_at",
+    "updated_at",
+    "code_version",
+    "config_version",
+    "evidence",
+    "status",
+    "reason",
+    "changes",
+    "portfolio_type",
+    "components",
+    "method",
+    "weighting",
+    "requires_portfolio_audit"
+  ],
+  "additionalProperties": false
+}

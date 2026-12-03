@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:research:research_decision:1.1",
+  "title": "research_decision V1.1",
+  "type": "object",
+  "properties": {
+    "kind": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/kind" },
+    "id": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/id" },
+    "task_id": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/task_id" },
+    "parent_id": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/parent_id" },
+    "linked_ids": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/linked_ids" },
+    "schema_version": {
+      "const": "1.1"
+    },
+    "protocol_version": {
+      "const": "1.1"
+    },
+    "created_at": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/created_at" },
+    "updated_at": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/updated_at" },
+    "code_version": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/code_version" },
+    "config_version": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/config_version" },
+    "evidence": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/evidence" },
+    "status": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/status" },
+    "reason": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/reason" },
+    "changes": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/changes" },
+    "previous_experiment_id": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/previous_experiment_id" },
+    "action": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "actual_feedback": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/actual_feedback" },
+    "next_experiment_plan": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:research_decision:1.0#/properties/next_experiment_plan" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "budget": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:research_decision:1.0#/properties/budget" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "change_flags": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/change_flags" },
+    "result_ref": {
+      "type": ["object", "null"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^res-[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      },
+      "required": ["id", "sha256"],
+      "additionalProperties": false
+    },
+    "approval_ref": { "$ref": "urn:supermind:research:research_decision:1.0#/properties/approval_ref" }
+  },
+  "required": [
+    "kind",
+    "id",
+    "task_id",
+    "parent_id",
+    "linked_ids",
+    "schema_version",
+    "protocol_version",
+    "created_at",
+    "updated_at",
+    "code_version",
+    "config_version",
+    "evidence",
+    "status",
+    "reason",
+    "changes",
+    "previous_experiment_id",
+    "action",
+    "actual_feedback",
+    "change_flags",
+    "approval_ref"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    { "$ref": "urn:supermind:research:research_decision:1.0#/allOf/0" }
+  ]
+}

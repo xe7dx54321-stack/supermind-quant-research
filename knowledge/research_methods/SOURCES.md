@@ -33,3 +33,5 @@
 | [官方 Skill 安装清单](../../manifests/supermind_skill_manifest.json) | 查阅 SKILL §§1–3、mindgo_api §2、strategy_development §§1、4 和查询 stub 的 OptimizePort。优先原生因子工具、组合优化和原生回测；回测使用官方 run.py 与当前策略接口 | 1.0，版本和包校验值见清单。项目仍需阶段 04 核对二进制来源与权限，当前没有实测新的原生调用 |
 
 沿用官方工具的目的是保持交易规则、成本和报告口径可追溯。网页因子检测和模板只在与已登记样本、时点及标签一致时用于比较。策略开发不采用 help/14 的实盘入口。S1 原生字段及历史证据见[平台知识](../platform_usage/factor_research.md)，遗留状态见[未解决问题](../known_issues/open_issues.md)。
+
+联审 04 将这些技术阅读整理为[可选探索参考](Exploration_Notes.md)。文献中的流程、评分及模型是可选研究经验。

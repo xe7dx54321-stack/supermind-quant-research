@@ -1,0 +1,4 @@
+J04-001 REPRODUCED: fabricated 0/999 accepted; ledger 1/7, ACTIVE, new reserve succeeded
+J04-002 REPRODUCED: changed code after success registered as retry and reserved; candidate count 1
+J04-003 REPRODUCED: fake call, zero compute, cost 999 and USD registered
+J04-004 REPRODUCED: auditor history contains experiment/result only

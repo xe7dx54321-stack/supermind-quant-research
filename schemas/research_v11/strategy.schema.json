@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:supermind:research:strategy:1.1",
+  "title": "strategy V1.1",
+  "type": "object",
+  "properties": {
+    "kind": { "$ref": "urn:supermind:research:strategy:1.0#/properties/kind" },
+    "id": { "$ref": "urn:supermind:research:strategy:1.0#/properties/id" },
+    "task_id": { "$ref": "urn:supermind:research:strategy:1.0#/properties/task_id" },
+    "parent_id": { "$ref": "urn:supermind:research:strategy:1.0#/properties/parent_id" },
+    "linked_ids": { "$ref": "urn:supermind:research:strategy:1.0#/properties/linked_ids" },
+    "schema_version": {
+      "const": "1.1"
+    },
+    "protocol_version": {
+      "const": "1.1"
+    },
+    "created_at": { "$ref": "urn:supermind:research:strategy:1.0#/properties/created_at" },
+    "updated_at": { "$ref": "urn:supermind:research:strategy:1.0#/properties/updated_at" },
+    "code_version": { "$ref": "urn:supermind:research:strategy:1.0#/properties/code_version" },
+    "config_version": { "$ref": "urn:supermind:research:strategy:1.0#/properties/config_version" },
+    "evidence": { "$ref": "urn:supermind:research:strategy:1.0#/properties/evidence" },
+    "status": { "$ref": "urn:supermind:research:strategy:1.0#/properties/status" },
+    "reason": { "$ref": "urn:supermind:research:strategy:1.0#/properties/reason" },
+    "changes": { "$ref": "urn:supermind:research:strategy:1.0#/properties/changes" },
+    "factor_ids": { "$ref": "urn:supermind:research:strategy:1.0#/properties/factor_ids" },
+    "engine": { "$ref": "urn:supermind:research:strategy:1.0#/properties/engine" },
+    "universe": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:strategy:1.0#/properties/universe" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "signal": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:strategy:1.0#/properties/signal" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "eligibility": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:strategy:1.0#/properties/eligibility" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "selection": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:strategy:1.0#/properties/selection" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "weighting": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:strategy:1.0#/properties/weighting" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "exposure": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:strategy:1.0#/properties/exposure" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rebalancing": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:strategy:1.0#/properties/rebalancing" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "execution": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:strategy:1.0#/properties/execution" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cost": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:strategy:1.0#/properties/cost" },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "benchmark": {
+      "anyOf": [
+        { "$ref": "urn:supermind:research:strategy:1.0#/properties/benchmark" },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "task_id",
+    "parent_id",
+    "linked_ids",
+    "schema_version",
+    "protocol_version",
+    "created_at",
+    "updated_at",
+    "code_version",
+    "config_version",
+    "evidence",
+    "status",
+    "reason",
+    "changes",
+    "factor_ids",
+    "engine"
+  ],
+  "additionalProperties": false
+}

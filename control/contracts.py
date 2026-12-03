@@ -10,6 +10,7 @@ from scripts.validate_research_contract import (
     FORMAT,
     local_errors,
     read_record,
+    validator_key,
     validators,
 )
 from control.canonical import ControlError
@@ -40,7 +41,10 @@ def checked(payload, *kinds):
     kind = payload.get("kind")
     if kind not in kinds:
         raise ControlError("wrong record kind for this operation")
-    issues = list(ordered_validators()[kind].iter_errors(payload))
+    validator = ordered_validators().get(validator_key(payload))
+    if validator is None:
+        raise ControlError("unsupported record version for this operation")
+    issues = list(validator.iter_errors(payload))
     if issues:
         locations = ", ".join(
             dict.fromkeys(

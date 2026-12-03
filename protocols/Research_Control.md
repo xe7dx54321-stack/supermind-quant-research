@@ -35,12 +35,20 @@ kill "$phase05_broker_pid"
 | 顺序 | 角色及操作 | 证据和停止条件 |
 |---|---|---|
 | 1 | 指挥官 `create_task`、`grant`、`register_sample` | 使用任务契约，追加数据与存储额度，登记样本来源、版本、窗口及托管对象。实质额度调整由指挥官通过 `adjust_budget` 追加。 |
-| 2 | 研究方 `register`、`reserve`、`dispatch` | 分别登记独立机制、研究对象和每个实质候选。批处理传入全部实验 ID。用同一请求 ID 查询同一预占，重复派发返回当前状态。授权失效、数据作用域错误或预算不足时停止。 |
-| 3 | 研究方 `status`、`register` 结果，指挥官处理不明状态 | 记录成功、失败、取消及未运行。预算不足可用 `close_research` 结项并交付零候选。未核清的远端执行保留预占。 |
-| 4 | 研究方 `upload`、`freeze`、`submit` | 冻结策略或组合版本、源码、配置、数据声明、实验索引与原生证据。原生对象关联同版本成功运行。仍有未结算执行或缺实验结果时暂停。 |
-| 5 | 审计方 `audit_package`、`read_artifact`、`lock_plan` | 授权后读取冻结包及台账快照，核对 A0–A8 并锁定计划。计划绑定任务、候选、提交、样本及审核身份。 |
+| 2 | 研究方 `register`、`reserve`、`dispatch` | 登记研究对象与全部实质评价。机制分类仅在用户明确限制时成为前置条件。register_batch 可原子批量登记和预占。用同一请求 ID 查询同一预占，重复派发返回当前状态。授权失效、数据作用域错误或预算不足时停止。 |
+| 3 | 研究方 `status`、`record_experiment_outcome`，指挥官处理不明状态 | 服务写入已核实的执行事实，研究方独立记录成功、失败、经济结论和待确认事项。预算不足可用 `close_research` 结项并交付零候选。未核清的远端执行保留预占。 |
+| 4 | 研究方 `upload`、`freeze`、`submit` | 冻结策略或组合版本、源码、配置、数据声明及原生证据。服务生成权威谱系。原生对象关联同版本成功运行。仍有未结算执行或缺实验结果时暂停。 |
+| 5 | 审计方 `audit_package`、`read_artifact`、`lock_plan` | 授权后读取冻结包、同任务持续搜索和 V1.1 家族资料，核对 A0–A8 并锁定计划。计划绑定任务、候选、提交、样本及审核身份。 |
 | 6 | 指挥官签发计划级授权，审计方 `execute_final`、`record_finding`、`disclose` | 合成环境验证单次接触、缺权拒绝、检查证据和单次限字段披露。生产最终测试数据释放当前关闭，待部署并核验隔离的审计执行环境。 |
 | 7 | 指挥官 `admit`、`close_audit` | 准入从台账重建三维结论。证据待补可保持审计开启，或经指挥官记理由关闭。更正研究经重新登记后创建新冻结版本，原包和接触史可查。 |
+
+### 决策、结算及版本
+
+- 提交 research_decision 后，台账核验或自动记录额度、使用、预占、剩余以及未知耗用。反馈引用同任务的真实实验结果摘要。STOP 停止新增实验、预占和派发，已有执行仍可结算，证据可归档，满足条件时可冻结、提交及结项。REJECT 停止所指对象和实验分支。恢复原任务须指挥官调用 resume_research 并附理由及授权。
+- 批次登记的 records 按依赖顺序排列。reservation 可随批次提交 request_id、recipe、scope 和 resources。服务按本批的全部实验 ID 原子预占。重放只接受匹配的对象、版本和请求。
+- record_experiment_outcome 接收 task_id、experiment_id、feedback、conclusion 和可选 metrics。已核实的实际状态、调用与回测 ID、费用及货币由服务写入。共享调用的用量保留在对应尝试中。已派发且状态不明时保留资源持有。
+- 变更代码的技术修复先登记新代码摘要，由指挥官通过 verify_retry_repair 绑定已结算的失败或取消记录与托管审核证据。实质变更登记新候选。
+- 调用 bind_research_objectives 时使用 V1.1 结构化目标，绑定指挥官已登记的活动和任务摘要。audit_package 的 frozen、current_task、confirmation_families 与 sample_exposures 各自说明证据范围。旧案例无 broker 冻结谱系时状态为 UNAVAILABLE。
 
 确认性结论须依赖能力矩阵中预获准的精确方法版本、依赖、数据类型和配置，以及独立验证、适用性校准和指挥官审批记录。证据不足记录 `INCONCLUSIVE` 或 `PENDING_EVIDENCE`。独立核实的正确性错误拒绝该版本。方法审批以[能力矩阵](../config/method_capabilities_v1.json)和[准入判定](../control/admission.py)为准。阶段 04 的审计报告和描述性统计可以作为来源材料。当前生产没有获准确认性配置。
 

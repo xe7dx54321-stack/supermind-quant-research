@@ -221,12 +221,12 @@ def record(db, key, *kinds, task_id=None):
     return result, json.loads(result["body"])
 
 
-def resource_state(db, task_id, key):
+def resource_state(db, task_id, key, *, optional=False):
     limit = db.execute(
         "SELECT new_limit FROM limits WHERE task_id=? AND resource=? ORDER BY seq DESC LIMIT 1",
         (task_id, key),
     ).fetchone()
-    if limit is None:
+    if limit is None and not optional:
         raise ControlError(f"undeclared budget resource: {key}")
     reserved, used = db.execute(
         "SELECT COALESCE(SUM(reserved_delta),0),COALESCE(SUM(used_delta),0) "
@@ -234,10 +234,10 @@ def resource_state(db, task_id, key):
         (task_id, key),
     ).fetchone()
     return {
-        "limit": limit[0],
+        "limit": limit[0] if limit else None,
         "reserved": reserved,
         "used": used,
-        "remaining": limit[0] - reserved - used,
+        "remaining": limit[0] - reserved - used if limit else None,
     }
 
 
