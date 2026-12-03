@@ -1,0 +1,12 @@
+{
+  "experiment_id": "exp-phase04-roc-interface",
+  "official_skill_exit": 0,
+  "official_api": "mindgo_api.get_sfactor_data",
+  "recorded_plan": "research/phase04/roc_probe_plan.json",
+  "source": "SUPERMIND_DOCUMENTED_FACTOR_API",
+  "field": "roc",
+  "rows": 3,
+  "columns": 4,
+  "finite_or_nonmissing_values": 12,
+  "scope": "接口返回规模与非缺失数，未输出行情、因子值或收益"
+}

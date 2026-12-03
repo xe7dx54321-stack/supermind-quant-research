@@ -1,0 +1,56 @@
+{
+  "seed": 20261203,
+  "n": 240,
+  "block_length": 12,
+  "bootstrap_reps": 199,
+  "ar_rho": 0.65,
+  "nominal_alpha": 0.05,
+  "scope": "small simulation; intervals express Monte Carlo uncertainty, no universal error-rate guarantee",
+  "scenarios": {
+    "holm_null_iid": {
+      "rejected": 2,
+      "trials": 80,
+      "rate": 0.025,
+      "wilson95": [
+        0.006882893202970641,
+        0.0866443298557801
+      ]
+    },
+    "hac_null_ar1": {
+      "rejected": 12,
+      "trials": 80,
+      "rate": 0.15,
+      "wilson95": [
+        0.08794040506163547,
+        0.24413228561323347
+      ]
+    },
+    "stationary_ci_excludes_null_ar1": {
+      "rejected": 12,
+      "trials": 80,
+      "rate": 0.15,
+      "wilson95": [
+        0.08794040506163547,
+        0.24413228561323347
+      ]
+    },
+    "spa_null_correlated": {
+      "rejected": 6,
+      "trials": 80,
+      "rate": 0.075,
+      "wilson95": [
+        0.03482524929300514,
+        0.15412016081219287
+      ]
+    },
+    "spa_known_positive_thick_tails": {
+      "rejected": 80,
+      "trials": 80,
+      "rate": 1.0,
+      "wilson95": [
+        0.9541818704644729,
+        1.0
+      ]
+    }
+  }
+}

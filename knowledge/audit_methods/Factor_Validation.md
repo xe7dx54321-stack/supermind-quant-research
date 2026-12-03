@@ -43,3 +43,7 @@ SuperMind 原生因子检测和官方模板取证，Alphalens Reloaded 显式停
 ## 本项目规则
 
 A3 需要功能与效果匹配、时点与覆盖可复核。确认未来信息时 CORRECTNESS FAIL，缺失边界证据时 INCONCLUSIVE。审计方不修改待审因子。
+
+## 阶段 04 实测
+
+同目标财年比较及分母保护通过合成负例。原生字段 roc 的小样本接口取得 12 个非缺失值。原始官方 FactorAnalyse 的 get_clean_factor_data 未证明其过滤及成交口径，完整流程仍为 NOT_VERIFIED。 [能力矩阵](Tool_Capability_Phase04.md) · [验收报告](../../reports/Phase04_研究及审计工具集成验收报告.md)

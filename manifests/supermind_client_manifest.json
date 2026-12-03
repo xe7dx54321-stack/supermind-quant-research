@@ -1,0 +1,26 @@
+{
+  "product": "supermind-mci",
+  "architecture": "macos/arm64",
+  "local_path": "~/.supermind-mcp/bin/macos/arm64/supermind-mci",
+  "official_skill_version": "1.0",
+  "pairing": "官方 Skill 1.0 scripts/run.py 的平台路径及 HTTPS 下载地址",
+  "semantic_version": null,
+  "semantic_version_status": "UNKNOWN_UNPUBLISHED",
+  "version_note": "官方 doctor 和下载响应没有提供产品语义版本，macOS 版本元数据为空。以官方发行对象和文件摘要标识实测二进制。未反向分析，未使用官方 run.py 之外的客户端入口。",
+  "vendor_distribution": {
+    "url": "https://supermind.10jqka.com.cn/research/users/upload/mgcode_skills/supermind-mcp/local/macos_arm64/supermind-mci",
+    "last_modified_utc": "2026-09-18T08:58:27Z",
+    "etag": "\"6aacfd33-12af460\"",
+    "bytes": 19592288,
+    "sha256": "8a349b396317109bd5694b7e2601ba1533582805b64ce5509d04a0a4bba1a4af",
+    "comparison": "重新通过 HTTPS 获取的文件与本机安装文件 SHA256 完全相同",
+    "retrieved_date_asia_shanghai": "2026-12-03"
+  },
+  "tls": {
+    "verification_required": true,
+    "ssl_cert_file_used": "/etc/ssl/cert.pem",
+    "doctor_verified_connectivity": true,
+    "binary_tls_internals_verified": false,
+    "basis": "官方 run.py doctor 在保留 TLS 验证的系统环境下运行，发行对象使用默认 HTTPS 证书校验获取"
+  }
+}

@@ -1,0 +1,26 @@
+PASSED tests/unit/test_phase04_tools.py::test_t01_nav_reference
+PASSED tests/unit/test_phase04_tools.py::test_t02_factor_references_and_official_layout
+PASSED tests/unit/test_phase04_tools.py::test_t03_fiscal_year
+PASSED tests/unit/test_phase04_tools.py::test_t04_denominator_and_missing[1e-06-NEAR_ZERO_BASELINE]
+PASSED tests/unit/test_phase04_tools.py::test_t04_denominator_and_missing[None-MISSING_FORECAST]
+PASSED tests/unit/test_phase04_tools.py::test_t05_untradable_label_start
+PASSED tests/unit/test_phase04_tools.py::test_t06_future_extreme_does_not_filter_membership
+PASSED tests/unit/test_phase04_tools.py::test_t07_iid_reference
+PASSED tests/unit/test_phase04_tools.py::test_t08_hac_and_joint_bootstrap
+PASSED tests/unit/test_phase04_tools.py::test_t09_holm_reference
+PASSED tests/unit/test_phase04_tools.py::test_t10_spa_and_stepm_direction
+PASSED tests/unit/test_phase04_tools.py::test_t11_duplications_preserved_and_audited
+PASSED tests/unit/test_phase04_tools.py::test_t12_psr_and_dsr_reference
+PASSED tests/unit/test_phase04_tools.py::test_t13_cscv_hand_enumerated
+PASSED tests/unit/test_phase04_tools.py::test_t14_incomplete_family_and_no_auto_pass
+PASSED tests/unit/test_phase04_tools.py::test_t15_dates[dates0]
+PASSED tests/unit/test_phase04_tools.py::test_t15_dates[dates1]
+PASSED tests/unit/test_phase04_tools.py::test_t15_dates[dates2]
+PASSED tests/unit/test_phase04_tools.py::test_t16_window_overlap
+PASSED tests/unit/test_phase04_tools.py::test_t17_euler_risk_exact
+PASSED tests/unit/test_phase04_tools.py::test_t18_freeze_hash_tamper
+PASSED tests/unit/test_phase04_tools.py::test_hac_factor_regression_preserves_coefficients_and_dates
+PASSED tests/unit/test_phase04_tools.py::test_lo_sharpe_reference_uses_covariances
+PASSED tests/unit/test_phase04_tools.py::test_robustness_joint_calendar_and_stress
+PASSED tests/unit/test_phase04_tools.py::test_formal_structure_and_numeric_jobs_do_not_self_approve
+56 passed in 6.43s

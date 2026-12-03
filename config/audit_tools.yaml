@@ -1,0 +1,22 @@
+tool_config_version: "1.0"
+policy_version: "1.0"
+design_defaults:
+  fwer: 0.05
+  target_power: 0.80
+methods:
+  native_nav: DESCRIPTIVE_VERIFIED
+  describe: DESCRIPTIVE_VERIFIED
+  hac: NUMERIC_ONLY
+  ic_hac: NUMERIC_ONLY
+  holm: REFERENCE_VERIFIED
+  power: PLANNING_ONLY
+  blocks: DESCRIPTIVE_VERIFIED
+  bootstrap: NUMERIC_ONLY
+  spa_stepm: REFERENCE_VERIFIED
+  psr_dsr: DIAGNOSTIC_VERIFIED
+  pbo: DIAGNOSTIC_VERIFIED
+  factor: DESCRIPTIVE_VERIFIED
+  portfolio: DESCRIPTIVE_VERIFIED
+  robustness: DESCRIPTIVE_VERIFIED
+  romanowolf_general: NOT_VERIFIED
+  official_factoranalyse_execution: NOT_VERIFIED

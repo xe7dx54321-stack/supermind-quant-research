@@ -1,0 +1,21 @@
+{
+  "purpose": "post-run technical reconciliation and descriptive statistics, without a confirmatory claim",
+  "jobs": [
+    {
+      "check_key": "akey-native-nav",
+      "method": "native_nav",
+      "parameters": {"periods_per_year": 252, "frequency": "DAILY", "cash_flows_absent": true}
+    },
+    {
+      "check_key": "akey-native-active",
+      "method": "describe",
+      "parameters": {"frequency": "DAILY", "unit": "simple net return minus index return", "ac_lags": 5}
+    },
+    {
+      "check_key": "akey-native-hac",
+      "method": "hac",
+      "min_observations": 40,
+      "parameters": {"frequency": "DAILY", "maxlags": 3, "overlap": 1, "alpha": 0.05, "alternative": "two-sided", "dependence_justified": false}
+    }
+  ]
+}

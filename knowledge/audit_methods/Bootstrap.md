@@ -43,3 +43,7 @@ arch.bootstrap.StationaryBootstrap、CircularBlockBootstrap、MovingBlockBootstr
 ## 本项目规则
 
 用于 A3–A7。按原始输入和块法二次比对。依赖、共同区间或有效块数量不足时 INCONCLUSIVE。检验族应以同步抽样执行。
+
+## 阶段 04 实测
+
+三类块及同步配对的数值对照通过。240 期 AR(1) 百分位区间 undercoverage 在独立种子敏感性中仍可见。当前为 NUMERIC_ONLY，限制见能力矩阵。 [能力矩阵](Tool_Capability_Phase04.md) · [验收报告](../../reports/Phase04_研究及审计工具集成验收报告.md)

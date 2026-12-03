@@ -1,0 +1,238 @@
+{
+  "checks": [
+    {
+      "dimension": "CORRECTNESS",
+      "module": "A0",
+      "reason": "requires complete independent review",
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "dimension": "CORRECTNESS",
+      "module": "A1",
+      "reason": "requires complete independent review",
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "dimension": "CORRECTNESS",
+      "module": "A2",
+      "reason": "requires complete independent review",
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "dimension": "VALIDITY",
+      "module": "A3",
+      "reason": "requires complete independent review",
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "dimension": "VALIDITY",
+      "module": "A4",
+      "reason": "requires complete independent review",
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "dimension": "VALIDITY",
+      "module": "A5",
+      "reason": "requires complete independent review",
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "dimension": "VALIDITY",
+      "module": "A6",
+      "reason": "requires complete independent review",
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "dimension": "CORRECTNESS",
+      "module": "A6",
+      "reason": "requires complete independent review",
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "dimension": "VALIDITY",
+      "module": "A7",
+      "reason": "requires complete independent review",
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "dimension": "SUITABILITY",
+      "module": "A8",
+      "reason": "requires complete independent review",
+      "status": "INCONCLUSIVE"
+    }
+  ],
+  "dimensions": {
+    "CORRECTNESS": "INCONCLUSIVE",
+    "SUITABILITY": "INCONCLUSIVE",
+    "VALIDITY": "INCONCLUSIVE"
+  },
+  "disposition": "PENDING_EVIDENCE",
+  "errors": [],
+  "execution_status": "COMPLETED",
+  "input_sha256": {
+    "jobs": "94402696573e84bc8bf18f0e21db6a6f01251ca35b5701f9bc5715c3560ea127",
+    "native_html": "8eefdecc89217e3b9e531f83b3dc378dcf67d499e5fae624cc412ed94a347101",
+    "native_log": "c70ed1b1bd76c6e094ab5fb0980076375b5e1ef66d0291494cbe554931106241",
+    "native_nav": "4b6dac9e2c8a3c75cdf0356c34604d35549f4dc03a7cb41db71cd43470e06454",
+    "native_report": "890303ea01715d63835f04b80f5f877174a37a17f8c84adf2a67cc0d4fa71cb2",
+    "native_trades": "c7837a9181d4d9a0a32786d7a4127a5e71bd97287eecca3f6e9a23ba87f68529",
+    "registration": "6f03ba120a9ae4d766dcafe29ab39afd12859b3b3f60d50bd3a98f009400a44f",
+    "source": "0a72c5633b565c7bf90d3a1860d729f0e7257ea14909a5eeac25f15848faf7dd"
+  },
+  "jobs": [
+    {
+      "check_key": "akey-native-nav",
+      "evidence_id": null,
+      "execution_status": "SUCCEEDED",
+      "method": "native_nav",
+      "parameters": {
+        "cash_flows_absent": true,
+        "frequency": "DAILY",
+        "periods_per_year": 252
+      },
+      "result": {
+        "active_mean_period": -0.002463147611313804,
+        "annual_volatility": 0.002329121933381606,
+        "annualization_periods": 252,
+        "applicability": "DESCRIPTIVE",
+        "cagr_calendar": 0.005207133584361534,
+        "cumulative_excess": -0.06001677392147631,
+        "cumulative_return": 0.000597403999999857,
+        "dependence": "conventional Sharpe/IR use square-root scaling; Lo result is separate",
+        "drawdown_duration": {
+          "calendar_days": 32,
+          "definition": "peak to recovery including recovery session, or latest observation if unrecovered",
+          "sessions": 19
+        },
+        "elapsed_years_act_3652425": 0.11499209429351732,
+        "end": "2023-02-10",
+        "frequency": "DAILY",
+        "information_ratio": -4.713602152178209,
+        "lo_lags": null,
+        "max_drawdown": -0.0004284462898573017,
+        "method": "Empyrical + NAV reconciliation",
+        "missing": {
+          "risk_free": "not supplied; Sharpe undefined"
+        },
+        "n": 24,
+        "sharpe_conventional": null,
+        "sharpe_lo": null,
+        "start": "2022-12-30"
+      },
+      "verification_scope": "DESCRIPTIVE_VERIFIED"
+    },
+    {
+      "check_key": "akey-native-active",
+      "evidence_id": null,
+      "execution_status": "SUCCEEDED",
+      "method": "describe",
+      "parameters": {
+        "ac_lags": 5,
+        "frequency": "DAILY",
+        "unit": "simple net return minus index return"
+      },
+      "result": {
+        "applicability": "DESCRIPTIVE",
+        "autocorrelation": [
+          0.0351261181584139,
+          0.10998527713933362,
+          -0.13860136034521778,
+          0.27964232810046724,
+          0.0774121617375994
+        ],
+        "dependence": "autocorrelation uses observed ordered periods",
+        "frequency": "DAILY",
+        "kurtosis_pearson": 2.7203159329187416,
+        "mean": -0.002463147611313804,
+        "median": -0.0018772411542701262,
+        "method": "sample_moments",
+        "n": 24,
+        "skew": -0.1188764387538302,
+        "std": 0.008295408664009867,
+        "unit": "simple net return minus index return"
+      },
+      "verification_scope": "DESCRIPTIVE_VERIFIED"
+    },
+    {
+      "audit_status": "INCONCLUSIVE",
+      "check_key": "akey-native-hac",
+      "evidence_id": null,
+      "execution_status": "BLOCKED",
+      "method": "hac",
+      "parameters": {
+        "alpha": 0.05,
+        "alternative": "two-sided",
+        "dependence_justified": false,
+        "frequency": "DAILY",
+        "maxlags": 3,
+        "overlap": 1
+      },
+      "reason": "native sample shorter than the recorded job requirement",
+      "verification_scope": "NUMERIC_ONLY"
+    }
+  ],
+  "mode": "TECHNICAL_SMOKE",
+  "native": {
+    "availability": {
+      "calendar": "observed native dates; no independent expected trading calendar supplied",
+      "cash_exposure": "cash and aggregate market value from after_trading callbacks",
+      "nav_precision": "equity / registered capital after reconciliation with six-decimal unit NAV",
+      "orders": "native on_order callbacks, not a standalone platform order export",
+      "portfolio_members": "single fixed security in registration; no portfolio backtest",
+      "positions": "security-level daily position quantities and weights not exported",
+      "return_gross": "not exported, cannot infer all costs and slippage from the fill table",
+      "risk_free_return": "not exported",
+      "slippage": "uses native defaults, numeric settings not inferred from fills"
+    },
+    "final_equity_cny": 100059.7404,
+    "nav_records": 25,
+    "reconciliation": {
+      "account_rows": 24,
+      "fees_cny": 11.443555,
+      "fills": 2,
+      "order_events": 6,
+      "orders": 2,
+      "price_csv_tolerance_cny": 5.0001e-05
+    },
+    "run_id": "6b10bf32c3900100c38604ec",
+    "source_files": {
+      "html": {
+        "bytes": 33958,
+        "name": "回测报告.html",
+        "sha256": "8eefdecc89217e3b9e531f83b3dc378dcf67d499e5fae624cc412ed94a347101"
+      },
+      "log": {
+        "bytes": 5253,
+        "name": "日志.log",
+        "sha256": "c70ed1b1bd76c6e094ab5fb0980076375b5e1ef66d0291494cbe554931106241"
+      },
+      "nav": {
+        "bytes": 1292,
+        "name": "净值曲线.csv",
+        "sha256": "4b6dac9e2c8a3c75cdf0356c34604d35549f4dc03a7cb41db71cd43470e06454"
+      },
+      "report": {
+        "bytes": 2203,
+        "name": "回测报告.md",
+        "sha256": "890303ea01715d63835f04b80f5f877174a37a17f8c84adf2a67cc0d4fa71cb2"
+      },
+      "trades": {
+        "bytes": 270,
+        "name": "交易记录.csv",
+        "sha256": "c7837a9181d4d9a0a32786d7a4127a5e71bd97287eecca3f6e9a23ba87f68529"
+      }
+    }
+  },
+  "policy_version": "1.0",
+  "recorded_at": "2026-12-03T09:20:36+08:00",
+  "schema_version": "1.0",
+  "software_versions": {
+    "alphalens-reloaded": "0.4.6",
+    "arch": "7.2.0",
+    "empyrical-reloaded": "0.7.3",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.14.1",
+    "statsmodels": "0.14.4"
+  }
+}

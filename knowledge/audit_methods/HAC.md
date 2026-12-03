@@ -43,3 +43,7 @@ statsmodels OLS 加 cov_hac 或 cov_type=HAC。先对齐再复核 Bartlett 部�
 ## 本项目规则
 
 用于 A3/A4 的均值与回归推断，预锁滞后与替代规则。依赖不可支持、达不到规划精度或区间跨经济界时 INCONCLUSIVE。Sharpe 应用独立处理均值与方差的联合估计。
+
+## 阶段 04 实测
+
+Bartlett 截距手算及回归系数对照通过。240 期 AR(1) 测试发现若干指定带宽对应实际拒绝率高于 5%。数值实现当前为 NUMERIC_ONLY，确认性准入前须验证任务样本的覆盖或采用预注册的经验证替代。 [能力矩阵](Tool_Capability_Phase04.md) · [验收报告](../../reports/Phase04_研究及审计工具集成验收报告.md)

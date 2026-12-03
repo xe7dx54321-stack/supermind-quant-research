@@ -1,0 +1,21 @@
+{
+  "experiment_id": "exp-phase04-native-smoke",
+  "candidate_id": "cand-phase04-native-smoke",
+  "registered_at": "2026-12-03T08:59:14+08:00",
+  "purpose": "TECHNICAL_SMOKE_NOT_INVESTMENT_RESEARCH",
+  "engine": "SUPERMIND_NATIVE",
+  "symbol": "000001.SZ",
+  "benchmark": "000300.SH",
+  "rules": "第二次日频回调目标 100 股，第七次目标 0 股，其他不下单",
+  "fee_slippage_rule": "保留原生默认设置并以产物可见值对账",
+  "source": "research/phase04/phase04_native_smoke.py",
+  "source_sha256": "0a72c5633b565c7bf90d3a1860d729f0e7257ea14909a5eeac25f15848faf7dd",
+  "parameters": {
+    "start_date": "2023-01-03",
+    "end_date": "2023-02-10",
+    "capital_base": 100000,
+    "frequency": "DAILY",
+    "stock_market": "STOCK"
+  },
+  "workdir": "mcp/supermind_autonomous_research_phase04"
+}

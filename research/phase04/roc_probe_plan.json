@@ -1,0 +1,10 @@
+{
+  "experiment_id": "exp-phase04-roc-interface",
+  "purpose": "SUPERMIND_DICTIONARY_SMOKE_ONLY",
+  "field": "roc",
+  "basis": "SuperMind 官方用户指南与 _derivative_market_data.pyi 的 get_sfactor_data",
+  "start_date": "2023-01-03",
+  "end_date": "2023-01-06",
+  "stocks": ["000001.SZ", "600000.SH", "600036.SH"],
+  "export": "counts only"
+}

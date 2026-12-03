@@ -1,0 +1,321 @@
+{
+  "phase": "04",
+  "date": "2026-12-03",
+  "status": "READY_FOR_REVIEW",
+  "base_commit": "8589d1870bd8af94e0525cd635235b5d91258252",
+  "phase02_file_review_baseline": "6b8afd1851f1c4439764d27da5643f768aae544e",
+  "phase03_report_review_baseline": "8589d1870bd8af94e0525cd635235b5d91258252",
+  "phase03_implementation_baseline": "37536d954bff1a7608fb9437311305a8bcfdcd1b",
+  "verification": {
+    "test_scenarios": "T01–T18",
+    "pytest_total_passed": 56,
+    "phase04_tests_passed": 25,
+    "known_limits": [
+      "HAC/IC HAC/block bootstrap: NUMERIC_ONLY",
+      "full FactorAnalyse: NOT_VERIFIED",
+      "official client semantic version: UNKNOWN_UNPUBLISHED"
+    ]
+  },
+  "native_run": {
+    "id": "6b10bf32c3900100c38604ec",
+    "nav_rows": 25,
+    "fills": 2,
+    "execution": "COMPLETED",
+    "audit_disposition": "PENDING_EVIDENCE",
+    "raw_files_local_only": [
+      {
+        "path": "artifacts/backtests/phase04/phase04_native_smoke_回测结果_20261203_090029/净值曲线.csv",
+        "sha256": "4b6dac9e2c8a3c75cdf0356c34604d35549f4dc03a7cb41db71cd43470e06454"
+      },
+      {
+        "path": "artifacts/backtests/phase04/phase04_native_smoke_回测结果_20261203_090029/交易记录.csv",
+        "sha256": "c7837a9181d4d9a0a32786d7a4127a5e71bd97287eecca3f6e9a23ba87f68529"
+      },
+      {
+        "path": "artifacts/backtests/phase04/phase04_native_smoke_回测结果_20261203_090029/日志.log",
+        "sha256": "c70ed1b1bd76c6e094ab5fb0980076375b5e1ef66d0291494cbe554931106241"
+      },
+      {
+        "path": "artifacts/backtests/phase04/phase04_native_smoke_回测结果_20261203_090029/回测报告.md",
+        "sha256": "890303ea01715d63835f04b80f5f877174a37a17f8c84adf2a67cc0d4fa71cb2"
+      },
+      {
+        "path": "artifacts/backtests/phase04/phase04_native_smoke_回测结果_20261203_090029/回测报告.html",
+        "sha256": "8eefdecc89217e3b9e531f83b3dc378dcf67d499e5fae624cc412ed94a347101"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 1614,
+      "sha256": "de5cdaf9833a5d676bc2a5d039e0c723ecb2412b0e29e3af70ad627ab9df1da6"
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "bytes": 1809,
+      "sha256": "c92083965f10e765194b04d60a7cbc35cfea5db8d4972e957f2c4cc88b25284b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3826,
+      "sha256": "3f1f0d7dc67c026aeaf54e9e768ea262864047c7a9788d9e8b0052c4c26e487a"
+    },
+    {
+      "path": "artifacts/validation/phase04/calibration.json",
+      "bytes": 1162,
+      "sha256": "0aad18cdeca5b2d447f6b6fb99236db6b061ab7023f90c8e9c1e1cfea2e53645"
+    },
+    {
+      "path": "artifacts/validation/phase04/calibration_sensitivity.json",
+      "bytes": 3063,
+      "sha256": "ce7cdbd5bc8fe6ca1fa2d7200e405030063be7349b3be032bd039b87de8fa5cf"
+    },
+    {
+      "path": "artifacts/validation/phase04/imports.json",
+      "bytes": 543,
+      "sha256": "3ae08a636e290ead6f256f3ebd27c27f778a9b25592280fcc8589be0683e531a"
+    },
+    {
+      "path": "artifacts/validation/phase04/native_audit_run.json",
+      "bytes": 7809,
+      "sha256": "d0b7ba29694f3e834a3adcde75ee34c5524f1151c44dbcda2aaa12486aeda868"
+    },
+    {
+      "path": "artifacts/validation/phase04/pytest_summary.txt",
+      "bytes": 1945,
+      "sha256": "e77b46fb3ab7399c9d8311a84cf5cbcd83ccb7e638d5463b075322b6b4562cbe"
+    },
+    {
+      "path": "artifacts/validation/phase04/roc_api_summary.json",
+      "bytes": 405,
+      "sha256": "4a3c4f7be808d3082058d55d9271968a83a477fb74c49957884f754f8b2d23b1"
+    },
+    {
+      "path": "audit/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/adapters/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/adapters/evidence.py",
+      "bytes": 11916,
+      "sha256": "b5b7e2194ce9ec40557937aef7c77fa7e185ba70677a51f7f6d5d0ceeaa81414"
+    },
+    {
+      "path": "audit/runner.py",
+      "bytes": 19779,
+      "sha256": "c1dbf6aef36a8a877d68cdae5a615becaa9c952ae5b7397a8b9d4f8ecc0fd35b"
+    },
+    {
+      "path": "audit/statistics/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit/statistics/base.py",
+      "bytes": 9058,
+      "sha256": "2de6edcc16a4de1ba42192931902ab5244a3571fba16f286dc83a6c26bf64559"
+    },
+    {
+      "path": "audit/statistics/factors.py",
+      "bytes": 12732,
+      "sha256": "2aad8c322352233b9e611905324a052cc11bdbd32982727a1cce492cfe2464b6"
+    },
+    {
+      "path": "audit/statistics/performance.py",
+      "bytes": 7345,
+      "sha256": "bda17ced3d35c98793c7851de0042d0724ba04b6498e58545ad78996b77c1297"
+    },
+    {
+      "path": "audit/statistics/resampling.py",
+      "bytes": 8596,
+      "sha256": "5f20ad5147b3a77d07fb827a839fd46a4fed7d754fbb61f21a2b2386f9203e54"
+    },
+    {
+      "path": "audit/statistics/selection.py",
+      "bytes": 8592,
+      "sha256": "579188b91f7eb3260df3c2fe6fe41338f6100ecfcbe644275d0b8dcbc5f63a30"
+    },
+    {
+      "path": "audit/statistics/temporal.py",
+      "bytes": 5773,
+      "sha256": "5f7eb5484499a8b884f4b61a467ea42eff496801646a1576c881fec06d07fa19"
+    },
+    {
+      "path": "config/audit_tools.yaml",
+      "bytes": 601,
+      "sha256": "8adad44b71cb0d14df9cba1f2a091f8f8fc29d3d0602a1eddccc3e522f5c9ee3"
+    },
+    {
+      "path": "config/environment.yaml",
+      "bytes": 547,
+      "sha256": "09e3c8c01155d7c3f196da50e59d01b95af9b80647b707ff34c2d428ba464c1b"
+    },
+    {
+      "path": "config/project.yaml",
+      "bytes": 524,
+      "sha256": "ec9de08a3c5d8642abd4798c20c2945268ba3d6586119ec27a9d37bec368fb2b"
+    },
+    {
+      "path": "knowledge/audit_methods/Bootstrap.md",
+      "bytes": 2768,
+      "sha256": "32813cca5096f0b08973a33ffaeeffc9e469567bfbe15f80a1313a45a955c705"
+    },
+    {
+      "path": "knowledge/audit_methods/Factor_Validation.md",
+      "bytes": 3223,
+      "sha256": "f9c4aa0cebb5dde5169222520765351165ecd18c50244f7a58779b482133e4bc"
+    },
+    {
+      "path": "knowledge/audit_methods/HAC.md",
+      "bytes": 3064,
+      "sha256": "df107011f22cf289e32a37417799410cadba1b728887af79e8d1e8ec5308fc45"
+    },
+    {
+      "path": "knowledge/audit_methods/PBO_CSCV.md",
+      "bytes": 2889,
+      "sha256": "78683a8a77306b16b7555537bf16275a90d85d9a8a68feb0ef28fd502785681a"
+    },
+    {
+      "path": "knowledge/audit_methods/PSR_DSR.md",
+      "bytes": 3122,
+      "sha256": "66802c5fe5da833d15254444fc82f227f181c884a3c466dacb482151643c568d"
+    },
+    {
+      "path": "knowledge/audit_methods/Tool_Capability_Phase04.md",
+      "bytes": 5343,
+      "sha256": "9372998f8f0719d14bbd0b1d78c0486e74acb6054a230d914de2af8e5f5a6fa9"
+    },
+    {
+      "path": "knowledge/audit_methods/Tool_Selection_Phase04.md",
+      "bytes": 3413,
+      "sha256": "ec3507f119890380149eb29f7537d86ffff893026d994e26cee83862e991584b"
+    },
+    {
+      "path": "knowledge/known_issues/open_issues.md",
+      "bytes": 1935,
+      "sha256": "0a2347d6b1720fbb588ef4ee9fb1eb10e3f3ea112287f5fa1376976dd2b2a418"
+    },
+    {
+      "path": "knowledge/known_issues/resolved_issues.md",
+      "bytes": 847,
+      "sha256": "c026f54893e2e343a9d4d6c894ad53381eb75d886cfbf638b1be0233747952d2"
+    },
+    {
+      "path": "manifests/supermind_client_manifest.json",
+      "bytes": 1388,
+      "sha256": "56d5036c25d49de44ec28733471558742aa15c61d7b4bed4f8905a912690ad4f"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 468,
+      "sha256": "dabf9f1fdbdcffea8356603b2d53bee21c8f534eec975c8e5cb8254f1d041094"
+    },
+    {
+      "path": "reports/Phase03_项目指挥官验收意见.md",
+      "bytes": 789,
+      "sha256": "d57d630044409911be48124f040041a106c3ff2095aa44fd5314c1847a643d15"
+    },
+    {
+      "path": "reports/Phase04_研究及审计工具集成验收报告.md",
+      "bytes": 7614,
+      "sha256": "4c065e02d480334c797b59e23109b86fdc904f138279fa39bf1ded3669095676"
+    },
+    {
+      "path": "requirements.lock",
+      "bytes": 853,
+      "sha256": "4c12cfccdb7748571d1cdeffa1830247f6243a525e314b8f6a592f38af5aa45d"
+    },
+    {
+      "path": "research/phase04/native_smoke_jobs.json",
+      "bytes": 738,
+      "sha256": "94402696573e84bc8bf18f0e21db6a6f01251ca35b5701f9bc5715c3560ea127"
+    },
+    {
+      "path": "research/phase04/native_smoke_registration.json",
+      "bytes": 824,
+      "sha256": "6f03ba120a9ae4d766dcafe29ab39afd12859b3b3f60d50bd3a98f009400a44f"
+    },
+    {
+      "path": "research/phase04/phase04_native_smoke.py",
+      "bytes": 1120,
+      "sha256": "0a72c5633b565c7bf90d3a1860d729f0e7257ea14909a5eeac25f15848faf7dd"
+    },
+    {
+      "path": "research/phase04/roc_probe_plan.json",
+      "bytes": 350,
+      "sha256": "4e4f36b99cff8f9a0a324d9e1ca7f88101ea671bd4779a7ebfb2d2bbd3290a0c"
+    },
+    {
+      "path": "schemas/tooling/README.md",
+      "bytes": 3685,
+      "sha256": "dd4c26b2909c56838cba5ab9a686604143089bac526bfff52b2be58e9dd6fd07"
+    },
+    {
+      "path": "schemas/tooling/audit_run.schema.json",
+      "bytes": 2043,
+      "sha256": "fcd722e4fd2a293a8cdd16a69aeabc3e211f6f9f1e3da18baf76abd3f425a286"
+    },
+    {
+      "path": "schemas/tooling/audit_run_request.schema.json",
+      "bytes": 1533,
+      "sha256": "bcc8d67095548541d099d5f52e41b8f627dcc582a9df9d962464f55b5b7a80e7"
+    },
+    {
+      "path": "scripts/prepare_phase04_native_request.py",
+      "bytes": 2024,
+      "sha256": "f7103eaebc7d41e3d0ae521c982eda955c1db606aab2b86f103d6b31cf2e5998"
+    },
+    {
+      "path": "scripts/run_audit.py",
+      "bytes": 1827,
+      "sha256": "3e8493aa6e6274433efa81e429e1b7f8cee553708f38c9ffe1d86ef65ad4b147"
+    },
+    {
+      "path": "skills/audit/SKILL.md",
+      "bytes": 3468,
+      "sha256": "1d662f25cae60a67581be772b925acc76f488c198ee72a519dcd2f5b5e7d345f"
+    },
+    {
+      "path": "tests/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/fixtures/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/fixtures/phase04/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/fixtures/phase04/calibrate.py",
+      "bytes": 3832,
+      "sha256": "f6e63f2128a96c6629dd80b09e1850797760fad40091cf5de3cd80e5ad95d8d4"
+    },
+    {
+      "path": "tests/fixtures/phase04/calibration_sensitivity.py",
+      "bytes": 3506,
+      "sha256": "491314641729818ed88541558d3a5d01cd56fce86540a057af758df4870105c8"
+    },
+    {
+      "path": "tests/fixtures/phase04/synthetic.py",
+      "bytes": 1697,
+      "sha256": "9d72ac443231fdafd251673fe1d60ae1793524f655a444add744f68348ccc312"
+    },
+    {
+      "path": "tests/unit/test_phase04_tools.py",
+      "bytes": 18637,
+      "sha256": "dab2f50675a4d7e85a89c385d3e1e1db528944e428caa3451b3e12ba59b9fa3e"
+    }
+  ],
+  "evidence_note": "原生产物仅在本机，通过单独路径和摘要复核。交付清单本身不计入文件摘要。"
+}

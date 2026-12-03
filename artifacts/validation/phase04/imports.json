@@ -1,0 +1,34 @@
+{
+  "numpy": {
+    "version": "1.26.4",
+    "import": "PASS"
+  },
+  "pandas": {
+    "version": "2.2.3",
+    "import": "PASS"
+  },
+  "scipy": {
+    "version": "1.14.1",
+    "import": "PASS"
+  },
+  "statsmodels": {
+    "version": "0.14.4",
+    "import": "PASS"
+  },
+  "arch": {
+    "version": "7.2.0",
+    "import": "PASS"
+  },
+  "alphalens-reloaded": {
+    "version": "0.4.6",
+    "import": "PASS"
+  },
+  "empyrical-reloaded": {
+    "version": "0.7.3",
+    "import": "PASS"
+  },
+  "pytest": {
+    "version": "8.4.2",
+    "import": "PASS"
+  }
+}

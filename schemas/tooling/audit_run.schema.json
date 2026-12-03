@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Audit Runner result V1.0",
+  "type": "object",
+  "required": ["schema_version", "mode", "policy_version", "execution_status", "dimensions",
+               "disposition", "jobs", "checks", "errors"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "mode": {"enum": ["TECHNICAL_SMOKE", "FORMAL_TOOLS"]},
+    "policy_version": {"const": "1.0"},
+    "execution_status": {"enum": ["COMPLETED", "BLOCKED"]},
+    "dimensions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["CORRECTNESS", "VALIDITY", "SUITABILITY"],
+      "properties": {
+        "CORRECTNESS": {"$ref": "#/$defs/summaryState"},
+        "VALIDITY": {"$ref": "#/$defs/summaryState"},
+        "SUITABILITY": {"$ref": "#/$defs/summaryState"}
+      }
+    },
+    "disposition": {"enum": ["PENDING_EVIDENCE", "ELIGIBLE", "OBSERVATION", "REJECTED"]},
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check_key", "method", "verification_scope", "execution_status", "parameters"],
+        "properties": {
+          "check_key": {"type": "string"},
+          "method": {"type": "string"},
+          "execution_status": {"enum": ["SUCCEEDED", "BLOCKED", "ERROR"]},
+          "verification_scope": {"enum": ["REFERENCE_VERIFIED", "NUMERIC_ONLY", "DESCRIPTIVE_VERIFIED", "DIAGNOSTIC_VERIFIED", "PLANNING_ONLY", "NOT_VERIFIED"]},
+          "audit_status": {"const": "INCONCLUSIVE"},
+          "parameters": {"type": "object"},
+          "result": {"type": "object"}
+        },
+        "if": {"properties": {"execution_status": {"const": "SUCCEEDED"}}},
+        "then": {"required": ["result"]},
+        "else": {"required": ["reason", "audit_status"]}
+      }
+    },
+    "checks": {"type": "array", "items": {"type": "object", "required": ["module", "dimension", "status", "reason"]}},
+    "errors": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {"summaryState": {"enum": ["PASS", "FAIL", "INCONCLUSIVE"]}}
+}
