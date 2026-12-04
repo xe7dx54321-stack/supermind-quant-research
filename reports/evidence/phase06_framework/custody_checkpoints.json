@@ -1,0 +1,18 @@
+{
+  "initial": {
+    "manifest_sha256": "ef3568ff4ee8b589b4c8256d57c4d8dff29ba279d034c2401bba19ec79873958",
+    "event_head": {
+      "seq": 161,
+      "sha256": "ea5c6eeb375b40a9372baf035e3b45eb40f7acad66713cb58e0df2075131ca2f"
+    },
+    "local_archive": ".local/phase06_framework/initial_archive"
+  },
+  "fixed": {
+    "manifest_sha256": "af816fa06011f322ce19898b99405f225843fbfe67051f333f49889b7bb3d83d",
+    "event_head": {
+      "seq": 62,
+      "sha256": "d16acc17d3b19e621a9038b78dc8d0300aecc52b56c12e7dae5fcf9a7052de29"
+    },
+    "local_archive": ".local/phase06_framework/fixed_archive"
+  }
+}

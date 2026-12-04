@@ -1,0 +1,168 @@
+{
+  "scope": "DEVELOPMENT_INDEPENDENT_AUDIT",
+  "policy_version": "1.1",
+  "candidate_id": "cand-framework-native",
+  "task_id": "task-framework-native",
+  "audit_identity": {
+    "linux_uid": 4300,
+    "role": "AUDIT",
+    "broker_actor": "auditor"
+  },
+  "operations_succeeded": [
+    "lock_development_audit",
+    "audit_package",
+    "read_artifact",
+    "finish_development_audit"
+  ],
+  "audit_already_closed_at_takeover": true,
+  "archive": {
+    "plan_sha256": "0468a4c5aa10ce34d9f26e11834a5866d8ef3f184e22136188ed504c4aabe28e",
+    "report_sha256": "820e249e386922991cf2ca1d1c55c1db0712c54766fd84ea825e624ff02e54c0",
+    "report_artifact_id": "artifact-d7c797ae72a949d0a5a5f4ff879cb9e4",
+    "report_readback_verified": true,
+    "locked_at_utc": "2026-12-04T01:31:31.516117+00:00",
+    "reviewed_at_utc": "2026-12-04T01:31:34.245923+00:00",
+    "task_candidate_submission_hashes_verified": true,
+    "disposition": "PENDING_EVIDENCE",
+    "state": "AUDIT_CLOSED"
+  },
+  "originals": {
+    "freeze_integrity": "VERIFIED",
+    "frozen_manifest_entries_read_and_hash_verified": 9,
+    "registered_experiments": 1,
+    "registered_experiment_results": 1,
+    "later_same_task_experiments": 0,
+    "cross_task_search_coverage": "INCONCLUSIVE",
+    "recorded_sample_exposure_actions": {
+      "DEVELOPMENT/RESEARCH_READ": 3
+    },
+    "confirmation_families": 0,
+    "structured_objectives_bound": false
+  },
+  "native_checks": {
+    "report_id_matches_frozen_run": true,
+    "valuation_rows": 79,
+    "fill_rows": 2,
+    "fill_dates_and_symbols_within_scope": true,
+    "csv_cost_and_nav_arithmetic_reconciled": true,
+    "terminal_equity_reconciled_from_initial_capital_and_flat_positions": true,
+    "prior_dated_signal_rows_precede_signal_session": true,
+    "signal_intent_order_trade_callback_sequence_observed": true,
+    "trade_callbacks_match_csv_datetime_symbol_quantity": true,
+    "trade_callbacks_match_csv_price_to_six_decimal_places": true,
+    "trade_callbacks_match_csv_cost_to_six_decimal_places": true,
+    "logged_matching_configuration": {
+      "execution": "next_open",
+      "slippage": "zero"
+    },
+    "independent_price_order_clock_and_cash_sources_established": false
+  },
+  "broker_checks": {
+    "A0": {
+      "dimension": "CORRECTNESS",
+      "status": "PASS"
+    },
+    "A1": {
+      "dimension": "CORRECTNESS",
+      "status": "INCONCLUSIVE"
+    },
+    "A2": {
+      "dimension": "CORRECTNESS",
+      "status": "INCONCLUSIVE"
+    },
+    "A3": {
+      "dimension": "VALIDITY",
+      "status": "INCONCLUSIVE"
+    },
+    "A4": {
+      "dimension": "VALIDITY",
+      "status": "INCONCLUSIVE"
+    },
+    "A5": {
+      "dimension": "VALIDITY",
+      "status": "INCONCLUSIVE"
+    },
+    "A6": {
+      "dimension": "VALIDITY",
+      "status": "INCONCLUSIVE"
+    },
+    "A7": {
+      "dimension": "VALIDITY",
+      "status": "INCONCLUSIVE"
+    },
+    "A8": {
+      "dimension": "SUITABILITY",
+      "status": "INCONCLUSIVE"
+    }
+  },
+  "broker_dimensions": {
+    "CORRECTNESS": "INCONCLUSIVE",
+    "SUITABILITY": "INCONCLUSIVE",
+    "VALIDITY": "INCONCLUSIVE"
+  },
+  "independent_dimensions": {
+    "CORRECTNESS": "INCONCLUSIVE",
+    "SUITABILITY": "FAIL",
+    "VALIDITY": "INCONCLUSIVE"
+  },
+  "independent_findings": {
+    "task_capital_matches_native_config": false,
+    "actual_initial_equity_matches_native_config": true,
+    "observed_native_capital_as_fraction_of_task": "0.1",
+    "capital_change_approval_in_reviewed_package": "NOT_FOUND",
+    "task_capital_conformance": "FAIL",
+    "automated_report_capital_check": "MISSING",
+    "structured_a8_assessment": "MISSING"
+  },
+  "prior_role_isolation_results": "role_isolation.json",
+  "production_qualification": "OUT_OF_SCOPE",
+  "corrected_run": {
+    "candidate_id": "cand-framework-native",
+    "task_id": "task-framework-native",
+    "audit_linux_uid": 4300,
+    "policy_version": "1.1",
+    "lock_package_originals_finish_and_report_readback_verified": true,
+    "state_on_first_package_read": "AUDIT_CLOSED",
+    "state_on_final_package_read": "AUDIT_CLOSED",
+    "lock_timestamp_utc": "2026-12-04T01:40:03.187090+00:00",
+    "archived_timestamp_utc": "2026-12-04T01:40:05.798938+00:00",
+    "locked_plan_sha256": "a9f194ac05f1c226e1049f1a73d500e19d4ca562b4d69f32b43bfb13f4fdc262",
+    "archived_report_sha256": "e8c39600af3718e31770fa35229c5f5edaac174b8aa770dddce1f3263b59cbfe",
+    "report_artifact_id": "artifact-01b04370b745465c853baf3dacaea7d7",
+    "frozen_originals_digest_verified_count": 9,
+    "verified_native_run_binding": true,
+    "native_valuation_rows": 79,
+    "native_fill_rows": 2,
+    "authorized_capital_config_and_initial_equity_match": true,
+    "charges_nav_and_archive_observations_reconciled": true,
+    "native_fills_within_registered_dates_and_symbols": true,
+    "flat_terminal_position_and_cash_reconciles_to_cent": true,
+    "recorded_experiments": 1,
+    "recorded_experiment_results": 1,
+    "later_same_task_experiments": 0,
+    "recorded_sample_exposure_actions": {
+      "DEVELOPMENT/RESEARCH_READ": 1
+    },
+    "structured_objectives_bound": false,
+    "confirmation_families": 0,
+    "broker_check_statuses": {
+      "A0": "PASS",
+      "A1": "INCONCLUSIVE",
+      "A2": "INCONCLUSIVE",
+      "A3": "INCONCLUSIVE",
+      "A4": "INCONCLUSIVE",
+      "A5": "INCONCLUSIVE",
+      "A6": "INCONCLUSIVE",
+      "A7": "INCONCLUSIVE",
+      "A8": "INCONCLUSIVE"
+    },
+    "broker_dimensions": {
+      "CORRECTNESS": "INCONCLUSIVE",
+      "SUITABILITY": "INCONCLUSIVE",
+      "VALIDITY": "INCONCLUSIVE"
+    },
+    "broker_disposition": "PENDING_EVIDENCE",
+    "development_capital_check": "PASS",
+    "production_qualification": "OUT_OF_SCOPE"
+  }
+}

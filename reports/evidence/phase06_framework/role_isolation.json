@@ -1,0 +1,22 @@
+{
+  "kernel_peer_identity_checks": {
+    "4200": {
+      "broker_ledger_readable": false,
+      "broker_environment_readable": false
+    },
+    "4300": {
+      "broker_ledger_readable": false,
+      "broker_environment_readable": false
+    }
+  },
+  "access_refusals": {
+    "research_cannot_get_audit_package": "AUDIT role required",
+    "research_cannot_lock_audit": "AUDIT role required",
+    "research_cannot_read_sealed_marker": "artifact unavailable for this role and access path",
+    "auditor_cannot_read_sealed_marker": "artifact unavailable for this role and access path",
+    "auditor_cannot_dispatch_research": "RESEARCH role required",
+    "development_cannot_enable_admission": "real technical development candidates have no admission path",
+    "final_release_grant_blocked": "real development has no sample release or admission authorization",
+    "research_cannot_read_audit_report": "artifact unavailable for this role and access path"
+  }
+}

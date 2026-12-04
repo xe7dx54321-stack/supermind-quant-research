@@ -1,0 +1,13 @@
+{
+  "namespace": "REAL_DEVELOPMENT_TECHNICAL",
+  "attempt_id": "exec-28a7aeb0dabf4d82b396748ddd8d067a",
+  "execution_state": "SUCCEEDED",
+  "result_id": "res-0f3b3f878bfa45f7bb7caf9a4d08194c",
+  "source_observation": "FRAMEWORK_ZERO_SESSION_COUNT 78",
+  "candidate_count": 0,
+  "closure": {
+    "experiments": 1,
+    "status": "CLOSED",
+    "task_id": "task-framework-zero"
+  }
+}

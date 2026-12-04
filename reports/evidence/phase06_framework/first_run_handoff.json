@@ -1,0 +1,21 @@
+{
+  "namespace": "REAL_DEVELOPMENT_TECHNICAL",
+  "attempt_id": "exec-169ca79e11264291b6f4a88e3e9c72bd",
+  "execution_state": "SUCCEEDED",
+  "result_id": "res-e078bbf37c954b06a1f64285fb6e8309",
+  "handoff": {
+    "attempt_id": "exec-169ca79e11264291b6f4a88e3e9c72bd",
+    "candidate_id": "cand-framework-native",
+    "freeze_sha256": "da2cd58e34aab81034ee8c3f9c2069888144aaea3fdf7fa5c59c8840279670ea",
+    "frozen_at": "2026-12-04T01:24:52.520046+00:00",
+    "sha256": "d4a08efd531f89f337f5b9c485a5d7630fa087c59db3cadae92cac516e495ab1",
+    "submission_id": "audsub-framework-native",
+    "submitted_at": "2026-12-04T01:24:52.523577+00:00"
+  },
+  "remote_id": "sm-6b1216566871f5d4b4f44d53",
+  "closure": {
+    "experiments": 1,
+    "status": "CLOSED",
+    "task_id": "task-framework-native"
+  }
+}

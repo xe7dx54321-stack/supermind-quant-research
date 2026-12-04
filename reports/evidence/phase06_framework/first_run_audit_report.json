@@ -1,0 +1,136 @@
+{
+  "locked_plan": {
+    "binding": {
+      "auditor": "auditor",
+      "authorization_id": "auth-18b280c43e984ca3b0dd5bc5275d4f5a",
+      "candidate_id": "cand-framework-native",
+      "candidate_sha256": "da2cd58e34aab81034ee8c3f9c2069888144aaea3fdf7fa5c59c8840279670ea",
+      "submission_id": "audsub-framework-native",
+      "submission_sha256": "d4a08efd531f89f337f5b9c485a5d7630fa087c59db3cadae92cac516e495ab1",
+      "task_id": "task-framework-native",
+      "task_sha256": "58a81092461e15f04c2dad7f028522824fc2e65c09e6de923e104a776d97952d"
+    },
+    "checks": {
+      "A0": {
+        "description": "Frozen records, original digests and within-task research history",
+        "dimension": "CORRECTNESS"
+      },
+      "A1": {
+        "description": "Source authority and historical point-in-time availability",
+        "dimension": "CORRECTNESS"
+      },
+      "A2": {
+        "description": "Native execution, trade and portfolio accounting evidence",
+        "dimension": "CORRECTNESS"
+      },
+      "A3": {
+        "description": "Factor evidence and applicable incremental value",
+        "dimension": "VALIDITY"
+      },
+      "A4": {
+        "description": "Strategy effectiveness under approved statistical conditions",
+        "dimension": "VALIDITY"
+      },
+      "A5": {
+        "description": "Selection history and risk of overfitting",
+        "dimension": "VALIDITY"
+      },
+      "A6": {
+        "description": "Independent sample and robustness evidence",
+        "dimension": "VALIDITY"
+      },
+      "A7": {
+        "description": "Portfolio and risk evidence",
+        "dimension": "VALIDITY"
+      },
+      "A8": {
+        "description": "Task constraints and investment objectives",
+        "dimension": "SUITABILITY"
+      }
+    },
+    "locked_at": "2026-12-04T01:31:31.516117+00:00",
+    "policy_version": "1.1",
+    "scope": "DEVELOPMENT_INDEPENDENT_AUDIT"
+  },
+  "freeze_integrity": "VERIFIED",
+  "frozen_files": 9,
+  "archive": {
+    "artifact_id": "artifact-d7c797ae72a949d0a5a5f4ff879cb9e4",
+    "report": {
+      "binding": {
+        "auditor": "auditor",
+        "authorization_id": "auth-18b280c43e984ca3b0dd5bc5275d4f5a",
+        "candidate_id": "cand-framework-native",
+        "candidate_sha256": "da2cd58e34aab81034ee8c3f9c2069888144aaea3fdf7fa5c59c8840279670ea",
+        "submission_id": "audsub-framework-native",
+        "submission_sha256": "d4a08efd531f89f337f5b9c485a5d7630fa087c59db3cadae92cac516e495ab1",
+        "task_id": "task-framework-native",
+        "task_sha256": "58a81092461e15f04c2dad7f028522824fc2e65c09e6de923e104a776d97952d"
+      },
+      "checks": {
+        "A0": {
+          "dimension": "CORRECTNESS",
+          "reason": "Immutable within-task frozen records and originals: VERIFIED",
+          "status": "PASS"
+        },
+        "A1": {
+          "dimension": "CORRECTNESS",
+          "reason": "Independent price vintages and point-in-time availability not established by exports",
+          "status": "INCONCLUSIVE"
+        },
+        "A2": {
+          "dimension": "CORRECTNESS",
+          "observations": {
+            "fill_rows": 2,
+            "native_net_equity_change_fraction": "0.00024487",
+            "simulated_cost_cny": "11.513",
+            "valuation_rows": 79
+          },
+          "reason": "Native NAV and trade arithmetic checked; independent order, clock and cash sources still needed",
+          "status": "INCONCLUSIVE"
+        },
+        "A3": {
+          "dimension": "VALIDITY",
+          "reason": "No independent factor evidence in the native technical handoff",
+          "status": "INCONCLUSIVE"
+        },
+        "A4": {
+          "dimension": "VALIDITY",
+          "reason": "No approved confirmatory method and independently released sample available for this review",
+          "status": "INCONCLUSIVE"
+        },
+        "A5": {
+          "dimension": "VALIDITY",
+          "reason": "Complete external and cross-task search cannot be established",
+          "status": "INCONCLUSIVE"
+        },
+        "A6": {
+          "dimension": "VALIDITY",
+          "reason": "Frozen evidence concerns development data",
+          "status": "INCONCLUSIVE"
+        },
+        "A7": {
+          "dimension": "VALIDITY",
+          "reason": "Portfolio exposure and scenario evidence needed for investment effectiveness",
+          "status": "INCONCLUSIVE"
+        },
+        "A8": {
+          "dimension": "SUITABILITY",
+          "reason": "Technical results do not establish the task's investment objectives",
+          "status": "INCONCLUSIVE"
+        }
+      },
+      "dimensions": {
+        "CORRECTNESS": "INCONCLUSIVE",
+        "SUITABILITY": "INCONCLUSIVE",
+        "VALIDITY": "INCONCLUSIVE"
+      },
+      "disposition": "PENDING_EVIDENCE",
+      "plan_sha256": "0468a4c5aa10ce34d9f26e11834a5866d8ef3f184e22136188ed504c4aabe28e",
+      "reviewed_at": "2026-12-04T01:31:34.245923+00:00",
+      "scope": "DEVELOPMENT_INDEPENDENT_AUDIT"
+    },
+    "sha256": "820e249e386922991cf2ca1d1c55c1db0712c54766fd84ea825e624ff02e54c0",
+    "size": 2139
+  }
+}

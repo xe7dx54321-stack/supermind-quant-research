@@ -10,7 +10,7 @@
 
 目录：config 配置；skills 官方、研究、审计入口；knowledge 平台知识、来源及问题；protocols/schemas 研究协议与契约；tasks 任务及模板；research/experiments 研究与实验；registry/strategies/portfolios 版本与组合；audit 审计；control 台账与访问控制；artifacts 结果；tests/scripts 验证与入口；reports/manifests 交付及证据；logs 临时日志。空目录以 .gitkeep 保留。官方文件、运行台账、大结果与保留样本由授权身份独立托管。
 
-官方 Skill 使用 `.venv/bin/python scripts/supermind.py --help`，实际子命令见官方 SKILL.md。仅同步必需文件，先确认远端映射；禁止关闭 SSL 或把密钥写入文件。GitHub 推送与资料公开须有明确授权。阶段完成须项目指挥官独立验收。
+官方 Skill 使用 `.venv/bin/python scripts/supermind.py --help`，实际子命令见官方 SKILL.md。仅同步必需文件，先确认远端映射；禁止关闭 SSL 或把密钥写入文件。GitHub 推送与资料公开须有明确授权。阶段状态及已经验证的边界见项目状态。
 
 阶段 05 提供研究预算、冻结交接、样本授权、准入判定和托管备份的本地入口。合成复现、异常处置及当前部署边界见[研究控制运行手册](protocols/Research_Control.md)和[阶段 05 验收报告](reports/Phase05_实验管理与Agent协作验收报告.md)。正式准入关闭。
 
@@ -36,3 +36,5 @@ mkdir -p .local/phase04
 .venv/bin/python scripts/prepare_phase04_native_request.py artifacts/backtests/phase04/*结果* --output .local/phase04/replay-request.json
 .venv/bin/python scripts/run_audit.py .local/phase04/replay-request.json --output .local/phase04/replay-report.json
 ```
+
+已完成真实 SuperMind 开发研究、冻结交接、零候选结项及独立角色审计的框架验收。[实际交付](reports/Phase06_真实研究与独立审计框架交付报告.md) · [标准操作](protocols/Development_Framework_Operation.md)
