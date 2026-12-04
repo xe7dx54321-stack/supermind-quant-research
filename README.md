@@ -6,6 +6,8 @@
 
 接手用户给出的研究任务时，从 [研究接手](RESEARCH_START.md) 核对任务版本和可用入口，然后按 [Research Skill](skills/research/SKILL.md) 自主研究。候选冻结后由独立审计服务处理，原会话读取审计结论。日常实验和审计沿用任务授权。
 
+[策略工作区](research/strategies/README.md) 提供策略索引及源码、回测和交接资料的存放规则。
+
 [项目状态](PROJECT_STATUS.md) 记录当前状态。[CHANGELOG](CHANGELOG.md) 和历次报告供查证，作为交付历史留存。
 
 ## 框架维护资料

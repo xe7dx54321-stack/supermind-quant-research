@@ -13,3 +13,5 @@ __pycache__/
 !/artifacts/backtests/.gitkeep
 *.log
 /.local/
+/research/strategies/*
+!/research/strategies/README.md

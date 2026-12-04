@@ -4,6 +4,8 @@
 
 ## 日常操作
 
+从 [策略工作区](research/strategies/README.md) 查找或建立当前策略的独立目录。把源码、配置和每次回测存入对应的实验子目录，并更新本机索引。
+
 1. 用托管方提供的任务 ID、开发样本及研究入口查询任务状态。按 [Research Skill](skills/research/SKILL.md) 和 [操作说明](protocols/Development_Framework_Operation.md) 开始。已授权的取数、实验及回测可以直接登记运行。
 2. 有值得送审的版本时，调用 `handoff_development`。独立审计服务会从冻结队列读取候选，锁定计划并按规则归档。原研究会话用 `development_audit_status` 跟进，并把摘要和实际处置带回用户。
 3. 按结论交付通过、待补证或拒绝的候选。正式证据不足时可以继续授权范围内的其他研究。全部开发分支结项时，允许交付零个正式通过的策略。
