@@ -61,6 +61,56 @@ def event_value(db, action, entity):
     return json.loads(row["payload"]) if row else None
 
 
+def pending(service, db, actor):
+    """Return the development handoffs assigned to this independent audit identity."""
+    service.role(actor, "AUDIT")
+    if not service.real_development_ledger:
+        raise ControlError("development audit queue requires a real development ledger")
+    ledger.require_active(db, service.db)
+    candidates = []
+    for row in db.execute(
+        "SELECT e.entity AS candidate_id,r.task_id FROM events e "
+        "JOIN records r ON r.id=e.entity AND r.kind='candidate' "
+        "WHERE e.action='DEVELOPMENT_HANDOFF' ORDER BY e.seq"
+    ):
+        candidate_id = row["candidate_id"]
+        if ledger.state(db, "candidate", candidate_id) not in {"SUBMITTED", "AUDITING"}:
+            continue
+        try:
+            service.permitted(db, actor, row["task_id"], "AUDIT")
+        except ControlError:
+            continue
+        candidates.append(candidate_id)
+    return {"candidate_ids": candidates}
+
+
+def status(service, db, actor, candidate_id):
+    """Publish the disposition and check summaries while originals stay with AUDIT."""
+    candidate, _ = ledger.record(db, candidate_id, "candidate")
+    task_id = candidate["task_id"]
+    if actor["role"] != "COMMANDER":
+        service.permitted(db, actor, task_id, actor["role"])
+    if not service.real_development_ledger or not event_value(db, "DEVELOPMENT_HANDOFF", candidate_id):
+        raise ControlError("candidate needs a broker-built development handoff")
+    state = ledger.state(db, "candidate", candidate_id)
+    archived = event_value(db, "DEVELOPMENT_AUDIT_REPORT", candidate_id)
+    result = {"candidate_id": candidate_id, "task_id": task_id, "state": state, "scope": SCOPE}
+    if not archived:
+        return result
+    item = service.artifact(db, archived["artifact_id"], task_id)
+    report_path = store.verify(service.objects, item["sha256"], item["size"])
+    report = json.loads(report_path.read_bytes())
+    if report != archived["report"] or report["binding"]["candidate_id"] != candidate_id:
+        raise ControlError("development audit report differs from custody")
+    return {
+        **result, "report_sha256": item["sha256"], "disposition": report["disposition"],
+        "dimensions": report["dimensions"], "checks": {
+            key: {"status": check["status"], "reason": check["reason"]}
+            for key, check in report["checks"].items()
+        },
+    }
+
+
 def lock(service, db, actor, candidate_id):
     binding = audit_binding(service, db, actor, candidate_id)
     existing = event_value(db, "DEVELOPMENT_AUDIT_LOCKED", candidate_id)

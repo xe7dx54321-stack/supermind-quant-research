@@ -65,7 +65,10 @@ RESEARCH_KINDS = (
     "portfolio",
 )
 TERMINAL = {"SUCCEEDED", "FAILED", "CANCELLED"}
-READ_ONLY = {"checkpoint", "status", "qualification_status", "mean_confirmation_status"}
+READ_ONLY = {
+    "checkpoint", "status", "qualification_status", "mean_confirmation_status",
+    "pending_development_audits", "development_audit_status",
+}
 SCOPES = {
     "SIMULATED": "synthetic",
     dynamic.RECIPE: dynamic.SCOPE,
@@ -167,6 +170,8 @@ class Service:
             "handoff_development": partial(development_workflow.handoff, self),
             "lock_development_audit": partial(development_audit.lock, self),
             "finish_development_audit": partial(development_audit.finish, self),
+            "pending_development_audits": partial(development_audit.pending, self),
+            "development_audit_status": partial(development_audit.status, self),
             "reserve": self.reserve,
             "cancel": self.cancel,
             "reconcile": self.reconcile,

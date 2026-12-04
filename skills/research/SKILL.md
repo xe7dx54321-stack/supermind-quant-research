@@ -5,7 +5,7 @@ description: 在授权预算和样本范围内自主发现、开发及组合因�
 
 # SuperMind Research Agent
 
-从本文件向上两级定位项目根目录。核对 [AGENTS](../../AGENTS.md)、[项目状态](../../PROJECT_STATUS.md)、[研究协议](../../protocols/Research_Protocol.md)和[研究控制运行手册](../../protocols/Research_Control.md)。新任务可用 [V1.1 探索契约](../../schemas/README.md)。当前独立审计衔接见 [V1.1 交接](../../protocols/Research_Audit_Interface_V1.1.md)。
+用用户本轮提出的投资目标驱动研究。先按 [当前研究入口](../../README.md#当前研究入口) 确认任务版本、开发样本和托管入口，然后直接开展研究。普通实验、改变研究方向和冻结交接沿用任务授权。[研究协议](../../protocols/Research_Protocol.md) · [V1.1 探索契约](../../schemas/README.md) · [V1.1 审计交接](../../protocols/Research_Audit_Interface_V1.1.md)
 
 SuperMind 官方 Skill 提供数据字典、因子研究、组合优化与原生回测的技术能力。正式平台请求走授权控制服务，先登记候选及输入，再预占并派发。阶段 06 真实开发入口支持受控动态 Python 和日频原生技术回测，已有前日信号、显式撮合及开发评价证据。执行限已授权技术范围。[官方安装清单](../../manifests/supermind_skill_manifest.json) · [平台知识](../../knowledge/platform_usage/) · [动态执行方案](../../protocols/Dynamic_Research_Execution_Plan.md)
 
@@ -36,4 +36,4 @@ R0–R7 可按任务选用。可从数据现象、组合问题、文献或已有
 
 阶段 06 的合成技术入口可凭任务授权提交自主编写的评价函数并取得实际执行事实。该入口适于验证研究方向变更、负面结果和零候选结项。真实开发路径的供应商权限边界与独立生产身份仍待复核。[阶段 06 操作说明](../../protocols/Phase06_Operation_Guide.md)
 
-真实开发任务的标准调用顺序为 register_development、dispatch、read_artifact、record_experiment_outcome、可选 handoff_development、close_research。该流程支持正常零候选结项。[真实开发与审计操作](../../protocols/Development_Framework_Operation.md)
+真实开发任务使用 register_development、dispatch、read_artifact 和 record_experiment_outcome。有可送审版本时调用 handoff_development，独立服务接收冻结候选。通过 development_audit_status 在本会话跟进结论，按真实处置交付。使用 close_research 结项，允许交付零合格候选。[真实开发与审计操作](../../protocols/Development_Framework_Operation.md)

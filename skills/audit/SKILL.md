@@ -5,7 +5,7 @@ description: 依据预先锁定的政策，独立审核 SuperMind 冻结候选�
 
 # SuperMind Audit Agent
 
-从 README 和 PROJECT_STATUS 确认授权及锁定的政策版本。V1.1 联审读取 [审计协议](../../protocols/Audit_Protocol_V1.1.md)、[审计政策](../../protocols/Audit_Policy_V1.1.md)、[研究交接](../../protocols/Research_Audit_Interface_V1.1.md)和[附属契约](../../schemas/AUDIT_V1.1.md)。历史记录沿用锁定的 [V1.0 协议](../../protocols/Audit_Protocol.md)与[政策](../../protocols/Audit_Policy.md)。核对冻结包、原生证据和完整接触史，在结果揭晓前锁定家族、经济边界及计划。
+从 [当前研究入口](../../README.md#当前研究入口) 接收冻结候选及既有审计权限。V1.1 任务读取 [审计协议](../../protocols/Audit_Protocol_V1.1.md)、[审计政策](../../protocols/Audit_Policy_V1.1.md)、[研究交接](../../protocols/Research_Audit_Interface_V1.1.md)和[附属契约](../../schemas/AUDIT_V1.1.md)。历史记录沿用锁定的 [V1.0 协议](../../protocols/Audit_Protocol.md)与[政策](../../protocols/Audit_Policy.md)。核对冻结包、原生证据和完整接触史，在结果揭晓前锁定家族、经济边界及计划。
 
 | 顺序 | 检查及必要证据 | 异常与方法 |
 |---|---|---|

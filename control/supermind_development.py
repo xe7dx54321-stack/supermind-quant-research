@@ -111,10 +111,12 @@ def manifest(service, db, actor, task_id, sample_id, experiments, reserved):
             params["start_date"] != start or params["end_date"] != end
             or date.fromisoformat(end) <= date.fromisoformat(start)
             or params["frequency"] != "DAILY" or params["stock_market"] != "STOCK"
-            or type(params["capital_base"]) is not int or not 0 < params["capital_base"] <= 1_000_000
         ):
             raise ControlError("native technical backtest exceeds its development mandate")
-        if capital["currency"] != "CNY" or params["capital_base"] != capital["amount"]:
+        capital_base = params["capital_base"]
+        if type(capital_base) is not int or capital_base <= 0:
+            raise ControlError("native simulated capital must be a positive whole CNY amount")
+        if capital["currency"] != "CNY" or capital_base != capital["amount"]:
             raise ControlError("native simulated capital differs from the authorized task capital")
     calls = 2 if kind == "backtest" else 1 + len(outputs)
     if (

@@ -1,10 +1,14 @@
 # SuperMind 自主量化研究与审计平台
 
-本项目独立于其他本地项目，目标是以 SuperMind 官方数据、研究功能和原生回测为基础，建立自主研究与独立审计体系，由用户作最终投资决策。阶段 01 已验收，项目阶段以 PROJECT_STATUS.md 为准。研究禁止自动实盘、购买付费服务和自建回测引擎。
+使用 SuperMind 官方数据和原生回测自主研究策略。研究与审计由独立角色承担，用户作最终投资决策。
 
-架构：本地负责任务、知识、实验与审计；SuperMind 远端负责金融数据、研究计算与原生回测。研究与审计职责独立。
+## 当前研究入口
 
-首次进入阅读顺序：本文件 → AGENTS.md → PROJECT_STATUS.md → config/ → knowledge/platform_usage/ → reports/Phase01_基础环境建设验收报告.md。官方 Skill 入口为 skills/official/supermind/SKILL.md（不纳入 Git，按清单校验和恢复）。
+接手用户给出的研究任务时，从 [研究接手](RESEARCH_START.md) 核对任务版本和可用入口，然后按 [Research Skill](skills/research/SKILL.md) 自主研究。候选冻结后由独立审计服务处理，原会话读取审计结论。日常实验和审计沿用任务授权。
+
+[项目状态](PROJECT_STATUS.md) 记录当前状态。[CHANGELOG](CHANGELOG.md) 和历次报告供查证，作为交付历史留存。
+
+## 框架维护资料
 
 初始化：`python3.12 -m venv .venv`；`.venv/bin/pip install -r requirements.lock`。本地 Python 与远端 Python 是两个独立环境。运行 `.venv/bin/python scripts/doctor.py --json`；测试 `.venv/bin/python -m pytest`。远端诊断需安全注入 MGLLM_API_KEY，执行 `JUPYTER_WORKDIR=mcp/supermind_autonomous_research_phase01 .venv/bin/python scripts/doctor.py --remote --json`。远端诊断只在已存在客户端时调用官方 doctor，不自动安装；普通诊断默认不调用远端。
 

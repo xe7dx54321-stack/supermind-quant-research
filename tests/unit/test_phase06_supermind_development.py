@@ -11,6 +11,7 @@ import pytest
 from control import ledger, supermind_development as development
 from control.canonical import ControlError, canonical
 from control.service import Service
+from scripts import development_audit_worker
 from scripts.validate_research_contract import read_record
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,7 +42,7 @@ def upload(service, uid, value, purpose, visibility="RESEARCH"):
     })
 
 
-def initialize(root, *, research_uid=4200, workspace=WORKSPACE):
+def initialize(root, *, research_uid=4200, workspace=WORKSPACE, capital=100000):
     root.mkdir(mode=0o700)
     ledger.initialize(root / "ledger.sqlite3", "test", [
         ("commander-peer", 4100, "COMMANDER"), ("research-peer", research_uid, "RESEARCH"),
@@ -58,7 +59,7 @@ def initialize(root, *, research_uid=4200, workspace=WORKSPACE):
         user_constraints=["仅授权历史开发样本", "零费用", "禁止订单和准入"],
         agent_discretion=["自主选择探索假设和反馈方向"],
         approval_required=["样本范围或预算边界变化"],
-        authorization_ref="phase06-real-technical-instruction", capital={"currency": "CNY", "amount": 100000},
+        authorization_ref="phase06-real-technical-instruction", capital={"currency": "CNY", "amount": capital},
     )
     task["budget"]["limits"].pop("iteration_depth")
     task["budget"]["limits"].pop("hypotheses")
@@ -372,10 +373,21 @@ def test_development_handoff_and_independent_review_use_broker_originals(tmp_pat
         service.call(4200, "audit_package", candidate)
     with pytest.raises(ControlError):
         service.call(4200, "lock_development_audit", candidate)
+    with pytest.raises(ControlError, match="AUDIT role required"):
+        service.call(4200, "pending_development_audits", {})
+    assert service.call(4200, "development_audit_status", candidate)["state"] == "SUBMITTED"
     with pytest.raises(ControlError, match="locked plan"):
         service.call(4300, "finish_development_audit", candidate)
     package = service.call(4300, "audit_package", candidate)
     assert package["research_lineage"]["freeze_integrity"] == "VERIFIED"
+    monkeypatch.setattr(
+        development_audit_worker, "request",
+        lambda _socket, operation, arguments: service.call(4300, operation, arguments),
+    )
+    assert development_audit_worker.drain(tmp_path / "broker.sock") == {
+        "cand-handoff": {"state": "AUDIT_CLOSED", "disposition": disposition},
+    }
+    assert development_audit_worker.drain(tmp_path / "broker.sock") == {}
     locked = service.call(4300, "lock_development_audit", candidate)
     assert locked["binding"]["auditor"] == "audit-peer"
     final = service.call(4300, "finish_development_audit", candidate)
@@ -391,7 +403,27 @@ def test_development_handoff_and_independent_review_use_broker_originals(tmp_pat
     assert service.call(4300, "finish_development_audit", candidate) == final
     with pytest.raises(ControlError):
         service.call(4200, "read_artifact", {"task_id": TASK, "artifact_id": final["artifact_id"]})
+    summary = service.call(4200, "development_audit_status", candidate)
+    assert summary["disposition"] == disposition
+    assert summary["report_sha256"] == final["sha256"]
+    assert "artifact_id" not in summary
     assert service.call(4200, "close_research", {"task_id": TASK, "why": "evidence delivered"})["status"] == "CLOSED"
+
+
+@pytest.mark.parametrize("capital", [2_000_000, 10_000_000])
+def test_simulated_capital_follows_task_without_a_fixed_ceiling(tmp_path, capital):
+    service = initialize(tmp_path / "ledger", capital=capital)
+    config = {"kind": "backtest", "outputs": [], "parameters": {
+        "start_date": WINDOW["start"], "end_date": WINDOW["end"],
+        "capital_base": capital, "frequency": "DAILY", "stock_market": "STOCK",
+    }}
+    resources = RESERVED | {"remote_runs": 2, "backtests": 1}
+    registration = register_agent_file(
+        service, "task-capital", b"def init(context):\n    pass", config, resources,
+    )
+    assert service.call(4200, "status", {"task_id": TASK})["attempts"] == {
+        registration["attempt_id"]: "RESERVED",
+    }
 
 
 def test_mismatched_simulated_capital_cannot_be_dispatched(tmp_path):
