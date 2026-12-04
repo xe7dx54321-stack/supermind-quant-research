@@ -103,6 +103,7 @@ def manifest(service, db, actor, task_id, sample_id, experiments, reserved):
     ):
         raise ControlError("use at most three distinct plain result filenames")
     if kind == "backtest":
+        capital = json.loads(ledger.row(db, "tasks", task_id)["payload"])["capital"]
         if outputs or set(params) != {"start_date", "end_date", "capital_base", "frequency", "stock_market"}:
             raise ControlError("use the fixed native parameter contract and standard exports")
         start, end = scope["window"]["start"], scope["window"]["end"]
@@ -113,6 +114,8 @@ def manifest(service, db, actor, task_id, sample_id, experiments, reserved):
             or type(params["capital_base"]) is not int or not 0 < params["capital_base"] <= 1_000_000
         ):
             raise ControlError("native technical backtest exceeds its development mandate")
+        if capital["currency"] != "CNY" or params["capital_base"] != capital["amount"]:
+            raise ControlError("native simulated capital differs from the authorized task capital")
     calls = 2 if kind == "backtest" else 1 + len(outputs)
     if (
         reserved["remote_runs"] < calls or reserved["backtests"] != int(kind == "backtest")

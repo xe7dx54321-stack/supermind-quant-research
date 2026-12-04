@@ -188,7 +188,10 @@ def finish(service, db, actor, candidate_id):
                 Decimal(params["capital_base"]),
             )
             checks["A2"].update(status=state, reason=why, observations=details)
-            if incompatible:
+            capital = json.loads(ledger.row(db, "tasks", task_id)["payload"])["capital"]
+            if capital["currency"] != "CNY" or capital["amount"] != params["capital_base"]:
+                checks["A8"].update(status="FAIL", reason="Frozen native capital conflicts with authorized task capital")
+            elif incompatible:
                 checks["A8"].update(status="FAIL", reason="Native trade exceeds the task's authorized development scope")
         except KeyError:
             checks["A2"]["reason"] = "A required native artifact or defined field is missing"

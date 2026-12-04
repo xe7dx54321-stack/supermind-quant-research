@@ -58,7 +58,7 @@ def initialize(root, *, research_uid=4200, workspace=WORKSPACE):
         user_constraints=["仅授权历史开发样本", "零费用", "禁止订单和准入"],
         agent_discretion=["自主选择探索假设和反馈方向"],
         approval_required=["样本范围或预算边界变化"],
-        authorization_ref="phase06-real-technical-instruction",
+        authorization_ref="phase06-real-technical-instruction", capital={"currency": "CNY", "amount": 100000},
     )
     task["budget"]["limits"].pop("iteration_depth")
     task["budget"]["limits"].pop("hypotheses")
@@ -392,3 +392,15 @@ def test_development_handoff_and_independent_review_use_broker_originals(tmp_pat
     with pytest.raises(ControlError):
         service.call(4200, "read_artifact", {"task_id": TASK, "artifact_id": final["artifact_id"]})
     assert service.call(4200, "close_research", {"task_id": TASK, "why": "evidence delivered"})["status"] == "CLOSED"
+
+
+def test_mismatched_simulated_capital_cannot_be_dispatched(tmp_path):
+    service = initialize(tmp_path / "ledger")
+    config = {"kind": "backtest", "outputs": [], "parameters": {
+        "start_date": WINDOW["start"], "end_date": WINDOW["end"],
+        "capital_base": 200000, "frequency": "DAILY", "stock_market": "STOCK",
+    }}
+    resources = RESERVED | {"remote_runs": 2, "backtests": 1}
+    with pytest.raises(ControlError, match="authorized task capital"):
+        register_agent_file(service, "unapproved-capital", b"def init(context):\n    pass", config, resources)
+    assert service.call(4200, "status", {"task_id": TASK})["attempts"] == {}
