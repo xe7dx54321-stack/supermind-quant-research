@@ -274,3 +274,121 @@ def test_mock_native_capture_reconciliation_and_freeze(tmp_path, monkeypatch):
         )
     ]})
     assert frozen["candidate_id"] == "cand-native-fixture"
+
+
+def register_agent_file(service, name, code, config, resources=RESERVED):
+    return service.call(4200, "register_development", {
+        "task_id": TASK, "sample_id": SAMPLE, "experiment_id": f"exp-{name}",
+        "code_base64": base64.b64encode(code).decode(),
+        "config_base64": base64.b64encode(canonical(config).encode()).decode(),
+        "resources": resources,
+    })
+
+
+def test_verified_dynamic_outcome_closes_without_inventing_measurements(tmp_path, monkeypatch):
+    service = initialize(tmp_path / "ledger")
+    config = {"kind": "research", "outputs": [], "parameters": {}}
+    registered = register_agent_file(service, "zero", b"print(1)", config)
+    assert register_agent_file(service, "zero", b"print(1)", config)["duplicate"]
+    attempt = registered["attempt_id"]
+    monkeypatch.setattr(development, "pinned_environment", lambda workspace: ("official", {
+        "JUPYTER_WORKDIR": workspace, "MGLLM_API_KEY": "fixture",
+    }))
+    stdout = json.dumps({"stdout": [f"SM06_END_{attempt}"], "error": None})
+    monkeypatch.setattr(development.subprocess, "run", lambda *args, **kwargs: SimpleNamespace(
+        returncode=0,
+        stdout=f"supermind-mci 输出开始\n{stdout}\nsupermind-mci 输出结束\nexecute-temp 已完成".encode(),
+    ))
+    assert service.dispatch(4200, attempt)["execution_state"] == "SUCCEEDED"
+    result = service.call(4200, "record_experiment_outcome", {
+        "task_id": TASK, "experiment_id": "exp-zero",
+        "feedback": "Technical evaluation without a candidate", "conclusion": "INCONCLUSIVE",
+    })
+    with ledger.transaction(service.db, write=False) as db:
+        _, outcome = ledger.record(db, result["id"], "experiment_result")
+        assert outcome["execution_status"] == "SUCCEEDED"
+        assert outcome["compute_seconds"] is None and outcome["cost"] is None
+    assert service.call(4200, "close_research", {
+        "task_id": TASK, "why": "Complete development result with zero candidates",
+    })["status"] == "CLOSED"
+
+
+def test_unknown_attempt_cannot_be_reported_as_success(tmp_path, monkeypatch):
+    service = initialize(tmp_path / "ledger")
+    config = {"kind": "research", "outputs": [], "parameters": {}}
+    attempt = register_agent_file(service, "unknown", b"print(1)", config)["attempt_id"]
+    monkeypatch.setattr(development, "pinned_environment", lambda workspace: ("official", {
+        "JUPYTER_WORKDIR": workspace, "MGLLM_API_KEY": "fixture",
+    }))
+    monkeypatch.setattr(development.subprocess, "run", lambda *args, **kwargs: SimpleNamespace(
+        returncode=0, stdout="任务将在后台继续执行".encode(),
+    ))
+    assert service.dispatch(4200, attempt)["execution_state"] == "UNKNOWN"
+    with pytest.raises(ControlError, match="verified terminal receipt"):
+        service.call(4200, "record_experiment_outcome", {
+            "task_id": TASK, "experiment_id": "exp-unknown", "feedback": "missing", "conclusion": "INCONCLUSIVE",
+        })
+
+
+@pytest.mark.parametrize("native_cost, disposition", [("6", "PENDING_EVIDENCE"), ("60", "REJECTED")])
+def test_development_handoff_and_independent_review_use_broker_originals(tmp_path, monkeypatch, native_cost, disposition):
+    service = initialize(tmp_path / "ledger")
+    config = {"kind": "backtest", "outputs": [], "parameters": {
+        "start_date": WINDOW["start"], "end_date": WINDOW["end"],
+        "capital_base": 100000, "frequency": "DAILY", "stock_market": "STOCK",
+    }}
+    resources = RESERVED | {"remote_runs": 2, "backtests": 1}
+    attempt = register_agent_file(service, "handoff", b"def init(context):\n    pass", config, resources)["attempt_id"]
+    monkeypatch.setattr(development, "pinned_environment", lambda workspace: ("official", {
+        "JUPYTER_WORKDIR": workspace, "MGLLM_API_KEY": "fixture",
+    }))
+    run_id = "abcd012345678901"
+
+    def official(args, **kwargs):
+        if args[2] == "sync-files":
+            return SimpleNamespace(returncode=0, stdout=b"sync")
+        output = Path(args[args.index("--local-path") + 1])
+        (output / "回测报告.md").write_text(f"回测 ID：{run_id}")
+        (output / "净值曲线.csv").write_text("时间,策略权益,策略单位净值\n2023-01-03,100000,1\n")
+        (output / "交易记录.csv").write_text(
+            "交易时间,合约/证券代码,买卖方向,成交数量,成交价格,税费,佣金,交易成本\n"
+            f"2023-01-03 09:31:00,000001.SZ,BUY,100,10,1,5,{native_cost}\n"
+        )
+        body = json.dumps({"stdout": f"回测 ID：{run_id}", "error": None}, ensure_ascii=False)
+        return SimpleNamespace(returncode=0, stdout=(
+            "supermind-mci 输出开始\n" + body + "\nsupermind-mci 输出结束\nexecute-temp 已完成"
+        ).encode())
+
+    monkeypatch.setattr(development.subprocess, "run", official)
+    assert service.dispatch(4200, attempt)["execution_state"] == "SUCCEEDED"
+    service.call(4200, "record_experiment_outcome", {
+        "task_id": TASK, "experiment_id": "exp-handoff", "feedback": "technical fixture", "conclusion": "INCONCLUSIVE",
+    })
+    arguments = {"attempt_id": attempt, "candidate_id": "cand-handoff"}
+    first = service.call(4200, "handoff_development", arguments)
+    assert service.call(4200, "handoff_development", arguments) == first
+    candidate = {"candidate_id": "cand-handoff"}
+    with pytest.raises(ControlError):
+        service.call(4200, "audit_package", candidate)
+    with pytest.raises(ControlError):
+        service.call(4200, "lock_development_audit", candidate)
+    with pytest.raises(ControlError, match="locked plan"):
+        service.call(4300, "finish_development_audit", candidate)
+    package = service.call(4300, "audit_package", candidate)
+    assert package["research_lineage"]["freeze_integrity"] == "VERIFIED"
+    locked = service.call(4300, "lock_development_audit", candidate)
+    assert locked["binding"]["auditor"] == "audit-peer"
+    final = service.call(4300, "finish_development_audit", candidate)
+    assert final["report"]["checks"]["A0"]["status"] == "PASS"
+    assert final["report"]["disposition"] == disposition
+    a2 = final["report"]["checks"]["A2"]
+    if disposition == "REJECTED":
+        assert a2["status"] == "FAIL"
+        assert final["report"]["dimensions"]["CORRECTNESS"] == "FAIL"
+    else:
+        assert a2["observations"]["fill_rows"] == 1
+        assert a2["status"] == "INCONCLUSIVE"
+    assert service.call(4300, "finish_development_audit", candidate) == final
+    with pytest.raises(ControlError):
+        service.call(4200, "read_artifact", {"task_id": TASK, "artifact_id": final["artifact_id"]})
+    assert service.call(4200, "close_research", {"task_id": TASK, "why": "evidence delivered"})["status"] == "CLOSED"

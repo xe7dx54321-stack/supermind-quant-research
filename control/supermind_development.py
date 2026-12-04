@@ -236,6 +236,11 @@ def run(state_root, attempt_id, reserved, job):
             if hit:
                 observed_id = "sm-" + hit.group(1)
             exports = EXPORTS
+        elif (
+            envelope and envelope.get("stdout") is not None and envelope.get("error")
+            and "execute-temp 已完成" in transcript
+        ):
+            execution = "FAILED"
         elif finished and f"SM06_END_{attempt_id}" in str(envelope["stdout"]):
             execution = "COMPLETED"
             exports = set(config["outputs"])

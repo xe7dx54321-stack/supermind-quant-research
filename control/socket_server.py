@@ -94,7 +94,10 @@ class Broker(socketserver.ThreadingUnixStreamServer):
         ):
             raise ControlError("socket needs a fresh name in a broker-owned directory")
         super().__init__(str(self.path), Handler)
-        os.chmod(self.path, 0o666 if service.namespace == "production" else 0o600)
+        shared_socket = service.namespace == "production" or getattr(
+            service, "development_peer_boundary_ready", False
+        )
+        os.chmod(self.path, 0o666 if shared_socket else 0o600)
 
     def server_close(self):
         super().server_close()

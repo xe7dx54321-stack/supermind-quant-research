@@ -35,3 +35,5 @@ R0–R7 可按任务选用。可从数据现象、组合问题、文献或已有
 实际执行使用 register 或 register_batch、reserve、dispatch。结束后用 record_experiment_outcome 提交研究判断，由服务写入执行事实。用 status 查额度、使用、预占和余额。未知远端状态由指挥官核查，已发生的试验、取消和失败全部保留。研究可在零合格候选时结项。研究、正式确认性审计和准入审批由约定的独立角色执行。
 
 阶段 06 的合成技术入口可凭任务授权提交自主编写的评价函数并取得实际执行事实。该入口适于验证研究方向变更、负面结果和零候选结项。真实开发路径的供应商权限边界与独立生产身份仍待复核。[阶段 06 操作说明](../../protocols/Phase06_Operation_Guide.md)
+
+真实开发任务的标准调用顺序为 register_development、dispatch、read_artifact、record_experiment_outcome、可选 handoff_development、close_research。该流程支持正常零候选结项。[真实开发与审计操作](../../protocols/Development_Framework_Operation.md)

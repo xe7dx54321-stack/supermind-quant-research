@@ -28,3 +28,5 @@ description: 依据预先锁定的政策，独立审核 SuperMind 冻结候选�
 V1.1 按检查键绑定主要终点、预登记误差和最终样本实际执行回执。核对经济边界的确认与反证，省略主张或改标签不能通过。A8 分别判定硬约束、指定历史绩效及未来目标的支持证据。当前 V1.1 判定限合成验证。
 
 阶段 06 的本地技术复验使用 V1.1 锁定计划和托管合成样本实际计算回执。端点结果限测试用途。真实数据来源、独立系统权限、完整适配性及生产签发仍需验收。[阶段 06 操作说明](../../protocols/Phase06_Operation_Guide.md)
+
+真实开发交接走 lock_development_audit、audit_package、finish_development_audit。用独立 AUDIT 身份读取托管原件并保存三维报告。该路径遵循开发证据范围及独立权限，未启用生产确认性审核或准入。[真实开发与审计操作](../../protocols/Development_Framework_Operation.md)

@@ -5,13 +5,14 @@ import binascii
 from functools import partial
 import json
 import os
+import pwd
 import uuid
 from decimal import Decimal
 from pathlib import Path
 import sqlite3
 
 from audit.contracts_v11 import check_record
-from control import admission, confirmation_executor, confirmation_registry, dynamic, ledger, qualification, store, supermind_development as development
+from control import admission, confirmation_executor, confirmation_registry, development_audit, development_workflow, dynamic, ledger, qualification, store, supermind_development as development
 from control.canonical import (
     ControlError,
     canonical,
@@ -106,14 +107,18 @@ class Service:
         self.supermind_development_workspace = self.development_profile(
             supermind_development_workspace
         )
-        self.control_boundary_ready = (
-            self.namespace == "production"
-            and all(a["uid"] != os.getuid() and a["uid"] != 0 for a in actors)
+        private_peers = (
+            all(a["uid"] != os.getuid() and a["uid"] != 0 for a in actors)
             and {a["role"] for a in actors} == {"COMMANDER", "RESEARCH", "AUDIT"}
             and self.root.stat().st_uid == os.getuid()
             and self.db.stat().st_uid == os.getuid()
             and self.root.stat().st_mode & 0o077 == 0
             and self.db.stat().st_mode & 0o077 == 0
+        )
+        self.control_boundary_ready = private_peers and self.namespace == "production"
+        self.development_peer_boundary_ready = (
+            self.real_development_ledger and private_peers
+            and {a["uid"] for a in actors} <= {entry.pw_uid for entry in pwd.getpwall()}
         )
         if self.namespace == "production" and not self.control_boundary_ready:
             raise ControlError(
@@ -158,6 +163,10 @@ class Service:
             "register": self.register,
             "register_batch": self.register_batch,
             "record_experiment_outcome": self.record_experiment_outcome,
+            "register_development": partial(development_workflow.register, self),
+            "handoff_development": partial(development_workflow.handoff, self),
+            "lock_development_audit": partial(development_audit.lock, self),
+            "finish_development_audit": partial(development_audit.finish, self),
             "reserve": self.reserve,
             "cancel": self.cancel,
             "reconcile": self.reconcile,
@@ -718,8 +727,47 @@ class Service:
         hold = ledger.resource_state(db, task_id, resource)
         return self.stop_if_exhausted(db, actor, task_id, resource, hold)
 
-    @staticmethod
-    def experiment_execution_facts(db, experiment):
+    def execution_state(self, db, attempt_id):
+        """Project a captured real completion without changing resource settlement."""
+        state = ledger.state(db, "attempt", attempt_id)
+        if state != "UNKNOWN" or not self.real_development_ledger:
+            return state
+        receipt = self.development_receipt(db, ledger.row(db, "attempts", attempt_id))
+        if receipt and receipt["observed_execution"] == "COMPLETED":
+            return "SUCCEEDED"
+        if receipt and receipt["observed_execution"] == "FAILED":
+            return "FAILED"
+        return state
+
+    def development_receipt(self, db, attempt):
+        if attempt["recipe"] != development.RECIPE:
+            return None
+        original = db.execute(
+            "SELECT json_extract(payload,'$.artifact_id') AS artifact FROM events "
+            "WHERE action='RUN_FILE' AND entity=? AND json_extract(payload,'$.file')='capture.json'",
+            (attempt["id"],),
+        ).fetchone()
+        if original is None:
+            return None
+        receipt = self.artifact(db, original["artifact"], attempt["task_id"])
+        observed = json.loads(store.path_for(self.objects, receipt["sha256"]).read_bytes())
+        manifest = db.execute(
+            "SELECT payload FROM events WHERE action='SUPERMIND_DEVELOPMENT_MANIFEST' AND entity=?",
+            (attempt["id"],),
+        ).fetchone()
+        remote = db.execute("SELECT run_id FROM remote_runs WHERE attempt_id=?", (attempt["id"],)).fetchone()
+        if (
+            receipt["attempt_id"] != attempt["id"]
+            or observed["attempt_id"] != attempt["id"]
+            or observed["namespace"] != "REAL_DEVELOPMENT_TECHNICAL"
+            or manifest is None
+            or observed["manifest_sha256"] != digest(json.loads(manifest["payload"]))
+            or observed["provider_run_id"] != (remote["run_id"] if remote else None)
+        ):
+            raise ControlError("real development completion does not match canonical custody")
+        return observed
+
+    def experiment_execution_facts(self, db, experiment):
         attempt = db.execute(
             "SELECT attempt_id FROM attempt_experiments WHERE experiment_id=?",
             (experiment,),
@@ -733,9 +781,9 @@ class Service:
                 cost=0,
             )
         attempt_id = attempt["attempt_id"]
-        status = ledger.state(db, "attempt", attempt_id)
+        status = self.execution_state(db, attempt_id)
         if status not in TERMINAL:
-            raise ControlError("experiment outcome needs a settled execution")
+            raise ControlError("experiment outcome needs a settled execution or verified terminal receipt")
         specific = db.execute(
             "SELECT payload FROM events WHERE action='DYNAMIC_EVALUATION' AND entity=? "
             "AND json_extract(payload,'$.attempt_id')=?",
@@ -746,6 +794,16 @@ class Service:
         run = db.execute(
             "SELECT run_id FROM remote_runs WHERE attempt_id=?", (attempt_id,)
         ).fetchone()
+        if self.real_development_ledger and self.development_receipt(
+            db, ledger.row(db, "attempts", attempt_id)
+        ):
+            return dict(
+                execution_status=status,
+                remote_call_ids=[attempt_id],
+                native_backtest_ids=[run["run_id"]] if run else [],
+                compute_seconds=None,
+                cost=None,
+            )
         members = db.execute(
             "SELECT COUNT(*) FROM attempt_experiments WHERE attempt_id=?", (attempt_id,)
         ).fetchone()[0]
@@ -818,9 +876,10 @@ class Service:
                 "research_conclusion": conclusion,
                 "observed_feedback": feedback,
                 "limitations": (
-                    ["Resources recorded once on the shared batch execution"]
-                    if facts["compute_seconds"] is None
-                    else []
+                    ["Verified execution from retained provider output"]
+                    if self.real_development_ledger and facts["compute_seconds"] is None
+                    else ["Resources recorded once on the shared batch execution"]
+                    if facts["compute_seconds"] is None else []
                 ),
                 "metrics": [] if metrics is None else metrics,
                 "currency": task["budget"]["currency"],
@@ -1015,7 +1074,7 @@ class Service:
                 "all registered experiments need outcomes before closure"
             )
         if any(
-            ledger.state(db, "attempt", attempt["id"]) not in TERMINAL
+            self.execution_state(db, attempt["id"]) not in TERMINAL
             for attempt in db.execute(
                 "SELECT id FROM attempts WHERE task_id=?", (task_id,)
             )
@@ -1026,10 +1085,9 @@ class Service:
         )
         return {"task_id": task_id, "status": "CLOSED", "experiments": len(experiments)}
 
-    @staticmethod
-    def experiment_attempts(db, experiment):
+    def experiment_attempts(self, db, experiment):
         return [
-            ledger.state(db, "attempt", r["attempt_id"])
+            self.execution_state(db, r["attempt_id"])
             for r in db.execute(
                 "SELECT attempt_id FROM attempt_experiments WHERE experiment_id=?",
                 (experiment,),
@@ -1186,7 +1244,7 @@ class Service:
                 ),
             )
             if any(
-                ledger.state(db, "attempt", hit["attempt_id"]) in {"STARTED", "UNKNOWN"}
+                self.execution_state(db, hit["attempt_id"]) in {"STARTED", "UNKNOWN"}
                 for hit in equivalents
             ):
                 raise ControlError(
@@ -1357,19 +1415,12 @@ class Service:
             raise ControlError(
                 "remote reconciliation needs commander-custodied evidence"
             )
-        if attempt["recipe"] == development.RECIPE and status == "SUCCEEDED":
-            capture = db.execute(
-                "SELECT json_extract(payload,'$.artifact_id') FROM events "
-                "WHERE action='RUN_FILE' AND entity=? AND json_extract(payload,'$.file')='capture.json'",
-                (attempt_id,),
-            ).fetchone()
-            if not capture:
+        if attempt["recipe"] == development.RECIPE:
+            observed = self.execution_state(db, attempt_id)
+            if observed in TERMINAL and status != observed:
+                raise ControlError("reconciliation cannot rewrite observed execution")
+            if status == "SUCCEEDED" and observed != status:
                 raise ControlError("successful real development needs broker-captured completion")
-            receipt = self.artifact(db, capture[0], attempt["task_id"])
-            declared = json.loads(store.path_for(self.objects, receipt["sha256"]).read_bytes())
-            if (declared["observed_execution"] != "COMPLETED"
-                or declared["provider_run_id"] != remote_id):
-                raise ControlError("reconciliation conflicts with the broker's observed completion")
         elif status == "SUCCEEDED" and not remote_id:
             raise ControlError("successful reconciliation requires a provider ID")
         if status not in TERMINAL:
@@ -1554,6 +1605,8 @@ class Service:
                     "AND action IN ('DYNAMIC_MANIFEST','SUPERMIND_DEVELOPMENT_MANIFEST')", (key,)
                 ).fetchone()
                 attempts[key]["locked_inputs"] = json.loads(manifest["payload"]) if manifest else None
+                if item["recipe"] == development.RECIPE:
+                    attempts[key]["execution_state"] = self.execution_state(db, key)
         artifacts = [
             dict(item)
             for item in db.execute(
@@ -1768,7 +1821,7 @@ class Service:
                     payload["config_version"],
                 ),
             )
-            if ledger.state(db, "attempt", r["attempt_id"]) == "SUCCEEDED"
+            if self.execution_state(db, r["attempt_id"]) == "SUCCEEDED"
         }
         if not native_files <= native_runs.keys() or set(
             payload["native_backtest_ids"]
@@ -3043,6 +3096,8 @@ class Service:
         return {
             "namespace": self.namespace,
             "task": task_id,
+            **({"execution_states": {key: self.execution_state(db, key) for key in attempts}}
+               if self.real_development_ledger else {}),
             "state": ledger.state(db, "task", task_id),
             "budget": counts,
             "attempts": attempts,
@@ -3072,7 +3127,10 @@ class Service:
                 raise ControlError("attempt owner mismatch")
             current = ledger.state(db, "attempt", attempt_id)
             if current != "RESERVED":
-                return {"attempt_id": attempt_id, "state": current, "duplicate": True}
+                existing = {"attempt_id": attempt_id, "state": current, "duplicate": True}
+                if attempt["recipe"] == development.RECIPE:
+                    existing["execution_state"] = self.execution_state(db, attempt_id)
+                return existing
             if ledger.state(db, "task", attempt["task_id"]) != "ACTIVE":
                 raise ControlError("task cannot dispatch while stopped")
             for member in db.execute(
@@ -3244,6 +3302,8 @@ class Service:
                 return {
                     "attempt_id": attempt_id,
                     "state": "UNKNOWN",
+                    **({"execution_state": self.execution_state(db, attempt_id)}
+                       if attempt["recipe"] == development.RECIPE else {}),
                     "artifacts": artifacts,
                     "remote_id": remote_id,
                 }

@@ -131,7 +131,7 @@ def main():
             try:
                 fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 service = Service(state, supermind_development_workspace=args.supermind_development_workspace)
-                if service.namespace == "production":
+                if service.namespace == "production" or service.development_peer_boundary_ready:
                     trusted_code()
                 with Broker(args.socket, service) as server:
                     server.serve_forever()

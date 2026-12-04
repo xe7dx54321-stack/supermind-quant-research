@@ -51,22 +51,23 @@ def pinned_environment(workspace):
             raise ControlError(
                 "official Skill custody differs from the distribution hashes"
             )
-    client = Path.home() / ".supermind-mcp/bin/macos/arm64/supermind-mci"
-    client_expected = read_json(ROOT / "manifests/supermind_client_manifest.json")[
-        "vendor_distribution"
-    ]["sha256"]
-    if (
-        sys.platform != "darwin"
-        or platform.machine() != "arm64"
-        or not client.is_file()
-        or not os.access(client, os.X_OK)
-        or file_digest(client) != client_expected
-    ):
-        raise ControlError(
-            "SuperMind client not provisioned or differs from Phase 04 hash"
-        )
+    binary_manifest = read_json(ROOT / "manifests/supermind_client_manifest.json")
+    binary_root = Path.home() / ".supermind-mcp/bin"
+    system = (sys.platform, platform.machine().lower())
+    if system in {("darwin", "arm64"), ("darwin", "aarch64")}:
+        client = binary_root / "macos/arm64/supermind-mci"
+        expected = binary_manifest["vendor_distribution"]["sha256"]
+        ca = CA
+    elif system in {("linux", "x86_64"), ("linux", "amd64")}:
+        client = binary_root / "linux/supermind-mci"
+        expected = binary_manifest["linux_x86_64_distribution"]["sha256"]
+        ca = Path("/etc/ssl/certs/ca-certificates.crt")
+    else:
+        raise ControlError("no pinned official SuperMind client for this platform")
+    if not client.is_file() or not os.access(client, os.X_OK) or file_digest(client) != expected:
+        raise ControlError("SuperMind client is absent or differs from its pinned distribution")
     secret = os.environ.get("MGLLM_API_KEY")
-    if not secret or not CA.is_file():
+    if not secret or not ca.is_file():
         raise ControlError("private worker credential and trusted CA not available")
     env = {
         key: os.environ[key]
@@ -76,7 +77,8 @@ def pinned_environment(workspace):
     }
     env.update(
         MGLLM_API_KEY=secret,
-        SSL_CERT_FILE=str(CA),
+        SSL_CERT_FILE=str(ca),
+        LUMI_SUPERMIND_MCI_ROOT=str(binary_root),
         JUPYTER_WORKDIR=workspace,
     )
     return entry, env
